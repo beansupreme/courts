@@ -410,3 +410,118 @@ body {
   color: var(--text-muted);
   padding: 40px;
 }
+
+/* ============================================================
+   🥒 PICKLE MODE 🥒
+   ============================================================ */
+
+.pickle-toggle-btn.active {
+  background: linear-gradient(90deg, #2f7d4f, #eddd1c);
+  color: #fff;
+  border-color: transparent;
+  font-weight: 700;
+}
+
+.pickle-marquee {
+  display: none;
+  overflow: hidden;
+  white-space: nowrap;
+  background: repeating-linear-gradient(45deg, #2f7d4f, #2f7d4f 20px, #eddd1c 20px, #eddd1c 40px);
+  color: #fff;
+  font-weight: 800;
+  font-size: 0.9rem;
+  padding: 7px 0;
+  text-shadow: 1px 1px 0 rgba(0, 0, 0, 0.3);
+  letter-spacing: 0.03em;
+}
+body.pickle-mode .pickle-marquee { display: block; }
+.pickle-marquee-track {
+  display: inline-block;
+  animation: pickle-scroll 20s linear infinite;
+}
+@keyframes pickle-scroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+.pickle-rain {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 1;
+}
+.pickle-drop {
+  position: absolute;
+  top: -10vh;
+  animation-name: pickle-fall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+@keyframes pickle-fall {
+  from { transform: translateY(0) rotate(0deg); }
+  to { transform: translateY(120vh) rotate(360deg); }
+}
+
+body.pickle-mode {
+  background-image: repeating-linear-gradient(135deg, rgba(47, 125, 79, 0.06) 0 40px, rgba(237, 221, 28, 0.1) 40px 80px);
+}
+
+body.pickle-mode .app-header h1 {
+  background: linear-gradient(90deg, #2f7d4f, #6fcf97, #eddd1c, #3f6fb0, #2f7d4f);
+  background-size: 300% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: pickle-rainbow 3s linear infinite;
+}
+@keyframes pickle-rainbow {
+  to { background-position: -300% center; }
+}
+
+body.pickle-mode .chip.active,
+body.pickle-mode .day-tab.active {
+  animation: pickle-wiggle 0.6s ease-in-out infinite;
+}
+@keyframes pickle-wiggle {
+  0%, 100% { transform: rotate(-2deg); }
+  50% { transform: rotate(2deg); }
+}
+
+body.pickle-mode .block.available {
+  background: repeating-linear-gradient(45deg, #6fcf97, #6fcf97 6px, #eddd1c 6px, #eddd1c 12px);
+  border-color: #2f7d4f;
+}
+body.pickle-mode .block.booked {
+  background: repeating-linear-gradient(45deg, #e0655b, #e0655b 6px, #ff8f5c 6px, #ff8f5c 12px);
+}
+
+body.pickle-mode,
+body.pickle-mode * {
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32'%3E%3Ctext y='24' font-size='26'%3E%F0%9F%A5%92%3C/text%3E%3C/svg%3E") 16 16, auto;
+}
+
+.pickle-confetti-burst {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  z-index: 999;
+  pointer-events: none;
+}
+.pickle-confetti-burst span {
+  position: absolute;
+  font-size: 22px;
+  animation: pickle-confetti 1.4s ease-out forwards;
+}
+@keyframes pickle-confetti {
+  from {
+    transform: rotate(var(--angle)) translateX(0) rotate(calc(-1 * var(--angle)));
+    opacity: 1;
+  }
+  to {
+    transform: rotate(var(--angle)) translateX(var(--distance)) rotate(calc(-1 * var(--angle)));
+    opacity: 0;
+  }
+}

@@ -33,9 +33,11 @@ const state = {
   timeEnd: null,
   timeRange: [420, 1320],
   rightNowExpanded: false,
+  pickleMode: false,
 };
 
 const RIGHT_NOW_LIMIT = 6;
+const PICKLE_MODE_KEY = 'pickleballz.pickleMode';
 
 function hhmmToMin(hhmm) {
   return parseInt(hhmm.slice(0, 2), 10) * 60 + parseInt(hhmm.slice(2), 10);
@@ -287,6 +289,72 @@ function initCopyLink() {
     setTimeout(() => {
       btn.textContent = original;
     }, 1500);
+  });
+}
+
+const PICKLE_RAIN_EMOJI = ['🥒', '🥒', '🥒', '✨', '🎾'];
+const PICKLE_RAIN_COUNT = 18;
+
+function startPickleRain() {
+  const rain = document.getElementById('pickle-rain');
+  rain.innerHTML = '';
+  for (let i = 0; i < PICKLE_RAIN_COUNT; i++) {
+    const drop = document.createElement('span');
+    drop.className = 'pickle-drop';
+    drop.textContent = PICKLE_RAIN_EMOJI[Math.floor(Math.random() * PICKLE_RAIN_EMOJI.length)];
+    drop.style.left = `${Math.random() * 100}%`;
+    drop.style.fontSize = `${18 + Math.random() * 22}px`;
+    drop.style.animationDuration = `${6 + Math.random() * 8}s`;
+    drop.style.animationDelay = `-${Math.random() * 10}s`;
+    rain.appendChild(drop);
+  }
+}
+
+function stopPickleRain() {
+  document.getElementById('pickle-rain').innerHTML = '';
+}
+
+function pickleConfettiBurst() {
+  const burst = document.createElement('div');
+  burst.className = 'pickle-confetti-burst';
+  const emoji = ['🥒', '🎉', '✨', '🎾'];
+  for (let i = 0; i < 28; i++) {
+    const piece = document.createElement('span');
+    piece.textContent = emoji[Math.floor(Math.random() * emoji.length)];
+    piece.style.setProperty('--angle', `${Math.random() * 360}deg`);
+    piece.style.setProperty('--distance', `${120 + Math.random() * 200}px`);
+    piece.style.animationDelay = `${Math.random() * 0.15}s`;
+    burst.appendChild(piece);
+  }
+  document.body.appendChild(burst);
+  setTimeout(() => burst.remove(), 1600);
+}
+
+function applyPickleMode() {
+  document.body.classList.toggle('pickle-mode', state.pickleMode);
+  document.getElementById('pickle-toggle').classList.toggle('active', state.pickleMode);
+  if (state.pickleMode) startPickleRain();
+  else stopPickleRain();
+}
+
+function initPickleMode() {
+  try {
+    state.pickleMode = localStorage.getItem(PICKLE_MODE_KEY) === '1';
+  } catch (err) {
+    state.pickleMode = false;
+  }
+  applyPickleMode();
+
+  document.getElementById('pickle-toggle').addEventListener('click', () => {
+    state.pickleMode = !state.pickleMode;
+    try {
+      localStorage.setItem(PICKLE_MODE_KEY, state.pickleMode ? '1' : '0');
+    } catch (err) {
+      // localStorage unavailable — pickle mode just won't persist across reloads
+    }
+    applyPickleMode();
+    if (state.pickleMode) pickleConfettiBurst();
+    renderAll();
   });
 }
 
@@ -706,9 +774,10 @@ function renderAll() {
       const dropInBadge = dropIn
         ? `<span class="dropin-pill" title="Drop-in court — no reservation needed, first come first served">Drop-in</span>`
         : '';
+      const bookLabel = state.pickleMode ? 'Dill with it 🥒' : 'Book →';
       const bookLink = dropIn
         ? ''
-        : ` <a class="book-link" href="${bookingUrl(court.ID)}" target="_blank" rel="noopener">Book →</a>`;
+        : ` <a class="book-link" href="${bookingUrl(court.ID)}" target="_blank" rel="noopener">${bookLabel}</a>`;
       const sharedNote = court.sharedWith && court.sharedWith.length
         ? `<br><span class="shared-note" title="This is the same physical court as ${court.sharedWith.join(' / ')} — a booking on either blocks both.">⇄ same court as ${court.sharedWith.join(', ')}</span>`
         : '';
@@ -723,6 +792,7 @@ function renderAll() {
   });
 }
 
+initPickleMode();
 load();
 setInterval(() => {
   if (state.selectedDate === todayStr()) renderAll();
