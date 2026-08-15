@@ -95,8 +95,8 @@ body {
   align-items: center;
   gap: 6px;
 }
-.time-range input[type='time'] {
-  padding: 5px 8px;
+.time-range select {
+  padding: 6px 8px;
   border-radius: 8px;
   border: 1px solid var(--border);
   background: var(--surface);
@@ -220,10 +220,19 @@ body {
 .axis-row { border-bottom: none; padding-bottom: 0; }
 
 @media (max-width: 600px) {
+  .app { padding: 8px 12px 40px; }
   .court-row, .axis-row { grid-template-columns: 1fr; gap: 4px; }
   .axis-row > div:first-child { display: none; }
-  .court-label { display: flex; align-items: baseline; gap: 6px; }
+  .court-label { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 6px; }
   .court-label br { display: none; }
+  .shared-note { flex-basis: 100%; }
+
+  .controls, .time-filter { gap: 8px; margin-bottom: 12px; }
+  .control-group { gap: 5px; }
+  .chip { padding: 5px 11px; font-size: 0.8rem; }
+  .toolbar { justify-content: center; margin-bottom: 10px; }
+  .time-range select { font-size: 0.8rem; padding: 5px 6px; }
+  .legend { gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
 }
 
 .court-label {

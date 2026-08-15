@@ -24,6 +24,7 @@ const state = {
   parks: new Set(PARK_ORDER),
   timeStart: null,
   timeEnd: null,
+  timeRange: [420, 1320],
 };
 
 function hhmmToMin(hhmm) {
@@ -49,14 +50,32 @@ function nowMinutes() {
   return d.getHours() * 60 + d.getMinutes();
 }
 
-function hhmmToInputValue(hhmm) {
-  return `${hhmm.slice(0, 2)}:${hhmm.slice(2)}`;
-}
-
 function minToHHMM(min) {
   const h = Math.floor(min / 60);
   const m = min % 60;
   return `${String(h).padStart(2, '0')}${String(m).padStart(2, '0')}`;
+}
+
+// Bookings only happen in 30-minute increments, so the time-filter dropdowns
+// and the timeline axis both snap to that grid.
+const SLOT_MINUTES = 30;
+
+function computeGlobalTimeRange() {
+  let min = Infinity;
+  let max = -Infinity;
+  state.courts.forEach((c) => {
+    Object.values(c.Hours || {}).forEach((h) => {
+      min = Math.min(min, hhmmToMin(h.StartTime));
+      max = Math.max(max, hhmmToMin(h.EndTime));
+    });
+  });
+  return isFinite(min) ? [min, max] : [420, 1320];
+}
+
+function timeOptionsList(minMin, maxMin) {
+  const opts = [];
+  for (let m = minMin; m <= maxMin; m += SLOT_MINUTES) opts.push(minToHHMM(m));
+  return opts;
 }
 
 // Some courts are the same physical asphalt double-listed once per sport
@@ -230,32 +249,40 @@ function renderTimeFilter() {
     presetsEl.appendChild(chip);
   });
 
-  document.getElementById('time-start').value = state.timeStart ? hhmmToInputValue(state.timeStart) : '';
-  document.getElementById('time-end').value = state.timeEnd ? hhmmToInputValue(state.timeEnd) : '';
+  const [globalMin, globalMax] = state.timeRange;
+  const startSelect = document.getElementById('time-start');
+  const endSelect = document.getElementById('time-end');
+
+  const startVal = state.timeStart || minToHHMM(globalMin);
+  const startOptions = timeOptionsList(globalMin, globalMax - SLOT_MINUTES);
+  startSelect.innerHTML = startOptions
+    .map((t) => `<option value="${t}"${t === startVal ? ' selected' : ''}>${minToLabel(hhmmToMin(t))}</option>`)
+    .join('');
+
+  const endOptions = timeOptionsList(hhmmToMin(startVal) + SLOT_MINUTES, globalMax);
+  const desiredEndVal = state.timeEnd || minToHHMM(globalMax);
+  const endVal = endOptions.includes(desiredEndVal) ? desiredEndVal : endOptions[0];
+  endSelect.innerHTML = endOptions
+    .map((t) => `<option value="${t}"${t === endVal ? ' selected' : ''}>${minToLabel(hhmmToMin(t))}</option>`)
+    .join('');
+
+  // Keep state in sync if the end value had to be clamped to stay after the start.
+  if (state.timeStart && state.timeEnd && endVal !== state.timeEnd) state.timeEnd = endVal;
 }
 
 function initTimeFilterInputs() {
-  const startInput = document.getElementById('time-start');
-  const endInput = document.getElementById('time-end');
+  const startSelect = document.getElementById('time-start');
+  const endSelect = document.getElementById('time-end');
 
   function apply() {
-    const s = startInput.value ? startInput.value.replace(':', '') : null;
-    const e = endInput.value ? endInput.value.replace(':', '') : null;
-    if (s && e && hhmmToMin(s) < hhmmToMin(e)) {
-      state.timeStart = s;
-      state.timeEnd = e;
-    } else if (!s && !e) {
-      state.timeStart = null;
-      state.timeEnd = null;
-    } else {
-      return;
-    }
+    state.timeStart = startSelect.value;
+    state.timeEnd = endSelect.value;
     renderTimeFilter();
     renderAll();
   }
 
-  startInput.addEventListener('change', apply);
-  endInput.addEventListener('change', apply);
+  startSelect.addEventListener('change', apply);
+  endSelect.addEventListener('change', apply);
 }
 
 async function load() {
@@ -268,6 +295,7 @@ async function load() {
     state.courts = Object.values(json.data);
     if (state.courts.length === 0) throw new Error('No court data returned');
     mergeSharedCourtAvailability(state.courts);
+    state.timeRange = computeGlobalTimeRange();
     state.dates = Object.keys(state.courts[0].Dates).sort();
     state.selectedDate = defaultDate();
     applyURLParams();
@@ -460,6 +488,16 @@ function renderTimeline(court, dateStr, axisMin, axisMax) {
   return wrap;
 }
 
+// Picks a label spacing (a multiple of 30 min) so ticks stay legible instead
+// of crowding together on narrow screens.
+function axisTickStep(spanMinutes) {
+  const narrow = window.innerWidth < 600;
+  const railWidth = Math.min(window.innerWidth, 1100) - (narrow ? 32 : 242);
+  const maxLabels = Math.max(3, Math.floor(railWidth / 64));
+  const rawStep = spanMinutes / maxLabels;
+  return Math.max(SLOT_MINUTES, Math.ceil(rawStep / SLOT_MINUTES) * SLOT_MINUTES);
+}
+
 function renderAll() {
   syncURL();
   renderRightNow();
@@ -507,8 +545,9 @@ function renderAll() {
       const axisInner = document.createElement('div');
       axisInner.className = 'hour-axis';
       const span = axisMax - axisMin || 1;
-      const step = span <= 180 ? 30 : 60;
-      for (let m = axisMin; m <= axisMax; m += step) {
+      const step = axisTickStep(span);
+      const firstTick = Math.ceil(axisMin / step) * step;
+      for (let m = firstTick; m <= axisMax; m += step) {
         const label = document.createElement('span');
         label.style.left = `${((m - axisMin) / span) * 100}%`;
         label.textContent = minToLabel(m);
@@ -546,3 +585,11 @@ load();
 setInterval(() => {
   if (state.selectedDate === todayStr()) renderAll();
 }, 60 * 1000);
+
+let resizeTimer;
+window.addEventListener('resize', () => {
+  clearTimeout(resizeTimer);
+  resizeTimer = setTimeout(() => {
+    if (state.courts.length) renderAll();
+  }, 150);
+});
