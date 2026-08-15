@@ -13,8 +13,15 @@ const TIME_PRESETS = [
   { label: 'Any time', start: null, end: null },
   { label: 'Morning', start: '0700', end: '1200' },
   { label: 'Afternoon', start: '1200', end: '1700' },
+  { label: 'Happy Hour', start: '1400', end: '1800' },
   { label: 'Evening', start: '1700', end: '2200' },
 ];
+
+const HEADER_TEXT = {
+  All: '🥒🎾 Victoria Courts',
+  Pickleball: '🥒 Pickleball',
+  Tennis: '🎾 Tennis',
+};
 
 const state = {
   courts: [],
@@ -25,7 +32,10 @@ const state = {
   timeStart: null,
   timeEnd: null,
   timeRange: [420, 1320],
+  rightNowExpanded: false,
 };
+
+const RIGHT_NOW_LIMIT = 6;
 
 function hhmmToMin(hhmm) {
   return parseInt(hhmm.slice(0, 2), 10) * 60 + parseInt(hhmm.slice(2), 10);
@@ -205,6 +215,14 @@ function defaultDate() {
   return state.dates.includes(todayStr()) ? todayStr() : state.dates[0];
 }
 
+// Parks that have at least one court of the currently selected sport —
+// e.g. Stadacona (tennis-only) is excluded once "Pickleball" is chosen.
+function parksForCurrentSport() {
+  return PARK_ORDER.filter((p) =>
+    state.courts.some((c) => c.ParkName === p && (state.sport === 'All' || c.FacilityType === state.sport))
+  );
+}
+
 function applyURLParams() {
   const params = new URLSearchParams(location.search);
 
@@ -237,9 +255,10 @@ function syncURL() {
   const params = new URLSearchParams();
   if (state.sport !== 'All') params.set('sport', state.sport.toLowerCase());
 
-  const allParkNames = PARK_ORDER.filter((p) => state.courts.some((c) => c.ParkName === p));
-  if (state.parks.size !== allParkNames.length) {
-    const ids = allParkNames.filter((p) => state.parks.has(p)).map(parkIdForName).filter(Boolean);
+  const relevantParks = parksForCurrentSport();
+  const selectedRelevant = relevantParks.filter((p) => state.parks.has(p));
+  if (selectedRelevant.length !== relevantParks.length) {
+    const ids = selectedRelevant.map(parkIdForName).filter(Boolean);
     params.set('parks', ids.join(','));
   }
 
@@ -346,6 +365,7 @@ async function load() {
     renderTimeFilter();
     initTimeFilterInputs();
     initCopyLink();
+    initRightNowToggle();
     renderAll();
   } catch (err) {
     statusEl.textContent = `Couldn't load court data: ${err.message}`;
@@ -354,6 +374,8 @@ async function load() {
 }
 
 function renderControls() {
+  document.getElementById('app-title').textContent = HEADER_TEXT[state.sport];
+
   const sportEl = document.getElementById('sport-toggle');
   sportEl.innerHTML = '';
   ['All', 'Pickleball', 'Tennis'].forEach((s) => {
@@ -368,7 +390,7 @@ function renderControls() {
     sportEl.appendChild(chip);
   });
 
-  const parkNames = PARK_ORDER.filter((p) => state.courts.some((c) => c.ParkName === p));
+  const parkNames = parksForCurrentSport();
   const parkEl = document.getElementById('park-filter');
   parkEl.innerHTML = '';
 
@@ -502,15 +524,38 @@ function renderRightNow() {
   }
   section.hidden = false;
   list.innerHTML = '';
-  available.forEach((c) => {
-    const chip = document.createElement('a');
+
+  const shown = state.rightNowExpanded ? available : available.slice(0, RIGHT_NOW_LIMIT);
+  shown.forEach((c) => {
+    const dropIn = isDropIn(c);
+    const chip = document.createElement(dropIn ? 'span' : 'a');
     chip.className = 'chip';
-    chip.textContent = c.RecordName;
-    chip.href = bookingUrl(c.ID);
-    chip.target = '_blank';
-    chip.rel = 'noopener';
-    chip.title = 'Book this court';
+    chip.textContent = c.RecordName + (dropIn ? ' (drop-in)' : '');
+    if (dropIn) {
+      chip.title = 'Drop-in court — no reservation needed';
+    } else {
+      chip.href = bookingUrl(c.ID);
+      chip.target = '_blank';
+      chip.rel = 'noopener';
+      chip.title = 'Book this court';
+    }
     list.appendChild(chip);
+  });
+
+  const toggleBtn = document.getElementById('right-now-toggle');
+  if (available.length > RIGHT_NOW_LIMIT) {
+    toggleBtn.hidden = false;
+    toggleBtn.textContent = state.rightNowExpanded ? 'Show less' : `Show ${available.length - RIGHT_NOW_LIMIT} more`;
+  } else {
+    toggleBtn.hidden = true;
+    state.rightNowExpanded = false;
+  }
+}
+
+function initRightNowToggle() {
+  document.getElementById('right-now-toggle').addEventListener('click', () => {
+    state.rightNowExpanded = !state.rightNowExpanded;
+    renderRightNow();
   });
 }
 
@@ -618,7 +663,11 @@ function renderAll() {
 
     const header = document.createElement('div');
     header.className = 'group-header';
-    header.innerHTML = `<h3>${parkName}</h3><span class="count">${list.length} court${list.length === 1 ? '' : 's'}</span>`;
+    const parkCourt = list[0];
+    const mapLink = (parkCourt.Latitude != null && parkCourt.Longitude != null)
+      ? `<a class="map-link" href="https://www.google.com/maps/search/?api=1&query=${parkCourt.Latitude},${parkCourt.Longitude}" target="_blank" rel="noopener">📍 Map</a>`
+      : '';
+    header.innerHTML = `<h3>${parkName}</h3><span class="count">${list.length} court${list.length === 1 ? '' : 's'}</span>${mapLink}`;
     group.appendChild(header);
 
     if (idx === 0) {
@@ -650,13 +699,17 @@ function renderAll() {
       label.className = 'court-label';
       const pillClass = court.FacilityType.toLowerCase();
       const shortName = court.RecordName.replace(parkName + ' - ' + court.FacilityType + ' - ', '');
-      const dropInBadge = isDropIn(court)
+      const dropIn = isDropIn(court);
+      const dropInBadge = dropIn
         ? `<span class="dropin-pill" title="Drop-in court — no reservation needed, first come first served">Drop-in</span>`
         : '';
+      const bookLink = dropIn
+        ? ''
+        : ` <a class="book-link" href="${bookingUrl(court.ID)}" target="_blank" rel="noopener">Book →</a>`;
       const sharedNote = court.sharedWith && court.sharedWith.length
         ? `<br><span class="shared-note" title="This is the same physical court as ${court.sharedWith.join(' / ')} — a booking on either blocks both.">⇄ same court as ${court.sharedWith.join(', ')}</span>`
         : '';
-      label.innerHTML = `<span class="type-pill ${pillClass}">${court.FacilityType}</span>${dropInBadge}<br>${shortName} <a class="book-link" href="${bookingUrl(court.ID)}" target="_blank" rel="noopener">Book →</a>${sharedNote}`;
+      label.innerHTML = `<span class="type-pill ${pillClass}">${court.FacilityType}</span>${dropInBadge}<br>${shortName}${bookLink}${sharedNote}`;
       row.appendChild(label);
 
       row.appendChild(renderTimeline(court, state.selectedDate, axisMin, axisMax));

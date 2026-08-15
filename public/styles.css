@@ -211,6 +211,21 @@ body {
 }
 .chip-row { display: flex; flex-wrap: wrap; gap: 6px; }
 .chip-row .chip { cursor: default; background: var(--surface); }
+.chip-row a.chip { cursor: pointer; }
+
+.right-now-toggle {
+  display: block;
+  margin: 10px auto 0;
+  padding: 4px 12px;
+  border: none;
+  background: none;
+  color: var(--accent);
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: inherit;
+}
+.right-now-toggle:hover { text-decoration: underline; }
 
 .legend {
   display: flex;
@@ -248,6 +263,12 @@ body {
 }
 .group-header h3 { margin: 0; font-size: 1.05rem; }
 .group-header .count { color: var(--text-muted); font-size: 0.8rem; }
+.group-header .map-link {
+  font-size: 0.8rem;
+  color: var(--accent);
+  text-decoration: none;
+}
+.group-header .map-link:hover { text-decoration: underline; }
 
 .court-row, .axis-row {
   display: grid;
