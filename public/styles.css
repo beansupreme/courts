@@ -340,18 +340,17 @@ body {
 
 .timeline-wrap { min-width: 0; }
 .hour-axis {
-  display: flex;
-  justify-content: space-between;
+  position: relative;
+  height: 16px;
   font-size: 0.65rem;
   color: var(--text-muted);
-  margin-bottom: 24px;
-  position: relative;
-  height: 0;
+  margin-top: 6px;
+  margin-bottom: 20px;
 }
 .hour-axis span {
   position: absolute;
   transform: translateX(-50%);
-  top: -18px;
+  top: 0;
 }
 
 .timeline {
