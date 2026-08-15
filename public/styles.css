@@ -132,11 +132,16 @@ body {
 }
 
 .chip.chip-util {
-  border-style: dashed;
-  color: var(--text-muted);
-  font-size: 0.8rem;
+  border: 1.5px solid var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-weight: 600;
 }
-.chip.chip-util:hover { color: var(--accent); border-color: var(--accent); }
+.chip.chip-util:hover {
+  background: var(--accent);
+  color: var(--chip-active-text);
+}
+.chip.chip-util:last-of-type { margin-right: 4px; }
 
 .park-item {
   display: inline-flex;
