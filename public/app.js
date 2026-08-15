@@ -78,26 +78,65 @@ function timeOptionsList(minMin, maxMin) {
   return opts;
 }
 
+// Returns true if any two different courts in the group have a booking that
+// overlaps in time on the same date — proof they're independently bookable
+// (the reservation system would never allow double-booking one physical
+// court), so they must NOT be merged even if their coordinates match.
+function groupHasBookingConflict(group) {
+  const allDates = new Set();
+  group.forEach((c) => Object.keys(c.Dates).forEach((d) => allDates.add(d)));
+
+  for (const dateStr of allDates) {
+    const intervals = [];
+    group.forEach((c) => {
+      const day = c.Dates[dateStr];
+      if (day && day.Events) {
+        day.Events.forEach((ev) => intervals.push([hhmmToMin(ev.StartTime), hhmmToMin(ev.EndTime), c]));
+      }
+    });
+    for (let i = 0; i < intervals.length; i++) {
+      for (let j = i + 1; j < intervals.length; j++) {
+        const [s1, e1, c1] = intervals[i];
+        const [s2, e2, c2] = intervals[j];
+        if (c1 !== c2 && s1 < e2 && s2 < e1) return true;
+      }
+    }
+  }
+  return false;
+}
+
 // Some courts are the same physical asphalt double-listed once per sport
-// (or, in a couple of cases, duplicated within the same sport) — the API
-// gives each listing its own Events/Availabilities with no cross-reference,
-// so a booking on one doesn't show as busy on the other. Detect these by
-// exact-matching UpUpFacilityLatitude/Longitude (a per-court coordinate,
-// unlike Latitude/Longitude which is constant for the whole park) and merge
-// their bookings so a reservation on any listing blocks all of them.
+// (a common dual-line tennis/pickleball court) — the API gives each listing
+// its own Events/Availabilities with no cross-reference, so a booking on one
+// doesn't show as busy on the other. Neither signal available is reliable
+// alone:
+//  - Exact UpUpFacilityLatitude/Longitude match (a per-court coordinate,
+//    unlike Latitude/Longitude which is constant for the whole park) has a
+//    false positive at Topaz Park, where three same-sport pickleball
+//    listings coincidentally share coordinates yet two of them have real
+//    overlapping bookings by different people — proof they're separate
+//    courts.
+//  - Matching (ParkId, FacilityNumber) has a false positive at Beacon Hill
+//    Park, where the pickleball and tennis courts reuse the same 1/2/3
+//    numbering scheme but sit ~300m apart in different parts of the park.
+// Requiring BOTH to agree resolves both cases, and a historical
+// double-booking check is kept as a last-resort safety net.
 function mergeSharedCourtAvailability(courts) {
   const groups = new Map();
   courts.forEach((c) => {
     const lat = c.UpUpFacilityLatitude;
     const lon = c.UpUpFacilityLongitude;
     if (lat == null || lon == null) return;
-    const key = `${c.ParkName}|${lat.toFixed(6)}|${lon.toFixed(6)}`;
+    const key = `${c.ParkId}|${c.FacilityNumber}|${lat.toFixed(6)}|${lon.toFixed(6)}`;
     if (!groups.has(key)) groups.set(key, []);
     groups.get(key).push(c);
   });
 
   groups.forEach((group) => {
     if (group.length < 2) return;
+    const sportsInGroup = new Set(group.map((c) => c.FacilityType));
+    if (sportsInGroup.size < 2) return;
+    if (groupHasBookingConflict(group)) return;
 
     group.forEach((c) => {
       c.sharedWith = group
@@ -475,6 +514,10 @@ function renderRightNow() {
   });
 }
 
+function isDropIn(court) {
+  return /drop-in/i.test(court.RecordName);
+}
+
 function renderTimeline(court, dateStr, axisMin, axisMax) {
   const wrap = document.createElement('div');
   wrap.className = 'timeline-wrap';
@@ -490,15 +533,16 @@ function renderTimeline(court, dateStr, axisMin, axisMax) {
   }
 
   track.className = 'timeline closed';
+  const dropIn = isDropIn(court);
 
   (day.Availabilities || []).forEach((a) => {
     const s = hhmmToMin(a.StartTime);
     const e = hhmmToMin(a.EndTime);
     const block = document.createElement('div');
-    block.className = 'block available';
+    block.className = 'block available' + (dropIn ? ' drop-in' : '');
     block.style.left = `${((s - axisMin) / span) * 100}%`;
     block.style.width = `${((e - s) / span) * 100}%`;
-    block.title = a.Schedule || `Available ${minToLabel(s)}–${minToLabel(e)}`;
+    block.title = (a.Schedule || `Available ${minToLabel(s)}–${minToLabel(e)}`) + (dropIn ? ' (drop-in, no reservation)' : '');
     track.appendChild(block);
   });
 
@@ -606,10 +650,13 @@ function renderAll() {
       label.className = 'court-label';
       const pillClass = court.FacilityType.toLowerCase();
       const shortName = court.RecordName.replace(parkName + ' - ' + court.FacilityType + ' - ', '');
+      const dropInBadge = isDropIn(court)
+        ? `<span class="dropin-pill" title="Drop-in court — no reservation needed, first come first served">Drop-in</span>`
+        : '';
       const sharedNote = court.sharedWith && court.sharedWith.length
         ? `<br><span class="shared-note" title="This is the same physical court as ${court.sharedWith.join(' / ')} — a booking on either blocks both.">⇄ same court as ${court.sharedWith.join(', ')}</span>`
         : '';
-      label.innerHTML = `<span class="type-pill ${pillClass}">${court.FacilityType}</span><br>${shortName} <a class="book-link" href="${bookingUrl(court.ID)}" target="_blank" rel="noopener">Book →</a>${sharedNote}`;
+      label.innerHTML = `<span class="type-pill ${pillClass}">${court.FacilityType}</span>${dropInBadge}<br>${shortName} <a class="book-link" href="${bookingUrl(court.ID)}" target="_blank" rel="noopener">Book →</a>${sharedNote}`;
       row.appendChild(label);
 
       row.appendChild(renderTimeline(court, state.selectedDate, axisMin, axisMax));

@@ -223,6 +223,12 @@ body {
   border-radius: 3px;
 }
 .swatch.available { background: var(--available); border: 1px solid var(--available-border); }
+.swatch.available.drop-in {
+  background-color: var(--available);
+  background-image:
+    repeating-linear-gradient(45deg, var(--available-border) 0, var(--available-border) 1px, transparent 1px, transparent 4px),
+    repeating-linear-gradient(-45deg, var(--available-border) 0, var(--available-border) 1px, transparent 1px, transparent 4px);
+}
 .swatch.booked { background: var(--booked); border: 1px solid var(--booked-border); }
 .swatch.now { width: 2px; height: 14px; background: var(--now-line); border-radius: 0; }
 
@@ -281,6 +287,17 @@ body {
 .type-pill.pickleball { background: #2f7d4f; }
 .type-pill.tennis { background: #3f6fb0; }
 
+.dropin-pill {
+  display: inline-block;
+  font-size: 0.65rem;
+  padding: 0px 6px;
+  border-radius: 999px;
+  margin-right: 4px;
+  border: 1px solid var(--available-border);
+  color: var(--available-border);
+  cursor: help;
+}
+
 .book-link {
   font-size: 0.75rem;
   color: var(--accent);
@@ -332,6 +349,12 @@ body {
 .block.available {
   background: var(--available);
   border: 1px solid var(--available-border);
+}
+.block.available.drop-in {
+  background-color: var(--available);
+  background-image:
+    repeating-linear-gradient(45deg, var(--available-border) 0, var(--available-border) 1.5px, transparent 1.5px, transparent 7px),
+    repeating-linear-gradient(-45deg, var(--available-border) 0, var(--available-border) 1.5px, transparent 1.5px, transparent 7px);
 }
 .block.booked {
   background: var(--booked);
