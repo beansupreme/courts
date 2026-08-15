@@ -249,6 +249,12 @@ body {
 }
 .book-link:hover { text-decoration: underline; }
 
+.shared-note {
+  font-size: 0.68rem;
+  color: var(--text-muted);
+  cursor: help;
+}
+
 .timeline-wrap { min-width: 0; }
 .hour-axis {
   display: flex;

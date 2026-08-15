@@ -53,6 +53,86 @@ function hhmmToInputValue(hhmm) {
   return `${hhmm.slice(0, 2)}:${hhmm.slice(2)}`;
 }
 
+function minToHHMM(min) {
+  const h = Math.floor(min / 60);
+  const m = min % 60;
+  return `${String(h).padStart(2, '0')}${String(m).padStart(2, '0')}`;
+}
+
+// Some courts are the same physical asphalt double-listed once per sport
+// (or, in a couple of cases, duplicated within the same sport) — the API
+// gives each listing its own Events/Availabilities with no cross-reference,
+// so a booking on one doesn't show as busy on the other. Detect these by
+// exact-matching UpUpFacilityLatitude/Longitude (a per-court coordinate,
+// unlike Latitude/Longitude which is constant for the whole park) and merge
+// their bookings so a reservation on any listing blocks all of them.
+function mergeSharedCourtAvailability(courts) {
+  const groups = new Map();
+  courts.forEach((c) => {
+    const lat = c.UpUpFacilityLatitude;
+    const lon = c.UpUpFacilityLongitude;
+    if (lat == null || lon == null) return;
+    const key = `${c.ParkName}|${lat.toFixed(6)}|${lon.toFixed(6)}`;
+    if (!groups.has(key)) groups.set(key, []);
+    groups.get(key).push(c);
+  });
+
+  groups.forEach((group) => {
+    if (group.length < 2) return;
+
+    group.forEach((c) => {
+      c.sharedWith = group
+        .filter((o) => o !== c)
+        .map((o) => o.RecordName.replace(o.ParkName + ' - ', ''));
+    });
+
+    const allDates = new Set();
+    group.forEach((c) => Object.keys(c.Dates).forEach((d) => allDates.add(d)));
+
+    allDates.forEach((dateStr) => {
+      const combined = [];
+      group.forEach((c) => {
+        const day = c.Dates[dateStr];
+        if (day && day.Events) combined.push(...day.Events);
+      });
+      if (combined.length === 0) return;
+
+      combined.sort((a, b) => hhmmToMin(a.StartTime) - hhmmToMin(b.StartTime));
+      const merged = [];
+      combined.forEach((ev) => {
+        const s = hhmmToMin(ev.StartTime);
+        const e = hhmmToMin(ev.EndTime);
+        const last = merged[merged.length - 1];
+        if (last && s <= last.end) last.end = Math.max(last.end, e);
+        else merged.push({ start: s, end: e });
+      });
+
+      group.forEach((c) => {
+        const day = c.Dates[dateStr];
+        if (!day) return;
+        const dayStart = hhmmToMin(day.StartTime);
+        const dayEnd = hhmmToMin(day.EndTime);
+
+        day.Events = merged.map((m) => ({
+          StartTime: minToHHMM(m.start),
+          EndTime: minToHHMM(m.end),
+        }));
+
+        const avail = [];
+        let cursor = dayStart;
+        merged.forEach((m) => {
+          const s = Math.max(m.start, dayStart);
+          const e = Math.min(m.end, dayEnd);
+          if (s > cursor) avail.push({ StartTime: minToHHMM(cursor), EndTime: minToHHMM(s) });
+          cursor = Math.max(cursor, e);
+        });
+        if (cursor < dayEnd) avail.push({ StartTime: minToHHMM(cursor), EndTime: minToHHMM(dayEnd) });
+        day.Availabilities = avail;
+      });
+    });
+  });
+}
+
 function parkIdForName(name) {
   const court = state.courts.find((c) => c.ParkName === name);
   return court ? court.ParkId : null;
@@ -187,6 +267,7 @@ async function load() {
     if (json.status !== 200) throw new Error('Upstream API error');
     state.courts = Object.values(json.data);
     if (state.courts.length === 0) throw new Error('No court data returned');
+    mergeSharedCourtAvailability(state.courts);
     state.dates = Object.keys(state.courts[0].Dates).sort();
     state.selectedDate = defaultDate();
     applyURLParams();
@@ -447,7 +528,10 @@ function renderAll() {
       label.className = 'court-label';
       const pillClass = court.FacilityType.toLowerCase();
       const shortName = court.RecordName.replace(parkName + ' - ' + court.FacilityType + ' - ', '');
-      label.innerHTML = `<span class="type-pill ${pillClass}">${court.FacilityType}</span><br>${shortName} <a class="book-link" href="${bookingUrl(court.ID)}" target="_blank" rel="noopener">Book →</a>`;
+      const sharedNote = court.sharedWith && court.sharedWith.length
+        ? `<br><span class="shared-note" title="This is the same physical court as ${court.sharedWith.join(' / ')} — a booking on either blocks both.">⇄ same court as ${court.sharedWith.join(', ')}</span>`
+        : '';
+      label.innerHTML = `<span class="type-pill ${pillClass}">${court.FacilityType}</span><br>${shortName} <a class="book-link" href="${bookingUrl(court.ID)}" target="_blank" rel="noopener">Book →</a>${sharedNote}`;
       row.appendChild(label);
 
       row.appendChild(renderTimeline(court, state.selectedDate, axisMin, axisMax));
