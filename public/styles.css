@@ -1,0 +1,275 @@
+:root {
+  --bg: #f6f7f5;
+  --surface: #ffffff;
+  --border: #dfe3e0;
+  --text: #1c231f;
+  --text-muted: #667066;
+  --accent: #2f7d4f;
+  --accent-soft: #e4f3ea;
+  --track-bg: #eef1ee;
+  --available: #6fcf97;
+  --available-border: #3fa06a;
+  --booked: #e0655b;
+  --booked-border: #c14a41;
+  --now-line: #d9822b;
+  --chip-bg: #ffffff;
+  --chip-active-bg: #2f7d4f;
+  --chip-active-text: #ffffff;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #141815;
+    --surface: #1c211d;
+    --border: #2c332c;
+    --text: #eaf0ea;
+    --text-muted: #9aa79c;
+    --accent: #6fcf97;
+    --accent-soft: #223229;
+    --track-bg: #232a24;
+    --available: #3d9a68;
+    --available-border: #5fbb87;
+    --booked: #8c3b34;
+    --booked-border: #c5675d;
+    --now-line: #e0973f;
+    --chip-bg: #1c211d;
+    --chip-active-bg: #3d9a68;
+    --chip-active-text: #0d120e;
+  }
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.app-header {
+  padding: 24px 20px 8px;
+  text-align: center;
+}
+.app-header h1 { margin: 0 0 4px; font-size: 1.6rem; }
+.subtitle { margin: 0; color: var(--text-muted); font-size: 0.9rem; }
+
+.status {
+  text-align: center;
+  padding: 40px;
+  color: var(--text-muted);
+}
+.status.error { color: var(--booked-border); }
+
+.app {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 12px 16px 60px;
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: center;
+  margin-bottom: 16px;
+}
+
+.control-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.chip {
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--chip-bg);
+  color: var(--text);
+  font-size: 0.85rem;
+  cursor: pointer;
+  user-select: none;
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
+}
+.chip:hover { border-color: var(--accent); }
+.chip.active {
+  background: var(--chip-active-bg);
+  color: var(--chip-active-text);
+  border-color: var(--chip-active-bg);
+}
+
+.day-tabs {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  padding-bottom: 8px;
+  margin-bottom: 16px;
+  scrollbar-width: thin;
+}
+.day-tab {
+  flex: 0 0 auto;
+  min-width: 56px;
+  text-align: center;
+  padding: 8px 10px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  cursor: pointer;
+  font-size: 0.8rem;
+  color: var(--text);
+}
+.day-tab .dow { display: block; color: var(--text-muted); font-size: 0.7rem; }
+.day-tab .num { display: block; font-weight: 600; font-size: 1rem; }
+.day-tab.active {
+  background: var(--accent);
+  color: #fff;
+  border-color: var(--accent);
+}
+.day-tab.active .dow { color: rgba(255,255,255,0.8); }
+.day-tab.today:not(.active) { border-color: var(--accent); }
+
+.right-now {
+  background: var(--accent-soft);
+  border-radius: 12px;
+  padding: 12px 16px;
+  margin-bottom: 16px;
+}
+.right-now h2 {
+  margin: 0 0 8px;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--accent);
+}
+.chip-row { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip-row .chip { cursor: default; background: var(--surface); }
+
+.legend {
+  display: flex;
+  gap: 18px;
+  justify-content: center;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  margin-bottom: 18px;
+}
+.legend span { display: flex; align-items: center; gap: 6px; }
+.swatch {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+}
+.swatch.available { background: var(--available); border: 1px solid var(--available-border); }
+.swatch.booked { background: var(--booked); border: 1px solid var(--booked-border); }
+.swatch.now { width: 2px; height: 14px; background: var(--now-line); border-radius: 0; }
+
+.group {
+  margin-bottom: 22px;
+}
+.group-header {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.group-header h3 { margin: 0; font-size: 1.05rem; }
+.group-header .count { color: var(--text-muted); font-size: 0.8rem; }
+
+.court-row, .axis-row {
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  gap: 10px;
+  align-items: center;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--border);
+}
+.court-row:last-child { border-bottom: none; }
+.axis-row { border-bottom: none; padding-bottom: 0; }
+
+@media (max-width: 600px) {
+  .court-row, .axis-row { grid-template-columns: 1fr; gap: 4px; }
+  .axis-row > div:first-child { display: none; }
+  .court-label { display: flex; align-items: baseline; gap: 6px; }
+  .court-label br { display: none; }
+}
+
+.court-label {
+  font-size: 0.85rem;
+  line-height: 1.25;
+}
+.court-label .type-pill {
+  display: inline-block;
+  font-size: 0.65rem;
+  padding: 1px 6px;
+  border-radius: 999px;
+  margin-right: 4px;
+  color: #fff;
+}
+.type-pill.pickleball { background: #2f7d4f; }
+.type-pill.tennis { background: #3f6fb0; }
+
+.book-link {
+  font-size: 0.75rem;
+  color: var(--accent);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.book-link:hover { text-decoration: underline; }
+
+.timeline-wrap { min-width: 0; }
+.hour-axis {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.65rem;
+  color: var(--text-muted);
+  margin-bottom: 24px;
+  position: relative;
+  height: 0;
+}
+.hour-axis span {
+  position: absolute;
+  transform: translateX(-50%);
+  top: -18px;
+}
+
+.timeline {
+  position: relative;
+  height: 30px;
+  background: var(--track-bg);
+  border-radius: 6px;
+  overflow: hidden;
+}
+.timeline.closed {
+  background: repeating-linear-gradient(
+    45deg, var(--track-bg), var(--track-bg) 6px, var(--border) 6px, var(--border) 7px
+  );
+}
+.block {
+  position: absolute;
+  top: 2px;
+  bottom: 2px;
+  border-radius: 4px;
+}
+.block.available {
+  background: var(--available);
+  border: 1px solid var(--available-border);
+}
+.block.booked {
+  background: var(--booked);
+  border: 1px solid var(--booked-border);
+}
+.now-line {
+  position: absolute;
+  top: -4px;
+  bottom: -4px;
+  width: 2px;
+  background: var(--now-line);
+  z-index: 2;
+}
+
+.empty-state {
+  text-align: center;
+  color: var(--text-muted);
+  padding: 40px;
+}

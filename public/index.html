@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>pickleballz — Victoria court availability</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="app-header">
+    <h1>🥒 pickleballz</h1>
+    <p class="subtitle">Live court availability — City of Victoria parks</p>
+  </header>
+
+  <div id="status" class="status">Loading court data…</div>
+
+  <main id="app" class="app" hidden>
+    <div class="controls">
+      <div class="control-group" id="sport-toggle" role="tablist" aria-label="Sport filter"></div>
+      <div class="control-group" id="park-filter" aria-label="Park filter"></div>
+    </div>
+
+    <div class="day-tabs" id="day-tabs"></div>
+
+    <section id="right-now" class="right-now" hidden>
+      <h2>Available right now</h2>
+      <div id="right-now-list" class="chip-row"></div>
+    </section>
+
+    <div class="legend">
+      <span><i class="swatch available"></i> Available</span>
+      <span><i class="swatch booked"></i> Booked</span>
+      <span><i class="swatch now"></i> Current time</span>
+    </div>
+
+    <div id="groups" class="groups"></div>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>

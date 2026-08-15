@@ -1,0 +1,11 @@
+{
+  "name": "courts",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "netlify dev"
+  },
+  "devDependencies": {
+    "netlify-cli": "^27.0.0"
+  }
+}
