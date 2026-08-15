@@ -281,6 +281,17 @@ body {
 .court-row:last-child { border-bottom: none; }
 .axis-row { border-bottom: none; padding-bottom: 0; }
 
+.sticky-axis {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  background: var(--bg);
+  padding-top: 10px;
+  padding-bottom: 4px;
+  margin-bottom: 12px;
+  box-shadow: 0 4px 6px -4px rgba(0, 0, 0, 0.15);
+}
+
 @media (max-width: 600px) {
   .app { padding: 8px 12px 40px; }
   .court-row, .axis-row { grid-template-columns: 1fr; gap: 4px; }

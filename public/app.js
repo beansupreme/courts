@@ -626,6 +626,27 @@ function axisTickStep(spanMinutes) {
   return Math.max(SLOT_MINUTES, Math.ceil(rawStep / SLOT_MINUTES) * SLOT_MINUTES);
 }
 
+function renderTimelineAxis(axisMin, axisMax) {
+  const axisEl = document.getElementById('timeline-axis');
+  axisEl.innerHTML = '';
+  axisEl.hidden = false;
+
+  const spacer = document.createElement('div');
+  const axisInner = document.createElement('div');
+  axisInner.className = 'hour-axis';
+  const span = axisMax - axisMin || 1;
+  const step = axisTickStep(span);
+  const firstTick = Math.ceil(axisMin / step) * step;
+  for (let m = firstTick; m <= axisMax; m += step) {
+    const label = document.createElement('span');
+    label.style.left = `${((m - axisMin) / span) * 100}%`;
+    label.textContent = minToLabel(m);
+    axisInner.appendChild(label);
+  }
+  axisEl.appendChild(spacer);
+  axisEl.appendChild(axisInner);
+}
+
 function renderAll() {
   syncURL();
   renderRightNow();
@@ -635,6 +656,7 @@ function renderAll() {
 
   const courts = filteredCourts();
   if (courts.length === 0) {
+    document.getElementById('timeline-axis').hidden = true;
     const empty = document.createElement('div');
     empty.className = 'empty-state';
     empty.textContent = 'No courts match the current filters.';
@@ -643,6 +665,7 @@ function renderAll() {
   }
 
   const [axisMin, axisMax] = axisRangeForDate(state.selectedDate);
+  renderTimelineAxis(axisMin, axisMax);
 
   const byPark = new Map();
   courts.forEach((c) => {
@@ -652,7 +675,7 @@ function renderAll() {
 
   const parkNames = PARK_ORDER.filter((p) => byPark.has(p));
 
-  parkNames.forEach((parkName, idx) => {
+  parkNames.forEach((parkName) => {
     const list = byPark.get(parkName).sort((a, b) => {
       if (a.FacilityType !== b.FacilityType) return a.FacilityType.localeCompare(b.FacilityType);
       return a.RecordName.localeCompare(b.RecordName, undefined, { numeric: true });
@@ -669,26 +692,6 @@ function renderAll() {
       : '';
     header.innerHTML = `<h3>${parkName}</h3><span class="count">${list.length} court${list.length === 1 ? '' : 's'}</span>${mapLink}`;
     group.appendChild(header);
-
-    if (idx === 0) {
-      const gridWrap = document.createElement('div');
-      gridWrap.className = 'axis-row';
-      const spacer = document.createElement('div');
-      const axisInner = document.createElement('div');
-      axisInner.className = 'hour-axis';
-      const span = axisMax - axisMin || 1;
-      const step = axisTickStep(span);
-      const firstTick = Math.ceil(axisMin / step) * step;
-      for (let m = firstTick; m <= axisMax; m += step) {
-        const label = document.createElement('span');
-        label.style.left = `${((m - axisMin) / span) * 100}%`;
-        label.textContent = minToLabel(m);
-        axisInner.appendChild(label);
-      }
-      gridWrap.appendChild(spacer);
-      gridWrap.appendChild(axisInner);
-      group.appendChild(gridWrap);
-    }
 
     list.forEach((court) => {
       const row = document.createElement('div');
