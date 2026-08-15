@@ -131,6 +131,36 @@ body {
   border-color: var(--chip-active-bg);
 }
 
+.chip.chip-util {
+  border-style: dashed;
+  color: var(--text-muted);
+  font-size: 0.8rem;
+}
+.chip.chip-util:hover { color: var(--accent); border-color: var(--accent); }
+
+.park-item {
+  display: inline-flex;
+  align-items: stretch;
+}
+.park-item .chip {
+  border-radius: 999px 0 0 999px;
+  border-right: none;
+}
+.park-item .only-btn {
+  border: 1px solid var(--border);
+  border-radius: 0 999px 999px 0;
+  background: var(--chip-bg);
+  color: var(--text-muted);
+  font-size: 0.7rem;
+  font-family: inherit;
+  padding: 6px 10px 6px 8px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color 0.15s, border-color 0.15s;
+}
+.park-item .only-btn:hover { color: var(--accent); border-color: var(--accent); }
+.park-item .chip.active + .only-btn { border-color: var(--chip-active-bg); }
+
 .day-tabs {
   display: flex;
   gap: 6px;
@@ -230,6 +260,7 @@ body {
   .controls, .time-filter { gap: 8px; margin-bottom: 12px; }
   .control-group { gap: 5px; }
   .chip { padding: 5px 11px; font-size: 0.8rem; }
+  .only-btn { padding: 5px 8px 5px 6px; font-size: 0.65rem; }
   .toolbar { justify-content: center; margin-bottom: 10px; }
   .time-range select { font-size: 0.8rem; padding: 5px 6px; }
   .legend { gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }

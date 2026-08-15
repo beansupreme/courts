@@ -174,9 +174,9 @@ function applyURLParams() {
   else if (sportParam === 'tennis') state.sport = 'Tennis';
 
   const parksParam = params.get('parks');
-  if (parksParam) {
+  if (parksParam !== null) {
     const names = parksParam.split(',').filter(Boolean).map(parkNameForId).filter(Boolean);
-    if (names.length > 0) state.parks = new Set(names);
+    state.parks = new Set(names);
   }
 
   const dateParam = params.get('date');
@@ -332,7 +332,33 @@ function renderControls() {
   const parkNames = PARK_ORDER.filter((p) => state.courts.some((c) => c.ParkName === p));
   const parkEl = document.getElementById('park-filter');
   parkEl.innerHTML = '';
+
+  const clearBtn = document.createElement('button');
+  clearBtn.className = 'chip chip-util';
+  clearBtn.textContent = 'Clear all';
+  clearBtn.title = 'Deselect all parks';
+  clearBtn.addEventListener('click', () => {
+    state.parks = new Set();
+    renderControls();
+    renderAll();
+  });
+  parkEl.appendChild(clearBtn);
+
+  const selectAllBtn = document.createElement('button');
+  selectAllBtn.className = 'chip chip-util';
+  selectAllBtn.textContent = 'Select all';
+  selectAllBtn.title = 'Select all parks';
+  selectAllBtn.addEventListener('click', () => {
+    state.parks = new Set(parkNames);
+    renderControls();
+    renderAll();
+  });
+  parkEl.appendChild(selectAllBtn);
+
   parkNames.forEach((p) => {
+    const item = document.createElement('div');
+    item.className = 'park-item';
+
     const chip = document.createElement('button');
     chip.className = 'chip' + (state.parks.has(p) ? ' active' : '');
     chip.textContent = p;
@@ -342,7 +368,20 @@ function renderControls() {
       renderControls();
       renderAll();
     });
-    parkEl.appendChild(chip);
+    item.appendChild(chip);
+
+    const onlyBtn = document.createElement('button');
+    onlyBtn.className = 'only-btn';
+    onlyBtn.textContent = 'only';
+    onlyBtn.title = `Show only ${p}`;
+    onlyBtn.addEventListener('click', () => {
+      state.parks = new Set([p]);
+      renderControls();
+      renderAll();
+    });
+    item.appendChild(onlyBtn);
+
+    parkEl.appendChild(item);
   });
 }
 
