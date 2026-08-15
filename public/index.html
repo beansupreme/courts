@@ -15,12 +15,25 @@
   <div id="status" class="status">Loading court data…</div>
 
   <main id="app" class="app" hidden>
+    <div class="toolbar">
+      <button id="copy-link" class="chip" type="button">🔗 Copy link to this view</button>
+    </div>
+
     <div class="controls">
       <div class="control-group" id="sport-toggle" role="tablist" aria-label="Sport filter"></div>
       <div class="control-group" id="park-filter" aria-label="Park filter"></div>
     </div>
 
     <div class="day-tabs" id="day-tabs"></div>
+
+    <div class="time-filter">
+      <div class="control-group" id="time-presets" aria-label="Time filter presets"></div>
+      <div class="time-range">
+        <input type="time" id="time-start" step="1800" aria-label="Start time" />
+        <span class="time-sep">–</span>
+        <input type="time" id="time-end" step="1800" aria-label="End time" />
+      </div>
+    </div>
 
     <section id="right-now" class="right-now" hidden>
       <h2>Available right now</h2>

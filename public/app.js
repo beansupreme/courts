@@ -9,12 +9,21 @@ const PARK_ORDER = [
   'Todd Park', 'Topaz Park',
 ];
 
+const TIME_PRESETS = [
+  { label: 'Any time', start: null, end: null },
+  { label: 'Morning', start: '0700', end: '1200' },
+  { label: 'Afternoon', start: '1200', end: '1700' },
+  { label: 'Evening', start: '1700', end: '2200' },
+];
+
 const state = {
   courts: [],
   dates: [],
   selectedDate: null,
   sport: 'All',
   parks: new Set(PARK_ORDER),
+  timeStart: null,
+  timeEnd: null,
 };
 
 function hhmmToMin(hhmm) {
@@ -40,6 +49,135 @@ function nowMinutes() {
   return d.getHours() * 60 + d.getMinutes();
 }
 
+function hhmmToInputValue(hhmm) {
+  return `${hhmm.slice(0, 2)}:${hhmm.slice(2)}`;
+}
+
+function parkIdForName(name) {
+  const court = state.courts.find((c) => c.ParkName === name);
+  return court ? court.ParkId : null;
+}
+
+function parkNameForId(id) {
+  const court = state.courts.find((c) => c.ParkId === id);
+  return court ? court.ParkName : null;
+}
+
+function defaultDate() {
+  return state.dates.includes(todayStr()) ? todayStr() : state.dates[0];
+}
+
+function applyURLParams() {
+  const params = new URLSearchParams(location.search);
+
+  const sportParam = params.get('sport');
+  if (sportParam === 'pickleball') state.sport = 'Pickleball';
+  else if (sportParam === 'tennis') state.sport = 'Tennis';
+
+  const parksParam = params.get('parks');
+  if (parksParam) {
+    const names = parksParam.split(',').filter(Boolean).map(parkNameForId).filter(Boolean);
+    if (names.length > 0) state.parks = new Set(names);
+  }
+
+  const dateParam = params.get('date');
+  if (dateParam && state.dates.includes(dateParam)) state.selectedDate = dateParam;
+
+  const startParam = params.get('start');
+  const endParam = params.get('end');
+  if (
+    startParam && endParam &&
+    /^\d{4}$/.test(startParam) && /^\d{4}$/.test(endParam) &&
+    hhmmToMin(startParam) < hhmmToMin(endParam)
+  ) {
+    state.timeStart = startParam;
+    state.timeEnd = endParam;
+  }
+}
+
+function syncURL() {
+  const params = new URLSearchParams();
+  if (state.sport !== 'All') params.set('sport', state.sport.toLowerCase());
+
+  const allParkNames = PARK_ORDER.filter((p) => state.courts.some((c) => c.ParkName === p));
+  if (state.parks.size !== allParkNames.length) {
+    const ids = allParkNames.filter((p) => state.parks.has(p)).map(parkIdForName).filter(Boolean);
+    params.set('parks', ids.join(','));
+  }
+
+  if (state.selectedDate !== defaultDate()) params.set('date', state.selectedDate);
+
+  if (state.timeStart && state.timeEnd) {
+    params.set('start', state.timeStart);
+    params.set('end', state.timeEnd);
+  }
+
+  const qs = params.toString();
+  history.replaceState(null, '', location.pathname + (qs ? `?${qs}` : ''));
+}
+
+function initCopyLink() {
+  const btn = document.getElementById('copy-link');
+  btn.addEventListener('click', async () => {
+    const original = btn.textContent;
+    try {
+      await navigator.clipboard.writeText(location.href);
+      btn.textContent = '✓ Copied!';
+    } catch (err) {
+      window.prompt('Copy this link:', location.href);
+      return;
+    }
+    setTimeout(() => {
+      btn.textContent = original;
+    }, 1500);
+  });
+}
+
+function renderTimeFilter() {
+  const presetsEl = document.getElementById('time-presets');
+  presetsEl.innerHTML = '';
+  TIME_PRESETS.forEach((p) => {
+    const chip = document.createElement('button');
+    const active = state.timeStart === p.start && state.timeEnd === p.end;
+    chip.className = 'chip' + (active ? ' active' : '');
+    chip.textContent = p.label;
+    chip.addEventListener('click', () => {
+      state.timeStart = p.start;
+      state.timeEnd = p.end;
+      renderTimeFilter();
+      renderAll();
+    });
+    presetsEl.appendChild(chip);
+  });
+
+  document.getElementById('time-start').value = state.timeStart ? hhmmToInputValue(state.timeStart) : '';
+  document.getElementById('time-end').value = state.timeEnd ? hhmmToInputValue(state.timeEnd) : '';
+}
+
+function initTimeFilterInputs() {
+  const startInput = document.getElementById('time-start');
+  const endInput = document.getElementById('time-end');
+
+  function apply() {
+    const s = startInput.value ? startInput.value.replace(':', '') : null;
+    const e = endInput.value ? endInput.value.replace(':', '') : null;
+    if (s && e && hhmmToMin(s) < hhmmToMin(e)) {
+      state.timeStart = s;
+      state.timeEnd = e;
+    } else if (!s && !e) {
+      state.timeStart = null;
+      state.timeEnd = null;
+    } else {
+      return;
+    }
+    renderTimeFilter();
+    renderAll();
+  }
+
+  startInput.addEventListener('change', apply);
+  endInput.addEventListener('change', apply);
+}
+
 async function load() {
   const statusEl = document.getElementById('status');
   try {
@@ -50,12 +188,16 @@ async function load() {
     state.courts = Object.values(json.data);
     if (state.courts.length === 0) throw new Error('No court data returned');
     state.dates = Object.keys(state.courts[0].Dates).sort();
-    state.selectedDate = state.dates.includes(todayStr()) ? todayStr() : state.dates[0];
+    state.selectedDate = defaultDate();
+    applyURLParams();
 
     statusEl.hidden = true;
     document.getElementById('app').hidden = false;
     renderControls();
     renderDayTabs();
+    renderTimeFilter();
+    initTimeFilterInputs();
+    initCopyLink();
     renderAll();
   } catch (err) {
     statusEl.textContent = `Couldn't load court data: ${err.message}`;
@@ -114,9 +256,19 @@ function renderDayTabs() {
 }
 
 function filteredCourts() {
-  return state.courts.filter(
-    (c) => (state.sport === 'All' || c.FacilityType === state.sport) && state.parks.has(c.ParkName)
-  );
+  return state.courts.filter((c) => {
+    if (state.sport !== 'All' && c.FacilityType !== state.sport) return false;
+    if (!state.parks.has(c.ParkName)) return false;
+    if (state.timeStart && state.timeEnd) {
+      const day = c.Dates[state.selectedDate];
+      if (!day || !day.Availabilities) return false;
+      const fs = hhmmToMin(state.timeStart);
+      const fe = hhmmToMin(state.timeEnd);
+      const overlaps = day.Availabilities.some((a) => hhmmToMin(a.StartTime) < fe && hhmmToMin(a.EndTime) > fs);
+      if (!overlaps) return false;
+    }
+    return true;
+  });
 }
 
 function axisRangeForDate(dateStr) {
@@ -134,6 +286,11 @@ function axisRangeForDate(dateStr) {
     // visible range to "now" onward rather than showing that gap as "closed".
     min = Math.max(min, Math.min(nowMinutes(), max));
   }
+  if (state.timeStart && state.timeEnd) {
+    min = Math.max(min, hhmmToMin(state.timeStart));
+    max = Math.min(max, hhmmToMin(state.timeEnd));
+    if (min >= max) return [hhmmToMin(state.timeStart), hhmmToMin(state.timeEnd)];
+  }
   return [min, max];
 }
 
@@ -141,7 +298,7 @@ function renderRightNow() {
   const section = document.getElementById('right-now');
   const list = document.getElementById('right-now-list');
   const today = todayStr();
-  if (state.selectedDate !== today) {
+  if (state.selectedDate !== today || (state.timeStart && state.timeEnd)) {
     section.hidden = true;
     return;
   }
@@ -223,6 +380,7 @@ function renderTimeline(court, dateStr, axisMin, axisMax) {
 }
 
 function renderAll() {
+  syncURL();
   renderRightNow();
 
   const groupsEl = document.getElementById('groups');
@@ -268,7 +426,8 @@ function renderAll() {
       const axisInner = document.createElement('div');
       axisInner.className = 'hour-axis';
       const span = axisMax - axisMin || 1;
-      for (let m = axisMin; m <= axisMax; m += 60) {
+      const step = span <= 180 ? 30 : 60;
+      for (let m = axisMin; m <= axisMax; m += step) {
         const label = document.createElement('span');
         label.style.left = `${((m - axisMin) / span) * 100}%`;
         label.textContent = minToLabel(m);

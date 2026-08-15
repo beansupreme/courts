@@ -67,6 +67,13 @@ body {
   padding: 12px 16px 60px;
 }
 
+.toolbar {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 12px;
+}
+.toolbar .chip { font-size: 0.8rem; }
+
 .controls {
   display: flex;
   flex-wrap: wrap;
@@ -74,6 +81,31 @@ body {
   justify-content: center;
   margin-bottom: 16px;
 }
+
+.time-filter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  justify-content: center;
+  margin-bottom: 16px;
+}
+.time-range {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.time-range input[type='time'] {
+  padding: 5px 8px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 0.85rem;
+  font-family: inherit;
+  color-scheme: light dark;
+}
+.time-sep { color: var(--text-muted); }
 
 .control-group {
   display: flex;
