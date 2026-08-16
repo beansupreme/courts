@@ -1,0 +1,2225 @@
+{
+  "availabilities": [
+    {
+      "Date": "/Date(1786838400000)/",
+      "BookingGroups": [
+        {
+          "Name": "Afternoon",
+          "Order": 1,
+          "AvailableSpots": [
+            {
+              "Ticks": 639224910000000000,
+              "Time": {
+                "Hours": 15,
+                "Minutes": 30,
+                "Seconds": 0,
+                "Milliseconds": 0,
+                "Ticks": 558000000000,
+                "Days": 0,
+                "TotalDays": 0.6458333333333333,
+                "TotalHours": 15.5,
+                "TotalMilliseconds": 55800000,
+                "TotalMinutes": 930,
+                "TotalSeconds": 55800
+              },
+              "Duration": {
+                "Hours": 1,
+                "Minutes": 0,
+                "Seconds": 0,
+                "Milliseconds": 0,
+                "Ticks": 36000000000,
+                "Days": 0,
+                "TotalDays": 0.041666666666666664,
+                "TotalHours": 1,
+                "TotalMilliseconds": 3600000,
+                "TotalMinutes": 60,
+                "TotalSeconds": 3600
+              },
+              "ResourceIds": null,
+              "IsDisabled": false,
+              "Title": "Book"
+            },
+            {
+              "Ticks": 639224928000000000,
+              "Time": {
+                "Hours": 16,
+                "Minutes": 0,
+                "Seconds": 0,
+                "Milliseconds": 0,
+                "Ticks": 576000000000,
+                "Days": 0,
+                "TotalDays": 0.6666666666666666,
+                "TotalHours": 16,
+                "TotalMilliseconds": 57600000,
+                "TotalMinutes": 960,
+                "TotalSeconds": 57600
+              },
+              "Duration": {
+                "Hours": 1,
+                "Minutes": 0,
+                "Seconds": 0,
+                "Milliseconds": 0,
+                "Ticks": 36000000000,
+                "Days": 0,
+                "TotalDays": 0.041666666666666664,
+                "TotalHours": 1,
+                "TotalMilliseconds": 3600000,
+                "TotalMinutes": 60,
+                "TotalSeconds": 3600
+              },
+              "ResourceIds": null,
+              "IsDisabled": false,
+              "Title": "Book"
+            },
+            {
+              "Ticks": 639224946000000000,
+              "Time": {
+                "Hours": 16,
+                "Minutes": 30,
+                "Seconds": 0,
+                "Milliseconds": 0,
+                "Ticks": 594000000000,
+                "Days": 0,
+                "TotalDays": 0.6875,
+                "TotalHours": 16.5,
+                "TotalMilliseconds": 59400000,
+                "TotalMinutes": 990,
+                "TotalSeconds": 59400
+              },
+              "Duration": {
+                "Hours": 1,
+                "Minutes": 0,
+                "Seconds": 0,
+                "Milliseconds": 0,
+                "Ticks": 36000000000,
+                "Days": 0,
+                "TotalDays": 0.041666666666666664,
+                "TotalHours": 1,
+                "TotalMilliseconds": 3600000,
+                "TotalMinutes": 60,
+                "TotalSeconds": 3600
+              },
+              "ResourceIds": null,
+              "IsDisabled": false,
+              "Title": "Book"
+            },
+            {
+              "Ticks": 639224964000000000,
+              "Time": {
+                "Hours": 17,
+                "Minutes": 0,
+                "Seconds": 0,
+                "Milliseconds": 0,
+                "Ticks": 612000000000,
+                "Days": 0,
+                "TotalDays": 0.7083333333333333,
+                "TotalHours": 17,
+                "TotalMilliseconds": 61200000,
+                "TotalMinutes": 1020,
+                "TotalSeconds": 61200
+              },
+              "Duration": {
+                "Hours": 1,
+                "Minutes": 0,
+                "Seconds": 0,
+                "Milliseconds": 0,
+                "Ticks": 36000000000,
+                "Days": 0,
+                "TotalDays": 0.041666666666666664,
+                "TotalHours": 1,
+                "TotalMilliseconds": 3600000,
+                "TotalMinutes": 60,
+                "TotalSeconds": 3600
+              },
+              "ResourceIds": null,
+              "IsDisabled": false,
+              "Title": "Book"
+            },
+            {
+              "Ticks": 639224982000000000,
+              "Time": {
+                "Hours": 17,
+                "Minutes": 30,
+                "Seconds": 0,
+                "Milliseconds": 0,
+                "Ticks": 630000000000,
+                "Days": 0,
+                "TotalDays": 0.7291666666666666,
+                "TotalHours": 17.5,
+                "TotalMilliseconds": 63000000,
+                "TotalMinutes": 1050,
+                "TotalSeconds": 63000
+              },
+              "Duration": {
+                "Hours": 1,
+                "Minutes": 0,
+                "Seconds": 0,
+                "Milliseconds": 0,
+                "Ticks": 36000000000,
+                "Days": 0,
+                "TotalDays": 0.041666666666666664,
+                "TotalHours": 1,
+                "TotalMilliseconds": 3600000,
+                "TotalMinutes": 60,
+                "TotalSeconds": 3600
+              },
+              "ResourceIds": null,
+              "IsDisabled": false,
+              "Title": "Book"
+            }
+          ]
+        },
+        {
+          "Name": "Late",
+          "Order": 2,
+          "AvailableSpots": [
+            {
+              "Ticks": 639225000000000000,
+              "Time": {
+                "Hours": 18,
+                "Minutes": 0,
+                "Seconds": 0,
+                "Milliseconds": 0,
+                "Ticks": 648000000000,
+                "Days": 0,
+                "TotalDays": 0.75,
+                "TotalHours": 18,
+                "TotalMilliseconds": 64800000,
+                "TotalMinutes": 1080,
+                "TotalSeconds": 64800
+              },
+              "Duration": {
+                "Hours": 1,
+                "Minutes": 0,
+                "Seconds": 0,
+                "Milliseconds": 0,
+                "Ticks": 36000000000,
+                "Days": 0,
+                "TotalDays": 0.041666666666666664,
+                "TotalHours": 1,
+                "TotalMilliseconds": 3600000,
+                "TotalMinutes": 60,
+                "TotalSeconds": 3600
+              },
+              "ResourceIds": null,
+              "IsDisabled": false,
+              "Title": "Book"
+            },
+            {
+              "Ticks": 639225018000000000,
+              "Time": {
+                "Hours": 18,
+                "Minutes": 30,
+                "Seconds": 0,
+                "Milliseconds": 0,
+                "Ticks": 666000000000,
+                "Days": 0,
+                "TotalDays": 0.7708333333333333,
+                "TotalHours": 18.5,
+                "TotalMilliseconds": 66600000,
+                "TotalMinutes": 1110,
+                "TotalSeconds": 66600
+              },
+              "Duration": {
+                "Hours": 1,
+                "Minutes": 0,
+                "Seconds": 0,
+                "Milliseconds": 0,
+                "Ticks": 36000000000,
+                "Days": 0,
+                "TotalDays": 0.041666666666666664,
+                "TotalHours": 1,
+                "TotalMilliseconds": 3600000,
+                "TotalMinutes": 60,
+                "TotalSeconds": 3600
+              },
+              "ResourceIds": null,
+              "IsDisabled": false,
+              "Title": "Book"
+            },
+            {
+              "Ticks": 639225036000000000,
+              "Time": {
+                "Hours": 19,
+                "Minutes": 0,
+                "Seconds": 0,
+                "Milliseconds": 0,
+                "Ticks": 684000000000,
+                "Days": 0,
+                "TotalDays": 0.7916666666666666,
+                "TotalHours": 19,
+                "TotalMilliseconds": 68400000,
+                "TotalMinutes": 1140,
+                "TotalSeconds": 68400
+              },
+              "Duration": {
+                "Hours": 1,
+                "Minutes": 0,
+                "Seconds": 0,
+                "Milliseconds": 0,
+                "Ticks": 36000000000,
+                "Days": 0,
+                "TotalDays": 0.041666666666666664,
+                "TotalHours": 1,
+                "TotalMilliseconds": 3600000,
+                "TotalMinutes": 60,
+                "TotalSeconds": 3600
+              },
+              "ResourceIds": null,
+              "IsDisabled": false,
+              "Title": "Book"
+            },
+            {
+              "Ticks": 639225054000000000,
+              "Time": {
+                "Hours": 19,
+                "Minutes": 30,
+                "Seconds": 0,
+                "Milliseconds": 0,
+                "Ticks": 702000000000,
+                "Days": 0,
+                "TotalDays": 0.8125,
+                "TotalHours": 19.5,
+                "TotalMilliseconds": 70200000,
+                "TotalMinutes": 1170,
+                "TotalSeconds": 70200
+              },
+              "Duration": {
+                "Hours": 1,
+                "Minutes": 0,
+                "Seconds": 0,
+                "Milliseconds": 0,
+                "Ticks": 36000000000,
+                "Days": 0,
+                "TotalDays": 0.041666666666666664,
+                "TotalHours": 1,
+                "TotalMilliseconds": 3600000,
+                "TotalMinutes": 60,
+                "TotalSeconds": 3600
+              },
+              "ResourceIds": null,
+              "IsDisabled": false,
+              "Title": "Book"
+            },
+            {
+              "Ticks": 639225072000000000,
+              "Time": {
+                "Hours": 20,
+                "Minutes": 0,
+                "Seconds": 0,
+                "Milliseconds": 0,
+                "Ticks": 720000000000,
+                "Days": 0,
+                "TotalDays": 0.8333333333333333,
+                "TotalHours": 20,
+                "TotalMilliseconds": 72000000,
+                "TotalMinutes": 1200,
+                "TotalSeconds": 72000
+              },
+              "Duration": {
+                "Hours": 1,
+                "Minutes": 0,
+                "Seconds": 0,
+                "Milliseconds": 0,
+                "Ticks": 36000000000,
+                "Days": 0,
+                "TotalDays": 0.041666666666666664,
+                "TotalHours": 1,
+                "TotalMilliseconds": 3600000,
+                "TotalMinutes": 60,
+                "TotalSeconds": 3600
+              },
+              "ResourceIds": null,
+              "IsDisabled": false,
+              "Title": "Book"
+            },
+            {
+              "Ticks": 639225090000000000,
+              "Time": {
+                "Hours": 20,
+                "Minutes": 30,
+                "Seconds": 0,
+                "Milliseconds": 0,
+                "Ticks": 738000000000,
+                "Days": 0,
+                "TotalDays": 0.8541666666666666,
+                "TotalHours": 20.5,
+                "TotalMilliseconds": 73800000,
+                "TotalMinutes": 1230,
+                "TotalSeconds": 73800
+              },
+              "Duration": {
+                "Hours": 1,
+                "Minutes": 0,
+                "Seconds": 0,
+                "Milliseconds": 0,
+                "Ticks": 36000000000,
+                "Days": 0,
+                "TotalDays": 0.041666666666666664,
+                "TotalHours": 1,
+                "TotalMilliseconds": 3600000,
+                "TotalMinutes": 60,
+                "TotalSeconds": 3600
+              },
+              "ResourceIds": null,
+              "IsDisabled": false,
+              "Title": "Book"
+            },
+            {
+              "Ticks": 639225108000000000,
+              "Time": {
+                "Hours": 21,
+                "Minutes": 0,
+                "Seconds": 0,
+                "Milliseconds": 0,
+                "Ticks": 756000000000,
+                "Days": 0,
+                "TotalDays": 0.875,
+                "TotalHours": 21,
+                "TotalMilliseconds": 75600000,
+                "TotalMinutes": 1260,
+                "TotalSeconds": 75600
+              },
+              "Duration": {
+                "Hours": 1,
+                "Minutes": 0,
+                "Seconds": 0,
+                "Milliseconds": 0,
+                "Ticks": 36000000000,
+                "Days": 0,
+                "TotalDays": 0.041666666666666664,
+                "TotalHours": 1,
+                "TotalMilliseconds": 3600000,
+                "TotalMinutes": 60,
+                "TotalSeconds": 3600
+              },
+              "ResourceIds": null,
+              "IsDisabled": false,
+              "Title": "Book"
+            }
+          ]
+        }
+      ],
+      "OpeningTime": {
+        "Hours": 7,
+        "Minutes": 0,
+        "Seconds": 0,
+        "Milliseconds": 0,
+        "Ticks": 252000000000,
+        "Days": 0,
+        "TotalDays": 0.29166666666666663,
+        "TotalHours": 7,
+        "TotalMilliseconds": 25200000,
+        "TotalMinutes": 420,
+        "TotalSeconds": 25200
+      },
+      "ClosingTime": {
+        "Hours": 22,
+        "Minutes": 0,
+        "Seconds": 0,
+        "Milliseconds": 0,
+        "Ticks": 792000000000,
+        "Days": 0,
+        "TotalDays": 0.9166666666666666,
+        "TotalHours": 22,
+        "TotalMilliseconds": 79200000,
+        "TotalMinutes": 1320,
+        "TotalSeconds": 79200
+      }
+    },
+    {
+      "Date": "/Date(1786924800000)/",
+      "BookingGroups": [
+        {
+          "Name": "Morning",
+          "Order": 0,
+          "AvailableSpots": [
+            {
+              "Ticks": 639225468000000000,
+              "Time": {
+                "Hours": 7,
+                "Minutes": 0,
+                "Seconds": 0,
+                "Milliseconds": 0,
+                "Ticks": 252000000000,
+                "Days": 0,
+                "TotalDays": 0.29166666666666663,
+                "TotalHours": 7,
+                "TotalMilliseconds": 25200000,
+                "TotalMinutes": 420,
+                "TotalSeconds": 25200
+              },
+              "Duration": {
+                "Hours": 1,
+                "Minutes": 0,
+                "Seconds": 0,
+                "Milliseconds": 0,
+                "Ticks": 36000000000,
+                "Days": 0,
+                "TotalDays": 0.041666666666666664,
+                "TotalHours": 1,
+                "TotalMilliseconds": 3600000,
+                "TotalMinutes": 60,
+                "TotalSeconds": 3600
+              },
+              "ResourceIds": null,
+              "IsDisabled": false,
+              "Title": "Book"
+            },
+            {
+              "Ticks": 639225486000000000,
+              "Time": {
+                "Hours": 7,
+                "Minutes": 30,
+                "Seconds": 0,
+                "Milliseconds": 0,
+                "Ticks": 270000000000,
+                "Days": 0,
+                "TotalDays": 0.3125,
+                "TotalHours": 7.5,
+                "TotalMilliseconds": 27000000,
+                "TotalMinutes": 450,
+                "TotalSeconds": 27000
+              },
+              "Duration": {
+                "Hours": 1,
+                "Minutes": 0,
+                "Seconds": 0,
+                "Milliseconds": 0,
+                "Ticks": 36000000000,
+                "Days": 0,
+                "TotalDays": 0.041666666666666664,
+                "TotalHours": 1,
+                "TotalMilliseconds": 3600000,
+                "TotalMinutes": 60,
+                "TotalSeconds": 3600
+              },
+              "ResourceIds": null,
+              "IsDisabled": false,
+              "Title": "Book"
+            },
+            {
+              "Ticks": 639225504000000000,
+              "Time": {
+                "Hours": 8,
+                "Minutes": 0,
+                "Seconds": 0,
+                "Milliseconds": 0,
+                "Ticks": 288000000000,
+                "Days": 0,
+                "TotalDays": 0.3333333333333333,
+                "TotalHours": 8,
+                "TotalMilliseconds": 28800000,
+                "TotalMinutes": 480,
+                "TotalSeconds": 28800
+              },
+              "Duration": {
+                "Hours": 1,
+                "Minutes": 0,
+                "Seconds": 0,
+                "Milliseconds": 0,
+                "Ticks": 36000000000,
+                "Days": 0,
+                "TotalDays": 0.041666666666666664,
+                "TotalHours": 1,
+                "TotalMilliseconds": 3600000,
+                "TotalMinutes": 60,
+                "TotalSeconds": 3600
+              },
+              "ResourceIds": null,
+              "IsDisabled": false,
+              "Title": "Book"
+            },
+            {
+              "Ticks": 639225522000000000,
+              "Time": {
+                "Hours": 8,
+                "Minutes": 30,
+                "Seconds": 0,
+                "Milliseconds": 0,
+                "Ticks": 306000000000,
+                "Days": 0,
+                "TotalDays": 0.35416666666666663,
+                "TotalHours": 8.5,
+                "TotalMilliseconds": 30600000,
+                "TotalMinutes": 510,
+                "TotalSeconds": 30600
+              },
+              "Duration": {
+                "Hours": 1,
+                "Minutes": 0,
+                "Seconds": 0,
+                "Milliseconds": 0,
+                "Ticks": 36000000000,
+                "Days": 0,
+                "TotalDays": 0.041666666666666664,
+                "TotalHours": 1,
+                "TotalMilliseconds": 3600000,
+                "TotalMinutes": 60,
+                "TotalSeconds": 3600
+              },
+              "ResourceIds": null,
+              "IsDisabled": false,
+              "Title": "Book"
+            },
+            {
+              "Ticks": 639225540000000000,
+              "Time": {
+                "Hours": 9,
+                "Minutes": 0,
+                "Seconds": 0,
+                "Milliseconds": 0,
+                "Ticks": 324000000000,
+                "Days": 0,
+                "TotalDays": 0.375,
+                "TotalHours": 9,
+                "TotalMilliseconds": 32400000,
+                "TotalMinutes": 540,
+                "TotalSeconds": 32400
+              },
+              "Duration": {
+                "Hours": 1,
+                "Minutes": 0,
+                "Seconds": 0,
+                "Milliseconds": 0,
+                "Ticks": 36000000000,
+                "Days": 0,
+                "TotalDays": 0.041666666666666664,
+                "TotalHours": 1,
+                "TotalMilliseconds": 3600000,
+                "TotalMinutes": 60,
+                "TotalSeconds": 3600
+              },
+              "ResourceIds": null,
+              "IsDisabled": false,
+              "Title": "Book"
+            },
+            {
+              "Ticks": 639225558000000000,
+              "Time": {
+                "Hours": 9,
+                "Minutes": 30,
+                "Seconds": 0,
+                "Milliseconds": 0,
+                "Ticks": 342000000000,
+                "Days": 0,
+                "TotalDays": 0.3958333333333333,
+                "TotalHours": 9.5,
+                "TotalMilliseconds": 34200000,
+                "TotalMinutes": 570,
+                "TotalSeconds": 34200
+              },
+              "Duration": {
+                "Hours": 1,
+                "Minutes": 0,
+                "Seconds": 0,
+                "Milliseconds": 0,
+                "Ticks": 36000000000,
+                "Days": 0,
+                "TotalDays": 0.041666666666666664,
+                "TotalHours": 1,
+                "TotalMilliseconds": 3600000,
+                "TotalMinutes": 60,
+                "TotalSeconds": 3600
+              },
+              "ResourceIds": null,
+              "IsDisabled": false,
+              "Title": "Book"
+            },
+            {
+              "Ticks": 639225576000000000,
+              "Time": {
+                "Hours": 10,
+                "Minutes": 0,
+                "Seconds": 0,
+                "Milliseconds": 0,
+                "Ticks": 360000000000,
+                "Days": 0,
+                "TotalDays": 0.41666666666666663,
+                "TotalHours": 10,
+                "TotalMilliseconds": 36000000,
+                "TotalMinutes": 600,
+                "TotalSeconds": 36000
+              },
+              "Duration": {
+                "Hours": 1,
+                "Minutes": 0,
+                "Seconds": 0,
+                "Milliseconds": 0,
+                "Ticks": 36000000000,
+                "Days": 0,
+                "TotalDays": 0.041666666666666664,
+                "TotalHours": 1,
+                "TotalMilliseconds": 3600000,
+                "TotalMinutes": 60,
+                "TotalSeconds": 3600
+              },
+              "ResourceIds": null,
+              "IsDisabled": false,
+              "Title": "Book"
+            },
+            {
+              "Ticks": 639225594000000000,
+              "Time": {
+                "Hours": 10,
+                "Minutes": 30,
+                "Seconds": 0,
+                "Milliseconds": 0,
+                "Ticks": 378000000000,
+                "Days": 0,
+                "TotalDays": 0.4375,
+                "TotalHours": 10.5,
+                "TotalMilliseconds": 37800000,
+                "TotalMinutes": 630,
+                "TotalSeconds": 37800
+              },
+              "Duration": {
+                "Hours": 1,
+                "Minutes": 0,
+                "Seconds": 0,
+                "Milliseconds": 0,
+                "Ticks": 36000000000,
+                "Days": 0,
+                "TotalDays": 0.041666666666666664,
+                "TotalHours": 1,
+                "TotalMilliseconds": 3600000,
+                "TotalMinutes": 60,
+                "TotalSeconds": 3600
+              },
+              "ResourceIds": null,
+              "IsDisabled": false,
+              "Title": "Book"
+            },
+            {
+              "Ticks": 639225612000000000,
+              "Time": {
+                "Hours": 11,
+                "Minutes": 0,
+                "Seconds": 0,
+                "Milliseconds": 0,
+                "Ticks": 396000000000,
+                "Days": 0,
+                "TotalDays": 0.4583333333333333,
+                "TotalHours": 11,
+                "TotalMilliseconds": 39600000,
+                "TotalMinutes": 660,
+                "TotalSeconds": 39600
+              },
+              "Duration": {
+                "Hours": 1,
+                "Minutes": 0,
+                "Seconds": 0,
+                "Milliseconds": 0,
+                "Ticks": 36000000000,
+                "Days": 0,
+                "TotalDays": 0.041666666666666664,
+                "TotalHours": 1,
+                "TotalMilliseconds": 3600000,
+                "TotalMinutes": 60,
+                "TotalSeconds": 3600
+              },
+              "ResourceIds": null,
+              "IsDisabled": false,
+              "Title": "Book"
+            },
+            {
+              "Ticks": 639225630000000000,
+              "Time": {
+                "Hours": 11,
+                "Minutes": 30,
+                "Seconds": 0,
+                "Milliseconds": 0,
+                "Ticks": 414000000000,
+                "Days": 0,
+                "TotalDays": 0.47916666666666663,
+                "TotalHours": 11.5,
+                "TotalMilliseconds": 41400000,
+                "TotalMinutes": 690,
+                "TotalSeconds": 41400
+              },
+              "Duration": {
+                "Hours": 1,
+                "Minutes": 0,
+                "Seconds": 0,
+                "Milliseconds": 0,
+                "Ticks": 36000000000,
+                "Days": 0,
+                "TotalDays": 0.041666666666666664,
+                "TotalHours": 1,
+                "TotalMilliseconds": 3600000,
+                "TotalMinutes": 60,
+                "TotalSeconds": 3600
+              },
+              "ResourceIds": null,
+              "IsDisabled": false,
+              "Title": "Book"
+            }
+          ]
+        },
+        {
+          "Name": "Afternoon",
+          "Order": 1,
+          "AvailableSpots": [
+            {
+              "Ticks": 639225648000000000,
+              "Time": {
+                "Hours": 12,
+                "Minutes": 0,
+                "Seconds": 0,
+                "Milliseconds": 0,
+                "Ticks": 432000000000,
+                "Days": 0,
+                "TotalDays": 0.5,
+                "TotalHours": 12,
+                "TotalMilliseconds": 43200000,
+                "TotalMinutes": 720,
+                "TotalSeconds": 43200
+              },
+              "Duration": {
+                "Hours": 1,
+                "Minutes": 0,
+                "Seconds": 0,
+                "Milliseconds": 0,
+                "Ticks": 36000000000,
+                "Days": 0,
+                "TotalDays": 0.041666666666666664,
+                "TotalHours": 1,
+                "TotalMilliseconds": 3600000,
+                "TotalMinutes": 60,
+                "TotalSeconds": 3600
+              },
+              "ResourceIds": null,
+              "IsDisabled": false,
+              "Title": "Book"
+            },
+            {
+              "Ticks": 639225756000000000,
+              "Time": {
+                "Hours": 15,
+                "Minutes": 0,
+                "Seconds": 0,
+                "Milliseconds": 0,
+                "Ticks": 540000000000,
+                "Days": 0,
+                "TotalDays": 0.625,
+                "TotalHours": 15,
+                "TotalMilliseconds": 54000000,
+                "TotalMinutes": 900,
+                "TotalSeconds": 54000
+              },
+              "Duration": {
+                "Hours": 1,
+                "Minutes": 0,
+                "Seconds": 0,
+                "Milliseconds": 0,
+                "Ticks": 36000000000,
+                "Days": 0,
+                "TotalDays": 0.041666666666666664,
+                "TotalHours": 1,
+                "TotalMilliseconds": 3600000,
+                "TotalMinutes": 60,
+                "TotalSeconds": 3600
+              },
+              "ResourceIds": null,
+              "IsDisabled": false,
+              "Title": "Book"
+            },
+            {
+              "Ticks": 639225774000000000,
+              "Time": {
+                "Hours": 15,
+                "Minutes": 30,
+                "Seconds": 0,
+                "Milliseconds": 0,
+                "Ticks": 558000000000,
+                "Days": 0,
+                "TotalDays": 0.6458333333333333,
+                "TotalHours": 15.5,
+                "TotalMilliseconds": 55800000,
+                "TotalMinutes": 930,
+                "TotalSeconds": 55800
+              },
+              "Duration": {
+                "Hours": 1,
+                "Minutes": 0,
+                "Seconds": 0,
+                "Milliseconds": 0,
+                "Ticks": 36000000000,
+                "Days": 0,
+                "TotalDays": 0.041666666666666664,
+                "TotalHours": 1,
+                "TotalMilliseconds": 3600000,
+                "TotalMinutes": 60,
+                "TotalSeconds": 3600
+              },
+              "ResourceIds": null,
+              "IsDisabled": false,
+              "Title": "Book"
+            },
+            {
+              "Ticks": 639225792000000000,
+              "Time": {
+                "Hours": 16,
+                "Minutes": 0,
+                "Seconds": 0,
+                "Milliseconds": 0,
+                "Ticks": 576000000000,
+                "Days": 0,
+                "TotalDays": 0.6666666666666666,
+                "TotalHours": 16,
+                "TotalMilliseconds": 57600000,
+                "TotalMinutes": 960,
+                "TotalSeconds": 57600
+              },
+              "Duration": {
+                "Hours": 1,
+                "Minutes": 0,
+                "Seconds": 0,
+                "Milliseconds": 0,
+                "Ticks": 36000000000,
+                "Days": 0,
+                "TotalDays": 0.041666666666666664,
+                "TotalHours": 1,
+                "TotalMilliseconds": 3600000,
+                "TotalMinutes": 60,
+                "TotalSeconds": 3600
+              },
+              "ResourceIds": null,
+              "IsDisabled": false,
+              "Title": "Book"
+            },
+            {
+              "Ticks": 639225810000000000,
+              "Time": {
+                "Hours": 16,
+                "Minutes": 30,
+                "Seconds": 0,
+                "Milliseconds": 0,
+                "Ticks": 594000000000,
+                "Days": 0,
+                "TotalDays": 0.6875,
+                "TotalHours": 16.5,
+                "TotalMilliseconds": 59400000,
+                "TotalMinutes": 990,
+                "TotalSeconds": 59400
+              },
+              "Duration": {
+                "Hours": 1,
+                "Minutes": 0,
+                "Seconds": 0,
+                "Milliseconds": 0,
+                "Ticks": 36000000000,
+                "Days": 0,
+                "TotalDays": 0.041666666666666664,
+                "TotalHours": 1,
+                "TotalMilliseconds": 3600000,
+                "TotalMinutes": 60,
+                "TotalSeconds": 3600
+              },
+              "ResourceIds": null,
+              "IsDisabled": false,
+              "Title": "Book"
+            },
+            {
+              "Ticks": 639225828000000000,
+              "Time": {
+                "Hours": 17,
+                "Minutes": 0,
+                "Seconds": 0,
+                "Milliseconds": 0,
+                "Ticks": 612000000000,
+                "Days": 0,
+                "TotalDays": 0.7083333333333333,
+                "TotalHours": 17,
+                "TotalMilliseconds": 61200000,
+                "TotalMinutes": 1020,
+                "TotalSeconds": 61200
+              },
+              "Duration": {
+                "Hours": 1,
+                "Minutes": 0,
+                "Seconds": 0,
+                "Milliseconds": 0,
+                "Ticks": 36000000000,
+                "Days": 0,
+                "TotalDays": 0.041666666666666664,
+                "TotalHours": 1,
+                "TotalMilliseconds": 3600000,
+                "TotalMinutes": 60,
+                "TotalSeconds": 3600
+              },
+              "ResourceIds": null,
+              "IsDisabled": false,
+              "Title": "Book"
+            },
+            {
+              "Ticks": 639225846000000000,
+              "Time": {
+                "Hours": 17,
+                "Minutes": 30,
+                "Seconds": 0,
+                "Milliseconds": 0,
+                "Ticks": 630000000000,
+                "Days": 0,
+                "TotalDays": 0.7291666666666666,
+                "TotalHours": 17.5,
+                "TotalMilliseconds": 63000000,
+                "TotalMinutes": 1050,
+                "TotalSeconds": 63000
+              },
+              "Duration": {
+                "Hours": 1,
+                "Minutes": 0,
+                "Seconds": 0,
+                "Milliseconds": 0,
+                "Ticks": 36000000000,
+                "Days": 0,
+                "TotalDays": 0.041666666666666664,
+                "TotalHours": 1,
+                "TotalMilliseconds": 3600000,
+                "TotalMinutes": 60,
+                "TotalSeconds": 3600
+              },
+              "ResourceIds": null,
+              "IsDisabled": false,
+              "Title": "Book"
+            }
+          ]
+        },
+        {
+          "Name": "Late",
+          "Order": 2,
+          "AvailableSpots": [
+            {
+              "Ticks": 639225864000000000,
+              "Time": {
+                "Hours": 18,
+                "Minutes": 0,
+                "Seconds": 0,
+                "Milliseconds": 0,
+                "Ticks": 648000000000,
+                "Days": 0,
+                "TotalDays": 0.75,
+                "TotalHours": 18,
+                "TotalMilliseconds": 64800000,
+                "TotalMinutes": 1080,
+                "TotalSeconds": 64800
+              },
+              "Duration": {
+                "Hours": 1,
+                "Minutes": 0,
+                "Seconds": 0,
+                "Milliseconds": 0,
+                "Ticks": 36000000000,
+                "Days": 0,
+                "TotalDays": 0.041666666666666664,
+                "TotalHours": 1,
+                "TotalMilliseconds": 3600000,
+                "TotalMinutes": 60,
+                "TotalSeconds": 3600
+              },
+              "ResourceIds": null,
+              "IsDisabled": false,
+              "Title": "Book"
+            },
+            {
+              "Ticks": 639225882000000000,
+              "Time": {
+                "Hours": 18,
+                "Minutes": 30,
+                "Seconds": 0,
+                "Milliseconds": 0,
+                "Ticks": 666000000000,
+                "Days": 0,
+                "TotalDays": 0.7708333333333333,
+                "TotalHours": 18.5,
+                "TotalMilliseconds": 66600000,
+                "TotalMinutes": 1110,
+                "TotalSeconds": 66600
+              },
+              "Duration": {
+                "Hours": 1,
+                "Minutes": 0,
+                "Seconds": 0,
+                "Milliseconds": 0,
+                "Ticks": 36000000000,
+                "Days": 0,
+                "TotalDays": 0.041666666666666664,
+                "TotalHours": 1,
+                "TotalMilliseconds": 3600000,
+                "TotalMinutes": 60,
+                "TotalSeconds": 3600
+              },
+              "ResourceIds": null,
+              "IsDisabled": false,
+              "Title": "Book"
+            },
+            {
+              "Ticks": 639225900000000000,
+              "Time": {
+                "Hours": 19,
+                "Minutes": 0,
+                "Seconds": 0,
+                "Milliseconds": 0,
+                "Ticks": 684000000000,
+                "Days": 0,
+                "TotalDays": 0.7916666666666666,
+                "TotalHours": 19,
+                "TotalMilliseconds": 68400000,
+                "TotalMinutes": 1140,
+                "TotalSeconds": 68400
+              },
+              "Duration": {
+                "Hours": 1,
+                "Minutes": 0,
+                "Seconds": 0,
+                "Milliseconds": 0,
+                "Ticks": 36000000000,
+                "Days": 0,
+                "TotalDays": 0.041666666666666664,
+                "TotalHours": 1,
+                "TotalMilliseconds": 3600000,
+                "TotalMinutes": 60,
+                "TotalSeconds": 3600
+              },
+              "ResourceIds": null,
+              "IsDisabled": false,
+              "Title": "Book"
+            },
+            {
+              "Ticks": 639225918000000000,
+              "Time": {
+                "Hours": 19,
+                "Minutes": 30,
+                "Seconds": 0,
+                "Milliseconds": 0,
+                "Ticks": 702000000000,
+                "Days": 0,
+                "TotalDays": 0.8125,
+                "TotalHours": 19.5,
+                "TotalMilliseconds": 70200000,
+                "TotalMinutes": 1170,
+                "TotalSeconds": 70200
+              },
+              "Duration": {
+                "Hours": 1,
+                "Minutes": 0,
+                "Seconds": 0,
+                "Milliseconds": 0,
+                "Ticks": 36000000000,
+                "Days": 0,
+                "TotalDays": 0.041666666666666664,
+                "TotalHours": 1,
+                "TotalMilliseconds": 3600000,
+                "TotalMinutes": 60,
+                "TotalSeconds": 3600
+              },
+              "ResourceIds": null,
+              "IsDisabled": false,
+              "Title": "Book"
+            },
+            {
+              "Ticks": 639225936000000000,
+              "Time": {
+                "Hours": 20,
+                "Minutes": 0,
+                "Seconds": 0,
+                "Milliseconds": 0,
+                "Ticks": 720000000000,
+                "Days": 0,
+                "TotalDays": 0.8333333333333333,
+                "TotalHours": 20,
+                "TotalMilliseconds": 72000000,
+                "TotalMinutes": 1200,
+                "TotalSeconds": 72000
+              },
+              "Duration": {
+                "Hours": 1,
+                "Minutes": 0,
+                "Seconds": 0,
+                "Milliseconds": 0,
+                "Ticks": 36000000000,
+                "Days": 0,
+                "TotalDays": 0.041666666666666664,
+                "TotalHours": 1,
+                "TotalMilliseconds": 3600000,
+                "TotalMinutes": 60,
+                "TotalSeconds": 3600
+              },
+              "ResourceIds": null,
+              "IsDisabled": false,
+              "Title": "Book"
+            },
+            {
+              "Ticks": 639225954000000000,
+              "Time": {
+                "Hours": 20,
+                "Minutes": 30,
+                "Seconds": 0,
+                "Milliseconds": 0,
+                "Ticks": 738000000000,
+                "Days": 0,
+                "TotalDays": 0.8541666666666666,
+                "TotalHours": 20.5,
+                "TotalMilliseconds": 73800000,
+                "TotalMinutes": 1230,
+                "TotalSeconds": 73800
+              },
+              "Duration": {
+                "Hours": 1,
+                "Minutes": 0,
+                "Seconds": 0,
+                "Milliseconds": 0,
+                "Ticks": 36000000000,
+                "Days": 0,
+                "TotalDays": 0.041666666666666664,
+                "TotalHours": 1,
+                "TotalMilliseconds": 3600000,
+                "TotalMinutes": 60,
+                "TotalSeconds": 3600
+              },
+              "ResourceIds": null,
+              "IsDisabled": false,
+              "Title": "Book"
+            },
+            {
+              "Ticks": 639225972000000000,
+              "Time": {
+                "Hours": 21,
+                "Minutes": 0,
+                "Seconds": 0,
+                "Milliseconds": 0,
+                "Ticks": 756000000000,
+                "Days": 0,
+                "TotalDays": 0.875,
+                "TotalHours": 21,
+                "TotalMilliseconds": 75600000,
+                "TotalMinutes": 1260,
+                "TotalSeconds": 75600
+              },
+              "Duration": {
+                "Hours": 1,
+                "Minutes": 0,
+                "Seconds": 0,
+                "Milliseconds": 0,
+                "Ticks": 36000000000,
+                "Days": 0,
+                "TotalDays": 0.041666666666666664,
+                "TotalHours": 1,
+                "TotalMilliseconds": 3600000,
+                "TotalMinutes": 60,
+                "TotalSeconds": 3600
+              },
+              "ResourceIds": null,
+              "IsDisabled": false,
+              "Title": "Book"
+            }
+          ]
+        }
+      ],
+      "OpeningTime": {
+        "Hours": 7,
+        "Minutes": 0,
+        "Seconds": 0,
+        "Milliseconds": 0,
+        "Ticks": 252000000000,
+        "Days": 0,
+        "TotalDays": 0.29166666666666663,
+        "TotalHours": 7,
+        "TotalMilliseconds": 25200000,
+        "TotalMinutes": 420,
+        "TotalSeconds": 25200
+      },
+      "ClosingTime": {
+        "Hours": 22,
+        "Minutes": 0,
+        "Seconds": 0,
+        "Milliseconds": 0,
+        "Ticks": 792000000000,
+        "Days": 0,
+        "TotalDays": 0.9166666666666666,
+        "TotalHours": 22,
+        "TotalMilliseconds": 79200000,
+        "TotalMinutes": 1320,
+        "TotalSeconds": 79200
+      }
+    },
+    {
+      "Date": "/Date(1787011200000)/",
+      "BookingGroups": [
+        {
+          "Name": "Morning",
+          "Order": 0,
+          "AvailableSpots": [
+            {
+              "Ticks": 639226332000000000,
+              "Time": {
+                "Hours": 7,
+                "Minutes": 0,
+                "Seconds": 0,
+                "Milliseconds": 0,
+                "Ticks": 252000000000,
+                "Days": 0,
+                "TotalDays": 0.29166666666666663,
+                "TotalHours": 7,
+                "TotalMilliseconds": 25200000,
+                "TotalMinutes": 420,
+                "TotalSeconds": 25200
+              },
+              "Duration": {
+                "Hours": 1,
+                "Minutes": 0,
+                "Seconds": 0,
+                "Milliseconds": 0,
+                "Ticks": 36000000000,
+                "Days": 0,
+                "TotalDays": 0.041666666666666664,
+                "TotalHours": 1,
+                "TotalMilliseconds": 3600000,
+                "TotalMinutes": 60,
+                "TotalSeconds": 3600
+              },
+              "ResourceIds": null,
+              "IsDisabled": false,
+              "Title": "Book"
+            },
+            {
+              "Ticks": 639226350000000000,
+              "Time": {
+                "Hours": 7,
+                "Minutes": 30,
+                "Seconds": 0,
+                "Milliseconds": 0,
+                "Ticks": 270000000000,
+                "Days": 0,
+                "TotalDays": 0.3125,
+                "TotalHours": 7.5,
+                "TotalMilliseconds": 27000000,
+                "TotalMinutes": 450,
+                "TotalSeconds": 27000
+              },
+              "Duration": {
+                "Hours": 1,
+                "Minutes": 0,
+                "Seconds": 0,
+                "Milliseconds": 0,
+                "Ticks": 36000000000,
+                "Days": 0,
+                "TotalDays": 0.041666666666666664,
+                "TotalHours": 1,
+                "TotalMilliseconds": 3600000,
+                "TotalMinutes": 60,
+                "TotalSeconds": 3600
+              },
+              "ResourceIds": null,
+              "IsDisabled": false,
+              "Title": "Book"
+            },
+            {
+              "Ticks": 639226368000000000,
+              "Time": {
+                "Hours": 8,
+                "Minutes": 0,
+                "Seconds": 0,
+                "Milliseconds": 0,
+                "Ticks": 288000000000,
+                "Days": 0,
+                "TotalDays": 0.3333333333333333,
+                "TotalHours": 8,
+                "TotalMilliseconds": 28800000,
+                "TotalMinutes": 480,
+                "TotalSeconds": 28800
+              },
+              "Duration": {
+                "Hours": 1,
+                "Minutes": 0,
+                "Seconds": 0,
+                "Milliseconds": 0,
+                "Ticks": 36000000000,
+                "Days": 0,
+                "TotalDays": 0.041666666666666664,
+                "TotalHours": 1,
+                "TotalMilliseconds": 3600000,
+                "TotalMinutes": 60,
+                "TotalSeconds": 3600
+              },
+              "ResourceIds": null,
+              "IsDisabled": false,
+              "Title": "Book"
+            },
+            {
+              "Ticks": 639226386000000000,
+              "Time": {
+                "Hours": 8,
+                "Minutes": 30,
+                "Seconds": 0,
+                "Milliseconds": 0,
+                "Ticks": 306000000000,
+                "Days": 0,
+                "TotalDays": 0.35416666666666663,
+                "TotalHours": 8.5,
+                "TotalMilliseconds": 30600000,
+                "TotalMinutes": 510,
+                "TotalSeconds": 30600
+              },
+              "Duration": {
+                "Hours": 1,
+                "Minutes": 0,
+                "Seconds": 0,
+                "Milliseconds": 0,
+                "Ticks": 36000000000,
+                "Days": 0,
+                "TotalDays": 0.041666666666666664,
+                "TotalHours": 1,
+                "TotalMilliseconds": 3600000,
+                "TotalMinutes": 60,
+                "TotalSeconds": 3600
+              },
+              "ResourceIds": null,
+              "IsDisabled": false,
+              "Title": "Book"
+            },
+            {
+              "Ticks": 639226404000000000,
+              "Time": {
+                "Hours": 9,
+                "Minutes": 0,
+                "Seconds": 0,
+                "Milliseconds": 0,
+                "Ticks": 324000000000,
+                "Days": 0,
+                "TotalDays": 0.375,
+                "TotalHours": 9,
+                "TotalMilliseconds": 32400000,
+                "TotalMinutes": 540,
+                "TotalSeconds": 32400
+              },
+              "Duration": {
+                "Hours": 1,
+                "Minutes": 0,
+                "Seconds": 0,
+                "Milliseconds": 0,
+                "Ticks": 36000000000,
+                "Days": 0,
+                "TotalDays": 0.041666666666666664,
+                "TotalHours": 1,
+                "TotalMilliseconds": 3600000,
+                "TotalMinutes": 60,
+                "TotalSeconds": 3600
+              },
+              "ResourceIds": null,
+              "IsDisabled": false,
+              "Title": "Book"
+            },
+            {
+              "Ticks": 639226422000000000,
+              "Time": {
+                "Hours": 9,
+                "Minutes": 30,
+                "Seconds": 0,
+                "Milliseconds": 0,
+                "Ticks": 342000000000,
+                "Days": 0,
+                "TotalDays": 0.3958333333333333,
+                "TotalHours": 9.5,
+                "TotalMilliseconds": 34200000,
+                "TotalMinutes": 570,
+                "TotalSeconds": 34200
+              },
+              "Duration": {
+                "Hours": 1,
+                "Minutes": 0,
+                "Seconds": 0,
+                "Milliseconds": 0,
+                "Ticks": 36000000000,
+                "Days": 0,
+                "TotalDays": 0.041666666666666664,
+                "TotalHours": 1,
+                "TotalMilliseconds": 3600000,
+                "TotalMinutes": 60,
+                "TotalSeconds": 3600
+              },
+              "ResourceIds": null,
+              "IsDisabled": false,
+              "Title": "Book"
+            },
+            {
+              "Ticks": 639226440000000000,
+              "Time": {
+                "Hours": 10,
+                "Minutes": 0,
+                "Seconds": 0,
+                "Milliseconds": 0,
+                "Ticks": 360000000000,
+                "Days": 0,
+                "TotalDays": 0.41666666666666663,
+                "TotalHours": 10,
+                "TotalMilliseconds": 36000000,
+                "TotalMinutes": 600,
+                "TotalSeconds": 36000
+              },
+              "Duration": {
+                "Hours": 1,
+                "Minutes": 0,
+                "Seconds": 0,
+                "Milliseconds": 0,
+                "Ticks": 36000000000,
+                "Days": 0,
+                "TotalDays": 0.041666666666666664,
+                "TotalHours": 1,
+                "TotalMilliseconds": 3600000,
+                "TotalMinutes": 60,
+                "TotalSeconds": 3600
+              },
+              "ResourceIds": null,
+              "IsDisabled": false,
+              "Title": "Book"
+            },
+            {
+              "Ticks": 639226458000000000,
+              "Time": {
+                "Hours": 10,
+                "Minutes": 30,
+                "Seconds": 0,
+                "Milliseconds": 0,
+                "Ticks": 378000000000,
+                "Days": 0,
+                "TotalDays": 0.4375,
+                "TotalHours": 10.5,
+                "TotalMilliseconds": 37800000,
+                "TotalMinutes": 630,
+                "TotalSeconds": 37800
+              },
+              "Duration": {
+                "Hours": 1,
+                "Minutes": 0,
+                "Seconds": 0,
+                "Milliseconds": 0,
+                "Ticks": 36000000000,
+                "Days": 0,
+                "TotalDays": 0.041666666666666664,
+                "TotalHours": 1,
+                "TotalMilliseconds": 3600000,
+                "TotalMinutes": 60,
+                "TotalSeconds": 3600
+              },
+              "ResourceIds": null,
+              "IsDisabled": false,
+              "Title": "Book"
+            },
+            {
+              "Ticks": 639226476000000000,
+              "Time": {
+                "Hours": 11,
+                "Minutes": 0,
+                "Seconds": 0,
+                "Milliseconds": 0,
+                "Ticks": 396000000000,
+                "Days": 0,
+                "TotalDays": 0.4583333333333333,
+                "TotalHours": 11,
+                "TotalMilliseconds": 39600000,
+                "TotalMinutes": 660,
+                "TotalSeconds": 39600
+              },
+              "Duration": {
+                "Hours": 1,
+                "Minutes": 0,
+                "Seconds": 0,
+                "Milliseconds": 0,
+                "Ticks": 36000000000,
+                "Days": 0,
+                "TotalDays": 0.041666666666666664,
+                "TotalHours": 1,
+                "TotalMilliseconds": 3600000,
+                "TotalMinutes": 60,
+                "TotalSeconds": 3600
+              },
+              "ResourceIds": null,
+              "IsDisabled": false,
+              "Title": "Book"
+            },
+            {
+              "Ticks": 639226494000000000,
+              "Time": {
+                "Hours": 11,
+                "Minutes": 30,
+                "Seconds": 0,
+                "Milliseconds": 0,
+                "Ticks": 414000000000,
+                "Days": 0,
+                "TotalDays": 0.47916666666666663,
+                "TotalHours": 11.5,
+                "TotalMilliseconds": 41400000,
+                "TotalMinutes": 690,
+                "TotalSeconds": 41400
+              },
+              "Duration": {
+                "Hours": 1,
+                "Minutes": 0,
+                "Seconds": 0,
+                "Milliseconds": 0,
+                "Ticks": 36000000000,
+                "Days": 0,
+                "TotalDays": 0.041666666666666664,
+                "TotalHours": 1,
+                "TotalMilliseconds": 3600000,
+                "TotalMinutes": 60,
+                "TotalSeconds": 3600
+              },
+              "ResourceIds": null,
+              "IsDisabled": false,
+              "Title": "Book"
+            }
+          ]
+        },
+        {
+          "Name": "Afternoon",
+          "Order": 1,
+          "AvailableSpots": [
+            {
+              "Ticks": 639226512000000000,
+              "Time": {
+                "Hours": 12,
+                "Minutes": 0,
+                "Seconds": 0,
+                "Milliseconds": 0,
+                "Ticks": 432000000000,
+                "Days": 0,
+                "TotalDays": 0.5,
+                "TotalHours": 12,
+                "TotalMilliseconds": 43200000,
+                "TotalMinutes": 720,
+                "TotalSeconds": 43200
+              },
+              "Duration": {
+                "Hours": 1,
+                "Minutes": 0,
+                "Seconds": 0,
+                "Milliseconds": 0,
+                "Ticks": 36000000000,
+                "Days": 0,
+                "TotalDays": 0.041666666666666664,
+                "TotalHours": 1,
+                "TotalMilliseconds": 3600000,
+                "TotalMinutes": 60,
+                "TotalSeconds": 3600
+              },
+              "ResourceIds": null,
+              "IsDisabled": false,
+              "Title": "Book"
+            },
+            {
+              "Ticks": 639226530000000000,
+              "Time": {
+                "Hours": 12,
+                "Minutes": 30,
+                "Seconds": 0,
+                "Milliseconds": 0,
+                "Ticks": 450000000000,
+                "Days": 0,
+                "TotalDays": 0.5208333333333333,
+                "TotalHours": 12.5,
+                "TotalMilliseconds": 45000000,
+                "TotalMinutes": 750,
+                "TotalSeconds": 45000
+              },
+              "Duration": {
+                "Hours": 1,
+                "Minutes": 0,
+                "Seconds": 0,
+                "Milliseconds": 0,
+                "Ticks": 36000000000,
+                "Days": 0,
+                "TotalDays": 0.041666666666666664,
+                "TotalHours": 1,
+                "TotalMilliseconds": 3600000,
+                "TotalMinutes": 60,
+                "TotalSeconds": 3600
+              },
+              "ResourceIds": null,
+              "IsDisabled": false,
+              "Title": "Book"
+            },
+            {
+              "Ticks": 639226548000000000,
+              "Time": {
+                "Hours": 13,
+                "Minutes": 0,
+                "Seconds": 0,
+                "Milliseconds": 0,
+                "Ticks": 468000000000,
+                "Days": 0,
+                "TotalDays": 0.5416666666666666,
+                "TotalHours": 13,
+                "TotalMilliseconds": 46800000,
+                "TotalMinutes": 780,
+                "TotalSeconds": 46800
+              },
+              "Duration": {
+                "Hours": 1,
+                "Minutes": 0,
+                "Seconds": 0,
+                "Milliseconds": 0,
+                "Ticks": 36000000000,
+                "Days": 0,
+                "TotalDays": 0.041666666666666664,
+                "TotalHours": 1,
+                "TotalMilliseconds": 3600000,
+                "TotalMinutes": 60,
+                "TotalSeconds": 3600
+              },
+              "ResourceIds": null,
+              "IsDisabled": false,
+              "Title": "Book"
+            },
+            {
+              "Ticks": 639226566000000000,
+              "Time": {
+                "Hours": 13,
+                "Minutes": 30,
+                "Seconds": 0,
+                "Milliseconds": 0,
+                "Ticks": 486000000000,
+                "Days": 0,
+                "TotalDays": 0.5625,
+                "TotalHours": 13.5,
+                "TotalMilliseconds": 48600000,
+                "TotalMinutes": 810,
+                "TotalSeconds": 48600
+              },
+              "Duration": {
+                "Hours": 1,
+                "Minutes": 0,
+                "Seconds": 0,
+                "Milliseconds": 0,
+                "Ticks": 36000000000,
+                "Days": 0,
+                "TotalDays": 0.041666666666666664,
+                "TotalHours": 1,
+                "TotalMilliseconds": 3600000,
+                "TotalMinutes": 60,
+                "TotalSeconds": 3600
+              },
+              "ResourceIds": null,
+              "IsDisabled": false,
+              "Title": "Book"
+            },
+            {
+              "Ticks": 639226584000000000,
+              "Time": {
+                "Hours": 14,
+                "Minutes": 0,
+                "Seconds": 0,
+                "Milliseconds": 0,
+                "Ticks": 504000000000,
+                "Days": 0,
+                "TotalDays": 0.5833333333333333,
+                "TotalHours": 14,
+                "TotalMilliseconds": 50400000,
+                "TotalMinutes": 840,
+                "TotalSeconds": 50400
+              },
+              "Duration": {
+                "Hours": 1,
+                "Minutes": 0,
+                "Seconds": 0,
+                "Milliseconds": 0,
+                "Ticks": 36000000000,
+                "Days": 0,
+                "TotalDays": 0.041666666666666664,
+                "TotalHours": 1,
+                "TotalMilliseconds": 3600000,
+                "TotalMinutes": 60,
+                "TotalSeconds": 3600
+              },
+              "ResourceIds": null,
+              "IsDisabled": false,
+              "Title": "Book"
+            },
+            {
+              "Ticks": 639226602000000000,
+              "Time": {
+                "Hours": 14,
+                "Minutes": 30,
+                "Seconds": 0,
+                "Milliseconds": 0,
+                "Ticks": 522000000000,
+                "Days": 0,
+                "TotalDays": 0.6041666666666666,
+                "TotalHours": 14.5,
+                "TotalMilliseconds": 52200000,
+                "TotalMinutes": 870,
+                "TotalSeconds": 52200
+              },
+              "Duration": {
+                "Hours": 1,
+                "Minutes": 0,
+                "Seconds": 0,
+                "Milliseconds": 0,
+                "Ticks": 36000000000,
+                "Days": 0,
+                "TotalDays": 0.041666666666666664,
+                "TotalHours": 1,
+                "TotalMilliseconds": 3600000,
+                "TotalMinutes": 60,
+                "TotalSeconds": 3600
+              },
+              "ResourceIds": null,
+              "IsDisabled": false,
+              "Title": "Book"
+            },
+            {
+              "Ticks": 639226620000000000,
+              "Time": {
+                "Hours": 15,
+                "Minutes": 0,
+                "Seconds": 0,
+                "Milliseconds": 0,
+                "Ticks": 540000000000,
+                "Days": 0,
+                "TotalDays": 0.625,
+                "TotalHours": 15,
+                "TotalMilliseconds": 54000000,
+                "TotalMinutes": 900,
+                "TotalSeconds": 54000
+              },
+              "Duration": {
+                "Hours": 1,
+                "Minutes": 0,
+                "Seconds": 0,
+                "Milliseconds": 0,
+                "Ticks": 36000000000,
+                "Days": 0,
+                "TotalDays": 0.041666666666666664,
+                "TotalHours": 1,
+                "TotalMilliseconds": 3600000,
+                "TotalMinutes": 60,
+                "TotalSeconds": 3600
+              },
+              "ResourceIds": null,
+              "IsDisabled": false,
+              "Title": "Book"
+            },
+            {
+              "Ticks": 639226638000000000,
+              "Time": {
+                "Hours": 15,
+                "Minutes": 30,
+                "Seconds": 0,
+                "Milliseconds": 0,
+                "Ticks": 558000000000,
+                "Days": 0,
+                "TotalDays": 0.6458333333333333,
+                "TotalHours": 15.5,
+                "TotalMilliseconds": 55800000,
+                "TotalMinutes": 930,
+                "TotalSeconds": 55800
+              },
+              "Duration": {
+                "Hours": 1,
+                "Minutes": 0,
+                "Seconds": 0,
+                "Milliseconds": 0,
+                "Ticks": 36000000000,
+                "Days": 0,
+                "TotalDays": 0.041666666666666664,
+                "TotalHours": 1,
+                "TotalMilliseconds": 3600000,
+                "TotalMinutes": 60,
+                "TotalSeconds": 3600
+              },
+              "ResourceIds": null,
+              "IsDisabled": false,
+              "Title": "Book"
+            },
+            {
+              "Ticks": 639226656000000000,
+              "Time": {
+                "Hours": 16,
+                "Minutes": 0,
+                "Seconds": 0,
+                "Milliseconds": 0,
+                "Ticks": 576000000000,
+                "Days": 0,
+                "TotalDays": 0.6666666666666666,
+                "TotalHours": 16,
+                "TotalMilliseconds": 57600000,
+                "TotalMinutes": 960,
+                "TotalSeconds": 57600
+              },
+              "Duration": {
+                "Hours": 1,
+                "Minutes": 0,
+                "Seconds": 0,
+                "Milliseconds": 0,
+                "Ticks": 36000000000,
+                "Days": 0,
+                "TotalDays": 0.041666666666666664,
+                "TotalHours": 1,
+                "TotalMilliseconds": 3600000,
+                "TotalMinutes": 60,
+                "TotalSeconds": 3600
+              },
+              "ResourceIds": null,
+              "IsDisabled": false,
+              "Title": "Book"
+            },
+            {
+              "Ticks": 639226674000000000,
+              "Time": {
+                "Hours": 16,
+                "Minutes": 30,
+                "Seconds": 0,
+                "Milliseconds": 0,
+                "Ticks": 594000000000,
+                "Days": 0,
+                "TotalDays": 0.6875,
+                "TotalHours": 16.5,
+                "TotalMilliseconds": 59400000,
+                "TotalMinutes": 990,
+                "TotalSeconds": 59400
+              },
+              "Duration": {
+                "Hours": 1,
+                "Minutes": 0,
+                "Seconds": 0,
+                "Milliseconds": 0,
+                "Ticks": 36000000000,
+                "Days": 0,
+                "TotalDays": 0.041666666666666664,
+                "TotalHours": 1,
+                "TotalMilliseconds": 3600000,
+                "TotalMinutes": 60,
+                "TotalSeconds": 3600
+              },
+              "ResourceIds": null,
+              "IsDisabled": false,
+              "Title": "Book"
+            },
+            {
+              "Ticks": 639226692000000000,
+              "Time": {
+                "Hours": 17,
+                "Minutes": 0,
+                "Seconds": 0,
+                "Milliseconds": 0,
+                "Ticks": 612000000000,
+                "Days": 0,
+                "TotalDays": 0.7083333333333333,
+                "TotalHours": 17,
+                "TotalMilliseconds": 61200000,
+                "TotalMinutes": 1020,
+                "TotalSeconds": 61200
+              },
+              "Duration": {
+                "Hours": 1,
+                "Minutes": 0,
+                "Seconds": 0,
+                "Milliseconds": 0,
+                "Ticks": 36000000000,
+                "Days": 0,
+                "TotalDays": 0.041666666666666664,
+                "TotalHours": 1,
+                "TotalMilliseconds": 3600000,
+                "TotalMinutes": 60,
+                "TotalSeconds": 3600
+              },
+              "ResourceIds": null,
+              "IsDisabled": false,
+              "Title": "Book"
+            },
+            {
+              "Ticks": 639226710000000000,
+              "Time": {
+                "Hours": 17,
+                "Minutes": 30,
+                "Seconds": 0,
+                "Milliseconds": 0,
+                "Ticks": 630000000000,
+                "Days": 0,
+                "TotalDays": 0.7291666666666666,
+                "TotalHours": 17.5,
+                "TotalMilliseconds": 63000000,
+                "TotalMinutes": 1050,
+                "TotalSeconds": 63000
+              },
+              "Duration": {
+                "Hours": 1,
+                "Minutes": 0,
+                "Seconds": 0,
+                "Milliseconds": 0,
+                "Ticks": 36000000000,
+                "Days": 0,
+                "TotalDays": 0.041666666666666664,
+                "TotalHours": 1,
+                "TotalMilliseconds": 3600000,
+                "TotalMinutes": 60,
+                "TotalSeconds": 3600
+              },
+              "ResourceIds": null,
+              "IsDisabled": false,
+              "Title": "Book"
+            }
+          ]
+        },
+        {
+          "Name": "Late",
+          "Order": 2,
+          "AvailableSpots": [
+            {
+              "Ticks": 639226728000000000,
+              "Time": {
+                "Hours": 18,
+                "Minutes": 0,
+                "Seconds": 0,
+                "Milliseconds": 0,
+                "Ticks": 648000000000,
+                "Days": 0,
+                "TotalDays": 0.75,
+                "TotalHours": 18,
+                "TotalMilliseconds": 64800000,
+                "TotalMinutes": 1080,
+                "TotalSeconds": 64800
+              },
+              "Duration": {
+                "Hours": 1,
+                "Minutes": 0,
+                "Seconds": 0,
+                "Milliseconds": 0,
+                "Ticks": 36000000000,
+                "Days": 0,
+                "TotalDays": 0.041666666666666664,
+                "TotalHours": 1,
+                "TotalMilliseconds": 3600000,
+                "TotalMinutes": 60,
+                "TotalSeconds": 3600
+              },
+              "ResourceIds": null,
+              "IsDisabled": false,
+              "Title": "Book"
+            },
+            {
+              "Ticks": 639226746000000000,
+              "Time": {
+                "Hours": 18,
+                "Minutes": 30,
+                "Seconds": 0,
+                "Milliseconds": 0,
+                "Ticks": 666000000000,
+                "Days": 0,
+                "TotalDays": 0.7708333333333333,
+                "TotalHours": 18.5,
+                "TotalMilliseconds": 66600000,
+                "TotalMinutes": 1110,
+                "TotalSeconds": 66600
+              },
+              "Duration": {
+                "Hours": 1,
+                "Minutes": 0,
+                "Seconds": 0,
+                "Milliseconds": 0,
+                "Ticks": 36000000000,
+                "Days": 0,
+                "TotalDays": 0.041666666666666664,
+                "TotalHours": 1,
+                "TotalMilliseconds": 3600000,
+                "TotalMinutes": 60,
+                "TotalSeconds": 3600
+              },
+              "ResourceIds": null,
+              "IsDisabled": false,
+              "Title": "Book"
+            },
+            {
+              "Ticks": 639226764000000000,
+              "Time": {
+                "Hours": 19,
+                "Minutes": 0,
+                "Seconds": 0,
+                "Milliseconds": 0,
+                "Ticks": 684000000000,
+                "Days": 0,
+                "TotalDays": 0.7916666666666666,
+                "TotalHours": 19,
+                "TotalMilliseconds": 68400000,
+                "TotalMinutes": 1140,
+                "TotalSeconds": 68400
+              },
+              "Duration": {
+                "Hours": 1,
+                "Minutes": 0,
+                "Seconds": 0,
+                "Milliseconds": 0,
+                "Ticks": 36000000000,
+                "Days": 0,
+                "TotalDays": 0.041666666666666664,
+                "TotalHours": 1,
+                "TotalMilliseconds": 3600000,
+                "TotalMinutes": 60,
+                "TotalSeconds": 3600
+              },
+              "ResourceIds": null,
+              "IsDisabled": false,
+              "Title": "Book"
+            },
+            {
+              "Ticks": 639226782000000000,
+              "Time": {
+                "Hours": 19,
+                "Minutes": 30,
+                "Seconds": 0,
+                "Milliseconds": 0,
+                "Ticks": 702000000000,
+                "Days": 0,
+                "TotalDays": 0.8125,
+                "TotalHours": 19.5,
+                "TotalMilliseconds": 70200000,
+                "TotalMinutes": 1170,
+                "TotalSeconds": 70200
+              },
+              "Duration": {
+                "Hours": 1,
+                "Minutes": 0,
+                "Seconds": 0,
+                "Milliseconds": 0,
+                "Ticks": 36000000000,
+                "Days": 0,
+                "TotalDays": 0.041666666666666664,
+                "TotalHours": 1,
+                "TotalMilliseconds": 3600000,
+                "TotalMinutes": 60,
+                "TotalSeconds": 3600
+              },
+              "ResourceIds": null,
+              "IsDisabled": false,
+              "Title": "Book"
+            },
+            {
+              "Ticks": 639226800000000000,
+              "Time": {
+                "Hours": 20,
+                "Minutes": 0,
+                "Seconds": 0,
+                "Milliseconds": 0,
+                "Ticks": 720000000000,
+                "Days": 0,
+                "TotalDays": 0.8333333333333333,
+                "TotalHours": 20,
+                "TotalMilliseconds": 72000000,
+                "TotalMinutes": 1200,
+                "TotalSeconds": 72000
+              },
+              "Duration": {
+                "Hours": 1,
+                "Minutes": 0,
+                "Seconds": 0,
+                "Milliseconds": 0,
+                "Ticks": 36000000000,
+                "Days": 0,
+                "TotalDays": 0.041666666666666664,
+                "TotalHours": 1,
+                "TotalMilliseconds": 3600000,
+                "TotalMinutes": 60,
+                "TotalSeconds": 3600
+              },
+              "ResourceIds": null,
+              "IsDisabled": false,
+              "Title": "Book"
+            },
+            {
+              "Ticks": 639226818000000000,
+              "Time": {
+                "Hours": 20,
+                "Minutes": 30,
+                "Seconds": 0,
+                "Milliseconds": 0,
+                "Ticks": 738000000000,
+                "Days": 0,
+                "TotalDays": 0.8541666666666666,
+                "TotalHours": 20.5,
+                "TotalMilliseconds": 73800000,
+                "TotalMinutes": 1230,
+                "TotalSeconds": 73800
+              },
+              "Duration": {
+                "Hours": 1,
+                "Minutes": 0,
+                "Seconds": 0,
+                "Milliseconds": 0,
+                "Ticks": 36000000000,
+                "Days": 0,
+                "TotalDays": 0.041666666666666664,
+                "TotalHours": 1,
+                "TotalMilliseconds": 3600000,
+                "TotalMinutes": 60,
+                "TotalSeconds": 3600
+              },
+              "ResourceIds": null,
+              "IsDisabled": false,
+              "Title": "Book"
+            },
+            {
+              "Ticks": 639226836000000000,
+              "Time": {
+                "Hours": 21,
+                "Minutes": 0,
+                "Seconds": 0,
+                "Milliseconds": 0,
+                "Ticks": 756000000000,
+                "Days": 0,
+                "TotalDays": 0.875,
+                "TotalHours": 21,
+                "TotalMilliseconds": 75600000,
+                "TotalMinutes": 1260,
+                "TotalSeconds": 75600
+              },
+              "Duration": {
+                "Hours": 1,
+                "Minutes": 0,
+                "Seconds": 0,
+                "Milliseconds": 0,
+                "Ticks": 36000000000,
+                "Days": 0,
+                "TotalDays": 0.041666666666666664,
+                "TotalHours": 1,
+                "TotalMilliseconds": 3600000,
+                "TotalMinutes": 60,
+                "TotalSeconds": 3600
+              },
+              "ResourceIds": null,
+              "IsDisabled": false,
+              "Title": "Book"
+            }
+          ]
+        }
+      ],
+      "OpeningTime": {
+        "Hours": 7,
+        "Minutes": 0,
+        "Seconds": 0,
+        "Milliseconds": 0,
+        "Ticks": 252000000000,
+        "Days": 0,
+        "TotalDays": 0.29166666666666663,
+        "TotalHours": 7,
+        "TotalMilliseconds": 25200000,
+        "TotalMinutes": 420,
+        "TotalSeconds": 25200
+      },
+      "ClosingTime": {
+        "Hours": 22,
+        "Minutes": 0,
+        "Seconds": 0,
+        "Milliseconds": 0,
+        "Ticks": 792000000000,
+        "Days": 0,
+        "TotalDays": 0.9166666666666666,
+        "TotalHours": 22,
+        "TotalMilliseconds": 79200000,
+        "TotalMinutes": 1320,
+        "TotalSeconds": 79200
+      }
+    }
+  ]
+}

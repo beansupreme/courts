@@ -1,0 +1,2395 @@
+{
+  "status": 200,
+  "data": {
+    "ee74a5d3-e156-4359-ac7b-aca90aac41c3": {
+      "ID": "ee74a5d3-e156-4359-ac7b-aca90aac41c3",
+      "RecordName": "Banfield Park - Tennis - Court #1",
+      "LocationId": "d24b7485-7ee0-444f-a054-c51476b1f9a9",
+      "Description": "For more information or maintenance please call 250.361.0361",
+      "Email": null,
+      "Address": {
+        "ID": "0b3053b1-2636-4893-bf79-c6381a787f49",
+        "Street": "Tennis Courts, Banfield Park, Victoria, BC V9A 3A7",
+        "City": "Victoria West",
+        "StateProvID": 515,
+        "CountryID": 38,
+        "PostalCode": "V9A 3A7",
+        "Latitude": null,
+        "Longitude": null
+      },
+      "Phone": null,
+      "FacilityType": "Tennis",
+      "Latitude": 48.436905,
+      "Longitude": -123.387604,
+      "UpUpFacilityLatitude": 48.436897,
+      "UpUpFacilityLongitude": -123.387696,
+      "ShowTo": "Public",
+      "CalendarDisplayDaysBtnLabel": "Book",
+      "DurationAll": 30,
+      "OnlineMinimumBookingSlots": 2,
+      "ParkId": "banfield_park",
+      "ParkName": "Banfield Park",
+      "FacilityTypeId": "tennis",
+      "FacilityNumber": "1",
+      "Notice": null,
+      "ButtonLabel": "Book Court",
+      "Hours": {
+        "Wed": {
+          "Day": "Wed",
+          "StartTime": "0700",
+          "EndTime": "2200"
+        },
+        "Thu": {
+          "Day": "Thu",
+          "StartTime": "0700",
+          "EndTime": "2200"
+        },
+        "Fri": {
+          "Day": "Fri",
+          "StartTime": "0700",
+          "EndTime": "2200"
+        },
+        "Sat": {
+          "Day": "Sat",
+          "StartTime": "0700",
+          "EndTime": "2200"
+        },
+        "Sun": {
+          "Day": "Sun",
+          "StartTime": "0700",
+          "EndTime": "2200"
+        },
+        "Mon": {
+          "Day": "Mon",
+          "StartTime": "0700",
+          "EndTime": "2200"
+        },
+        "Tue": {
+          "Day": "Tue",
+          "StartTime": "0700",
+          "EndTime": "2200"
+        }
+      },
+      "Dates": {
+        "2026-08-16": {
+          "Day": "Sun",
+          "Date": "2026-08-16",
+          "StartTime": "0700",
+          "EndTime": "2200",
+          "Events": [
+            {
+              "ID": "0f5efa20-803f-465e-b517-3fa9a63f3188",
+              "Subject": "Son, Owen",
+              "StartTime": "0900",
+              "EndTime": "1000"
+            },
+            {
+              "ID": "60763e1a-d6c9-4f16-b9ff-fab7323e9b69",
+              "Subject": "Son, Owen",
+              "StartTime": "1800",
+              "EndTime": "1930"
+            }
+          ],
+          "Availabilities": [
+            {
+              "Schedule": "Sunday, August 16, 2026 3:30pm - 6:00pm",
+              "StartTime": "1530",
+              "EndTime": "1800"
+            },
+            {
+              "Schedule": "Sunday, August 16, 2026 7:30pm - 10:00pm",
+              "StartTime": "1930",
+              "EndTime": "2200"
+            }
+          ]
+        },
+        "2026-08-17": {
+          "Day": "Mon",
+          "Date": "2026-08-17",
+          "StartTime": "0700",
+          "EndTime": "2200",
+          "Events": [
+            {
+              "ID": "61bdc9e0-93e9-403b-9528-d860492aafc1",
+              "Subject": "Dumonceaux, Logan",
+              "StartTime": "1800",
+              "EndTime": "2000"
+            }
+          ],
+          "Availabilities": [
+            {
+              "Schedule": "Monday, August 17, 2026 7:00am - 6:00pm",
+              "StartTime": "0700",
+              "EndTime": "1800"
+            },
+            {
+              "Schedule": "Monday, August 17, 2026 8:00pm - 10:00pm",
+              "StartTime": "2000",
+              "EndTime": "2200"
+            }
+          ]
+        },
+        "2026-08-18": {
+          "Day": "Tue",
+          "Date": "2026-08-18",
+          "StartTime": "0700",
+          "EndTime": "2200",
+          "Events": [
+            {
+              "ID": "277301e9-644e-4721-8f9a-59d5f0205390",
+              "Subject": "Phenuff, Logan",
+              "StartTime": "1900",
+              "EndTime": "2000"
+            }
+          ],
+          "Availabilities": [
+            {
+              "Schedule": "Tuesday, August 18, 2026 7:00am - 7:00pm",
+              "StartTime": "0700",
+              "EndTime": "1900"
+            },
+            {
+              "Schedule": "Tuesday, August 18, 2026 8:00pm - 10:00pm",
+              "StartTime": "2000",
+              "EndTime": "2200"
+            }
+          ]
+        },
+        "2026-08-19": {
+          "Day": "Wed",
+          "Date": "2026-08-19",
+          "StartTime": "0700",
+          "EndTime": "2200",
+          "Events": [
+            {
+              "ID": "8d17197d-15fd-4ba0-9fd4-3e97e2e844e8",
+              "Subject": "Dewji, Nina",
+              "StartTime": "1200",
+              "EndTime": "1300"
+            },
+            {
+              "ID": "06f90308-7095-49af-9a3c-ef645a7be915",
+              "Subject": "Dumonceaux, Logan",
+              "StartTime": "1800",
+              "EndTime": "2000"
+            }
+          ],
+          "Availabilities": [
+            {
+              "Schedule": "Wednesday, August 19, 2026 7:00am - 12:00pm",
+              "StartTime": "0700",
+              "EndTime": "1200"
+            },
+            {
+              "Schedule": "Wednesday, August 19, 2026 1:00pm - 6:00pm",
+              "StartTime": "1300",
+              "EndTime": "1800"
+            },
+            {
+              "Schedule": "Wednesday, August 19, 2026 8:00pm - 10:00pm",
+              "StartTime": "2000",
+              "EndTime": "2200"
+            }
+          ]
+        },
+        "2026-08-20": {
+          "Day": "Thu",
+          "Date": "2026-08-20",
+          "StartTime": "0700",
+          "EndTime": "2200",
+          "Availabilities": [
+            {
+              "Schedule": "Thursday, August 20, 2026 7:00am - 10:00pm",
+              "StartTime": "0700",
+              "EndTime": "2200"
+            }
+          ]
+        },
+        "2026-08-21": {
+          "Day": "Fri",
+          "Date": "2026-08-21",
+          "StartTime": "0700",
+          "EndTime": "2200",
+          "Availabilities": [
+            {
+              "Schedule": "Friday, August 21, 2026 7:00am - 10:00pm",
+              "StartTime": "0700",
+              "EndTime": "2200"
+            }
+          ]
+        },
+        "2026-08-22": {
+          "Day": "Sat",
+          "Date": "2026-08-22",
+          "StartTime": "0700",
+          "EndTime": "2200",
+          "Availabilities": [
+            {
+              "Schedule": "Saturday, August 22, 2026 7:00am - 10:00pm",
+              "StartTime": "0700",
+              "EndTime": "2200"
+            }
+          ]
+        },
+        "2026-08-23": {
+          "Day": "Sun",
+          "Date": "2026-08-23",
+          "StartTime": "0700",
+          "EndTime": "2200",
+          "Availabilities": [
+            {
+              "Schedule": "Sunday, August 23, 2026 7:00am - 10:00pm",
+              "StartTime": "0700",
+              "EndTime": "2200"
+            }
+          ]
+        },
+        "2026-08-24": {
+          "Day": "Mon",
+          "Date": "2026-08-24",
+          "StartTime": "0700",
+          "EndTime": "2200",
+          "Availabilities": [
+            {
+              "Schedule": "Monday, August 24, 2026 7:00am - 10:00pm",
+              "StartTime": "0700",
+              "EndTime": "2200"
+            }
+          ]
+        },
+        "2026-08-25": {
+          "Day": "Tue",
+          "Date": "2026-08-25",
+          "StartTime": "0700",
+          "EndTime": "2200",
+          "Availabilities": [
+            {
+              "Schedule": "Tuesday, August 25, 2026 7:00am - 10:00pm",
+              "StartTime": "0700",
+              "EndTime": "2200"
+            }
+          ]
+        },
+        "2026-08-26": {
+          "Day": "Wed",
+          "Date": "2026-08-26",
+          "StartTime": "0700",
+          "EndTime": "2200",
+          "Availabilities": [
+            {
+              "Schedule": "Wednesday, August 26, 2026 7:00am - 10:00pm",
+              "StartTime": "0700",
+              "EndTime": "2200"
+            }
+          ]
+        },
+        "2026-08-27": {
+          "Day": "Thu",
+          "Date": "2026-08-27",
+          "StartTime": "0700",
+          "EndTime": "2200",
+          "Availabilities": [
+            {
+              "Schedule": "Thursday, August 27, 2026 7:00am - 10:00pm",
+              "StartTime": "0700",
+              "EndTime": "2200"
+            }
+          ]
+        },
+        "2026-08-28": {
+          "Day": "Fri",
+          "Date": "2026-08-28",
+          "StartTime": "0700",
+          "EndTime": "2200",
+          "Availabilities": [
+            {
+              "Schedule": "Friday, August 28, 2026 7:00am - 10:00pm",
+              "StartTime": "0700",
+              "EndTime": "2200"
+            }
+          ]
+        },
+        "2026-08-29": {
+          "Day": "Sat",
+          "Date": "2026-08-29",
+          "StartTime": "0700",
+          "EndTime": "2200",
+          "Availabilities": [
+            {
+              "Schedule": "Saturday, August 29, 2026 7:00am - 10:00pm",
+              "StartTime": "0700",
+              "EndTime": "2200"
+            }
+          ]
+        },
+        "2026-08-30": {
+          "Day": "Sun",
+          "Date": "2026-08-30",
+          "StartTime": "0700",
+          "EndTime": "2200",
+          "Availabilities": [
+            {
+              "Schedule": "Sunday, August 30, 2026 7:00am - 10:00pm",
+              "StartTime": "0700",
+              "EndTime": "2200"
+            }
+          ]
+        },
+        "2026-08-31": {
+          "Day": "Mon",
+          "Date": "2026-08-31",
+          "StartTime": "0700",
+          "EndTime": "2200",
+          "Availabilities": [
+            {
+              "Schedule": "Monday, August 31, 2026 7:00am - 10:00pm",
+              "StartTime": "0700",
+              "EndTime": "2200"
+            }
+          ]
+        },
+        "2026-09-01": {
+          "Day": "Tue",
+          "Date": "2026-09-01",
+          "StartTime": "0700",
+          "EndTime": "2200",
+          "Availabilities": [
+            {
+              "Schedule": "Tuesday, September 1, 2026 7:00am - 10:00pm",
+              "StartTime": "0700",
+              "EndTime": "2200"
+            }
+          ]
+        },
+        "2026-09-02": {
+          "Day": "Wed",
+          "Date": "2026-09-02",
+          "StartTime": "0700",
+          "EndTime": "2200",
+          "Availabilities": [
+            {
+              "Schedule": "Wednesday, September 2, 2026 7:00am - 10:00pm",
+              "StartTime": "0700",
+              "EndTime": "2200"
+            }
+          ]
+        },
+        "2026-09-03": {
+          "Day": "Thu",
+          "Date": "2026-09-03",
+          "StartTime": "0700",
+          "EndTime": "2200",
+          "Availabilities": [
+            {
+              "Schedule": "Thursday, September 3, 2026 7:00am - 10:00pm",
+              "StartTime": "0700",
+              "EndTime": "2200"
+            }
+          ]
+        },
+        "2026-09-04": {
+          "Day": "Fri",
+          "Date": "2026-09-04",
+          "StartTime": "0700",
+          "EndTime": "2200",
+          "Availabilities": [
+            {
+              "Schedule": "Friday, September 4, 2026 7:00am - 10:00pm",
+              "StartTime": "0700",
+              "EndTime": "2200"
+            }
+          ]
+        },
+        "2026-09-05": {
+          "Day": "Sat",
+          "Date": "2026-09-05",
+          "StartTime": "0700",
+          "EndTime": "2200",
+          "Availabilities": [
+            {
+              "Schedule": "Saturday, September 5, 2026 7:00am - 10:00pm",
+              "StartTime": "0700",
+              "EndTime": "2200"
+            }
+          ]
+        },
+        "2026-09-06": {
+          "Day": "Sun",
+          "Date": "2026-09-06",
+          "StartTime": "0700",
+          "EndTime": "2200",
+          "Availabilities": [
+            {
+              "Schedule": "Sunday, September 6, 2026 7:00am - 10:00pm",
+              "StartTime": "0700",
+              "EndTime": "2200"
+            }
+          ]
+        }
+      }
+    },
+    "a1a7ac3f-5662-4598-a1c8-6dcf6aaa821f": {
+      "ID": "a1a7ac3f-5662-4598-a1c8-6dcf6aaa821f",
+      "RecordName": "Banfield Park - Tennis - Court #2",
+      "LocationId": "d24b7485-7ee0-444f-a054-c51476b1f9a9",
+      "Description": "For more information or maintenance please call 250.361.0361",
+      "Email": null,
+      "Address": {
+        "ID": "2814ab53-54b2-4375-8b6c-c29951da4a03",
+        "Street": "Tennis Courts, Banfield Park, Victoria, BC V9A 3A7",
+        "City": "",
+        "StateProvID": 515,
+        "CountryID": 38,
+        "PostalCode": "",
+        "Latitude": null,
+        "Longitude": null
+      },
+      "Phone": null,
+      "FacilityType": "Tennis",
+      "Latitude": 48.436905,
+      "Longitude": -123.387604,
+      "UpUpFacilityLatitude": 48.436907,
+      "UpUpFacilityLongitude": -123.387509,
+      "ShowTo": "Public",
+      "CalendarDisplayDaysBtnLabel": "Book",
+      "DurationAll": 30,
+      "OnlineMinimumBookingSlots": 2,
+      "ParkId": "banfield_park",
+      "ParkName": "Banfield Park",
+      "FacilityTypeId": "tennis",
+      "FacilityNumber": "2",
+      "Notice": null,
+      "ButtonLabel": "Book Court",
+      "Hours": {
+        "Wed": {
+          "Day": "Wed",
+          "StartTime": "0700",
+          "EndTime": "2200"
+        },
+        "Thu": {
+          "Day": "Thu",
+          "StartTime": "0700",
+          "EndTime": "2200"
+        },
+        "Fri": {
+          "Day": "Fri",
+          "StartTime": "0700",
+          "EndTime": "2200"
+        },
+        "Sat": {
+          "Day": "Sat",
+          "StartTime": "0700",
+          "EndTime": "2200"
+        },
+        "Sun": {
+          "Day": "Sun",
+          "StartTime": "0700",
+          "EndTime": "2200"
+        },
+        "Mon": {
+          "Day": "Mon",
+          "StartTime": "0700",
+          "EndTime": "2200"
+        },
+        "Tue": {
+          "Day": "Tue",
+          "StartTime": "0700",
+          "EndTime": "2200"
+        }
+      },
+      "Dates": {
+        "2026-08-16": {
+          "Day": "Sun",
+          "Date": "2026-08-16",
+          "StartTime": "0700",
+          "EndTime": "2200",
+          "Availabilities": [
+            {
+              "Schedule": "Sunday, August 16, 2026 3:30pm - 10:00pm",
+              "StartTime": "1530",
+              "EndTime": "2200"
+            }
+          ]
+        },
+        "2026-08-17": {
+          "Day": "Mon",
+          "Date": "2026-08-17",
+          "StartTime": "0700",
+          "EndTime": "2200",
+          "Availabilities": [
+            {
+              "Schedule": "Monday, August 17, 2026 7:00am - 10:00pm",
+              "StartTime": "0700",
+              "EndTime": "2200"
+            }
+          ]
+        },
+        "2026-08-18": {
+          "Day": "Tue",
+          "Date": "2026-08-18",
+          "StartTime": "0700",
+          "EndTime": "2200",
+          "Availabilities": [
+            {
+              "Schedule": "Tuesday, August 18, 2026 7:00am - 10:00pm",
+              "StartTime": "0700",
+              "EndTime": "2200"
+            }
+          ]
+        },
+        "2026-08-19": {
+          "Day": "Wed",
+          "Date": "2026-08-19",
+          "StartTime": "0700",
+          "EndTime": "2200",
+          "Events": [
+            {
+              "ID": "36385710-34ed-46ad-9bd7-05b645048069",
+              "Subject": "Zylak, Jason",
+              "StartTime": "1800",
+              "EndTime": "1930"
+            }
+          ],
+          "Availabilities": [
+            {
+              "Schedule": "Wednesday, August 19, 2026 7:00am - 6:00pm",
+              "StartTime": "0700",
+              "EndTime": "1800"
+            },
+            {
+              "Schedule": "Wednesday, August 19, 2026 7:30pm - 10:00pm",
+              "StartTime": "1930",
+              "EndTime": "2200"
+            }
+          ]
+        },
+        "2026-08-20": {
+          "Day": "Thu",
+          "Date": "2026-08-20",
+          "StartTime": "0700",
+          "EndTime": "2200",
+          "Availabilities": [
+            {
+              "Schedule": "Thursday, August 20, 2026 7:00am - 10:00pm",
+              "StartTime": "0700",
+              "EndTime": "2200"
+            }
+          ]
+        },
+        "2026-08-21": {
+          "Day": "Fri",
+          "Date": "2026-08-21",
+          "StartTime": "0700",
+          "EndTime": "2200",
+          "Availabilities": [
+            {
+              "Schedule": "Friday, August 21, 2026 7:00am - 10:00pm",
+              "StartTime": "0700",
+              "EndTime": "2200"
+            }
+          ]
+        },
+        "2026-08-22": {
+          "Day": "Sat",
+          "Date": "2026-08-22",
+          "StartTime": "0700",
+          "EndTime": "2200",
+          "Events": [
+            {
+              "ID": "7fae49c2-48e7-4884-93eb-7b14e64215be",
+              "Subject": "Brant, Erin",
+              "StartTime": "1200",
+              "EndTime": "1400"
+            }
+          ],
+          "Availabilities": [
+            {
+              "Schedule": "Saturday, August 22, 2026 7:00am - 12:00pm",
+              "StartTime": "0700",
+              "EndTime": "1200"
+            },
+            {
+              "Schedule": "Saturday, August 22, 2026 2:00pm - 10:00pm",
+              "StartTime": "1400",
+              "EndTime": "2200"
+            }
+          ]
+        },
+        "2026-08-23": {
+          "Day": "Sun",
+          "Date": "2026-08-23",
+          "StartTime": "0700",
+          "EndTime": "2200",
+          "Availabilities": [
+            {
+              "Schedule": "Sunday, August 23, 2026 7:00am - 10:00pm",
+              "StartTime": "0700",
+              "EndTime": "2200"
+            }
+          ]
+        },
+        "2026-08-24": {
+          "Day": "Mon",
+          "Date": "2026-08-24",
+          "StartTime": "0700",
+          "EndTime": "2200",
+          "Availabilities": [
+            {
+              "Schedule": "Monday, August 24, 2026 7:00am - 10:00pm",
+              "StartTime": "0700",
+              "EndTime": "2200"
+            }
+          ]
+        },
+        "2026-08-25": {
+          "Day": "Tue",
+          "Date": "2026-08-25",
+          "StartTime": "0700",
+          "EndTime": "2200",
+          "Availabilities": [
+            {
+              "Schedule": "Tuesday, August 25, 2026 7:00am - 10:00pm",
+              "StartTime": "0700",
+              "EndTime": "2200"
+            }
+          ]
+        },
+        "2026-08-26": {
+          "Day": "Wed",
+          "Date": "2026-08-26",
+          "StartTime": "0700",
+          "EndTime": "2200",
+          "Availabilities": [
+            {
+              "Schedule": "Wednesday, August 26, 2026 7:00am - 10:00pm",
+              "StartTime": "0700",
+              "EndTime": "2200"
+            }
+          ]
+        },
+        "2026-08-27": {
+          "Day": "Thu",
+          "Date": "2026-08-27",
+          "StartTime": "0700",
+          "EndTime": "2200",
+          "Availabilities": [
+            {
+              "Schedule": "Thursday, August 27, 2026 7:00am - 10:00pm",
+              "StartTime": "0700",
+              "EndTime": "2200"
+            }
+          ]
+        },
+        "2026-08-28": {
+          "Day": "Fri",
+          "Date": "2026-08-28",
+          "StartTime": "0700",
+          "EndTime": "2200",
+          "Availabilities": [
+            {
+              "Schedule": "Friday, August 28, 2026 7:00am - 10:00pm",
+              "StartTime": "0700",
+              "EndTime": "2200"
+            }
+          ]
+        },
+        "2026-08-29": {
+          "Day": "Sat",
+          "Date": "2026-08-29",
+          "StartTime": "0700",
+          "EndTime": "2200",
+          "Availabilities": [
+            {
+              "Schedule": "Saturday, August 29, 2026 7:00am - 10:00pm",
+              "StartTime": "0700",
+              "EndTime": "2200"
+            }
+          ]
+        },
+        "2026-08-30": {
+          "Day": "Sun",
+          "Date": "2026-08-30",
+          "StartTime": "0700",
+          "EndTime": "2200",
+          "Availabilities": [
+            {
+              "Schedule": "Sunday, August 30, 2026 7:00am - 10:00pm",
+              "StartTime": "0700",
+              "EndTime": "2200"
+            }
+          ]
+        },
+        "2026-08-31": {
+          "Day": "Mon",
+          "Date": "2026-08-31",
+          "StartTime": "0700",
+          "EndTime": "2200",
+          "Availabilities": [
+            {
+              "Schedule": "Monday, August 31, 2026 7:00am - 10:00pm",
+              "StartTime": "0700",
+              "EndTime": "2200"
+            }
+          ]
+        },
+        "2026-09-01": {
+          "Day": "Tue",
+          "Date": "2026-09-01",
+          "StartTime": "0700",
+          "EndTime": "2200",
+          "Availabilities": [
+            {
+              "Schedule": "Tuesday, September 1, 2026 7:00am - 10:00pm",
+              "StartTime": "0700",
+              "EndTime": "2200"
+            }
+          ]
+        },
+        "2026-09-02": {
+          "Day": "Wed",
+          "Date": "2026-09-02",
+          "StartTime": "0700",
+          "EndTime": "2200",
+          "Availabilities": [
+            {
+              "Schedule": "Wednesday, September 2, 2026 7:00am - 10:00pm",
+              "StartTime": "0700",
+              "EndTime": "2200"
+            }
+          ]
+        },
+        "2026-09-03": {
+          "Day": "Thu",
+          "Date": "2026-09-03",
+          "StartTime": "0700",
+          "EndTime": "2200",
+          "Availabilities": [
+            {
+              "Schedule": "Thursday, September 3, 2026 7:00am - 10:00pm",
+              "StartTime": "0700",
+              "EndTime": "2200"
+            }
+          ]
+        },
+        "2026-09-04": {
+          "Day": "Fri",
+          "Date": "2026-09-04",
+          "StartTime": "0700",
+          "EndTime": "2200",
+          "Availabilities": [
+            {
+              "Schedule": "Friday, September 4, 2026 7:00am - 10:00pm",
+              "StartTime": "0700",
+              "EndTime": "2200"
+            }
+          ]
+        },
+        "2026-09-05": {
+          "Day": "Sat",
+          "Date": "2026-09-05",
+          "StartTime": "0700",
+          "EndTime": "2200",
+          "Availabilities": [
+            {
+              "Schedule": "Saturday, September 5, 2026 7:00am - 10:00pm",
+              "StartTime": "0700",
+              "EndTime": "2200"
+            }
+          ]
+        },
+        "2026-09-06": {
+          "Day": "Sun",
+          "Date": "2026-09-06",
+          "StartTime": "0700",
+          "EndTime": "2200",
+          "Availabilities": [
+            {
+              "Schedule": "Sunday, September 6, 2026 7:00am - 10:00pm",
+              "StartTime": "0700",
+              "EndTime": "2200"
+            }
+          ]
+        }
+      }
+    },
+    "cd7df715-f983-4a74-87cb-dfe2fd612eae": {
+      "ID": "cd7df715-f983-4a74-87cb-dfe2fd612eae",
+      "RecordName": "Barnard Park - Pickleball - Court #1",
+      "LocationId": "d24b7485-7ee0-444f-a054-c51476b1f9a9",
+      "Description": "For more information or maintenance please call 250.361.0361",
+      "Email": "parkspermits@victoria.ca",
+      "Address": {
+        "ID": "ddf07517-1e5c-49cd-8a17-571f1c80b618",
+        "Street": "Tennis Courts, 300 Barnard Ave, Victoria, BC V9A 5B9",
+        "City": "Victoria",
+        "StateProvID": 515,
+        "CountryID": 38,
+        "PostalCode": "",
+        "Latitude": null,
+        "Longitude": null
+      },
+      "Phone": "(250) 361-0361",
+      "FacilityType": "Pickleball",
+      "Latitude": 48.430212,
+      "Longitude": -123.393565,
+      "UpUpFacilityLatitude": 48.430238,
+      "UpUpFacilityLongitude": -123.393643,
+      "ShowTo": "Public",
+      "CalendarDisplayDaysBtnLabel": "Book",
+      "DurationAll": 30,
+      "OnlineMinimumBookingSlots": 2,
+      "ParkId": "barnard_park",
+      "ParkName": "Barnard Park",
+      "FacilityTypeId": "pickleball",
+      "FacilityNumber": "1",
+      "Notice": null,
+      "ButtonLabel": "Book Court",
+      "Hours": {
+        "Wed": {
+          "Day": "Wed",
+          "StartTime": "0700",
+          "EndTime": "2200"
+        },
+        "Thu": {
+          "Day": "Thu",
+          "StartTime": "0700",
+          "EndTime": "2200"
+        },
+        "Fri": {
+          "Day": "Fri",
+          "StartTime": "0700",
+          "EndTime": "2200"
+        },
+        "Sat": {
+          "Day": "Sat",
+          "StartTime": "0700",
+          "EndTime": "2200"
+        },
+        "Sun": {
+          "Day": "Sun",
+          "StartTime": "0700",
+          "EndTime": "2200"
+        },
+        "Mon": {
+          "Day": "Mon",
+          "StartTime": "0700",
+          "EndTime": "2200"
+        },
+        "Tue": {
+          "Day": "Tue",
+          "StartTime": "0700",
+          "EndTime": "2200"
+        }
+      },
+      "Dates": {
+        "2026-08-16": {
+          "Day": "Sun",
+          "Date": "2026-08-16",
+          "StartTime": "0700",
+          "EndTime": "2200",
+          "Availabilities": [
+            {
+              "Schedule": "Sunday, August 16, 2026 3:30pm - 10:00pm",
+              "StartTime": "1530",
+              "EndTime": "2200"
+            }
+          ]
+        },
+        "2026-08-17": {
+          "Day": "Mon",
+          "Date": "2026-08-17",
+          "StartTime": "0700",
+          "EndTime": "2200",
+          "Events": [
+            {
+              "ID": "bc18c95f-7549-46cd-9154-411b267f3963",
+              "Subject": "Crawford, Marsha",
+              "StartTime": "1300",
+              "EndTime": "1500"
+            }
+          ],
+          "Availabilities": [
+            {
+              "Schedule": "Monday, August 17, 2026 7:00am - 1:00pm",
+              "StartTime": "0700",
+              "EndTime": "1300"
+            },
+            {
+              "Schedule": "Monday, August 17, 2026 3:00pm - 10:00pm",
+              "StartTime": "1500",
+              "EndTime": "2200"
+            }
+          ]
+        },
+        "2026-08-18": {
+          "Day": "Tue",
+          "Date": "2026-08-18",
+          "StartTime": "0700",
+          "EndTime": "2200",
+          "Availabilities": [
+            {
+              "Schedule": "Tuesday, August 18, 2026 7:00am - 10:00pm",
+              "StartTime": "0700",
+              "EndTime": "2200"
+            }
+          ]
+        },
+        "2026-08-19": {
+          "Day": "Wed",
+          "Date": "2026-08-19",
+          "StartTime": "0700",
+          "EndTime": "2200",
+          "Events": [
+            {
+              "ID": "d522792b-dda2-4f22-802f-2bbde72e532c",
+              "Subject": "Kenny, Elizabeth",
+              "StartTime": "1030",
+              "EndTime": "1230"
+            },
+            {
+              "ID": "5b6a967d-ad64-4077-8ba6-dbe81a312321",
+              "Subject": "Sloan, Maryann",
+              "StartTime": "1700",
+              "EndTime": "1900"
+            }
+          ],
+          "Availabilities": [
+            {
+              "Schedule": "Wednesday, August 19, 2026 7:00am - 10:30am",
+              "StartTime": "0700",
+              "EndTime": "1030"
+            },
+            {
+              "Schedule": "Wednesday, August 19, 2026 12:30pm - 5:00pm",
+              "StartTime": "1230",
+              "EndTime": "1700"
+            },
+            {
+              "Schedule": "Wednesday, August 19, 2026 7:00pm - 10:00pm",
+              "StartTime": "1900",
+              "EndTime": "2200"
+            }
+          ]
+        },
+        "2026-08-20": {
+          "Day": "Thu",
+          "Date": "2026-08-20",
+          "StartTime": "0700",
+          "EndTime": "2200",
+          "Availabilities": [
+            {
+              "Schedule": "Thursday, August 20, 2026 7:00am - 10:00pm",
+              "StartTime": "0700",
+              "EndTime": "2200"
+            }
+          ]
+        },
+        "2026-08-21": {
+          "Day": "Fri",
+          "Date": "2026-08-21",
+          "StartTime": "0700",
+          "EndTime": "2200",
+          "Events": [
+            {
+              "ID": "d4bc7f46-4acc-4952-90f9-003d083fb7bb",
+              "Subject": "Sloan, Maryann",
+              "StartTime": "1700",
+              "EndTime": "1900"
+            }
+          ],
+          "Availabilities": [
+            {
+              "Schedule": "Friday, August 21, 2026 7:00am - 5:00pm",
+              "StartTime": "0700",
+              "EndTime": "1700"
+            },
+            {
+              "Schedule": "Friday, August 21, 2026 7:00pm - 10:00pm",
+              "StartTime": "1900",
+              "EndTime": "2200"
+            }
+          ]
+        },
+        "2026-08-22": {
+          "Day": "Sat",
+          "Date": "2026-08-22",
+          "StartTime": "0700",
+          "EndTime": "2200",
+          "Availabilities": [
+            {
+              "Schedule": "Saturday, August 22, 2026 7:00am - 10:00pm",
+              "StartTime": "0700",
+              "EndTime": "2200"
+            }
+          ]
+        },
+        "2026-08-23": {
+          "Day": "Sun",
+          "Date": "2026-08-23",
+          "StartTime": "0700",
+          "EndTime": "2200",
+          "Availabilities": [
+            {
+              "Schedule": "Sunday, August 23, 2026 7:00am - 10:00pm",
+              "StartTime": "0700",
+              "EndTime": "2200"
+            }
+          ]
+        },
+        "2026-08-24": {
+          "Day": "Mon",
+          "Date": "2026-08-24",
+          "StartTime": "0700",
+          "EndTime": "2200",
+          "Availabilities": [
+            {
+              "Schedule": "Monday, August 24, 2026 7:00am - 10:00pm",
+              "StartTime": "0700",
+              "EndTime": "2200"
+            }
+          ]
+        },
+        "2026-08-25": {
+          "Day": "Tue",
+          "Date": "2026-08-25",
+          "StartTime": "0700",
+          "EndTime": "2200",
+          "Availabilities": [
+            {
+              "Schedule": "Tuesday, August 25, 2026 7:00am - 10:00pm",
+              "StartTime": "0700",
+              "EndTime": "2200"
+            }
+          ]
+        },
+        "2026-08-26": {
+          "Day": "Wed",
+          "Date": "2026-08-26",
+          "StartTime": "0700",
+          "EndTime": "2200",
+          "Availabilities": [
+            {
+              "Schedule": "Wednesday, August 26, 2026 7:00am - 10:00pm",
+              "StartTime": "0700",
+              "EndTime": "2200"
+            }
+          ]
+        },
+        "2026-08-27": {
+          "Day": "Thu",
+          "Date": "2026-08-27",
+          "StartTime": "0700",
+          "EndTime": "2200",
+          "Availabilities": [
+            {
+              "Schedule": "Thursday, August 27, 2026 7:00am - 10:00pm",
+              "StartTime": "0700",
+              "EndTime": "2200"
+            }
+          ]
+        },
+        "2026-08-28": {
+          "Day": "Fri",
+          "Date": "2026-08-28",
+          "StartTime": "0700",
+          "EndTime": "2200",
+          "Availabilities": [
+            {
+              "Schedule": "Friday, August 28, 2026 7:00am - 10:00pm",
+              "StartTime": "0700",
+              "EndTime": "2200"
+            }
+          ]
+        },
+        "2026-08-29": {
+          "Day": "Sat",
+          "Date": "2026-08-29",
+          "StartTime": "0700",
+          "EndTime": "2200",
+          "Availabilities": [
+            {
+              "Schedule": "Saturday, August 29, 2026 7:00am - 10:00pm",
+              "StartTime": "0700",
+              "EndTime": "2200"
+            }
+          ]
+        },
+        "2026-08-30": {
+          "Day": "Sun",
+          "Date": "2026-08-30",
+          "StartTime": "0700",
+          "EndTime": "2200",
+          "Availabilities": [
+            {
+              "Schedule": "Sunday, August 30, 2026 7:00am - 10:00pm",
+              "StartTime": "0700",
+              "EndTime": "2200"
+            }
+          ]
+        },
+        "2026-08-31": {
+          "Day": "Mon",
+          "Date": "2026-08-31",
+          "StartTime": "0700",
+          "EndTime": "2200",
+          "Availabilities": [
+            {
+              "Schedule": "Monday, August 31, 2026 7:00am - 10:00pm",
+              "StartTime": "0700",
+              "EndTime": "2200"
+            }
+          ]
+        },
+        "2026-09-01": {
+          "Day": "Tue",
+          "Date": "2026-09-01",
+          "StartTime": "0700",
+          "EndTime": "2200",
+          "Availabilities": [
+            {
+              "Schedule": "Tuesday, September 1, 2026 7:00am - 10:00pm",
+              "StartTime": "0700",
+              "EndTime": "2200"
+            }
+          ]
+        },
+        "2026-09-02": {
+          "Day": "Wed",
+          "Date": "2026-09-02",
+          "StartTime": "0700",
+          "EndTime": "2200",
+          "Availabilities": [
+            {
+              "Schedule": "Wednesday, September 2, 2026 7:00am - 10:00pm",
+              "StartTime": "0700",
+              "EndTime": "2200"
+            }
+          ]
+        },
+        "2026-09-03": {
+          "Day": "Thu",
+          "Date": "2026-09-03",
+          "StartTime": "0700",
+          "EndTime": "2200",
+          "Availabilities": [
+            {
+              "Schedule": "Thursday, September 3, 2026 7:00am - 10:00pm",
+              "StartTime": "0700",
+              "EndTime": "2200"
+            }
+          ]
+        },
+        "2026-09-04": {
+          "Day": "Fri",
+          "Date": "2026-09-04",
+          "StartTime": "0700",
+          "EndTime": "2200",
+          "Availabilities": [
+            {
+              "Schedule": "Friday, September 4, 2026 7:00am - 10:00pm",
+              "StartTime": "0700",
+              "EndTime": "2200"
+            }
+          ]
+        },
+        "2026-09-05": {
+          "Day": "Sat",
+          "Date": "2026-09-05",
+          "StartTime": "0700",
+          "EndTime": "2200",
+          "Availabilities": [
+            {
+              "Schedule": "Saturday, September 5, 2026 7:00am - 10:00pm",
+              "StartTime": "0700",
+              "EndTime": "2200"
+            }
+          ]
+        },
+        "2026-09-06": {
+          "Day": "Sun",
+          "Date": "2026-09-06",
+          "StartTime": "0700",
+          "EndTime": "2200",
+          "Availabilities": [
+            {
+              "Schedule": "Sunday, September 6, 2026 7:00am - 10:00pm",
+              "StartTime": "0700",
+              "EndTime": "2200"
+            }
+          ]
+        }
+      }
+    },
+    "4e295f57-4b5c-4400-939a-233258ce531b": {
+      "ID": "4e295f57-4b5c-4400-939a-233258ce531b",
+      "RecordName": "Barnard Park - Pickleball - Court #2",
+      "LocationId": "d24b7485-7ee0-444f-a054-c51476b1f9a9",
+      "Description": "For more information or maintenance please call 250.361.0361",
+      "Email": null,
+      "Address": {
+        "ID": "469481e3-39ff-488a-9ad1-c6c2cf7b322f",
+        "Street": "Tennis Courts, 300 Barnard Ave, Victoria, BC V9A 5B9",
+        "City": "Victoria",
+        "StateProvID": 515,
+        "CountryID": 38,
+        "PostalCode": "",
+        "Latitude": null,
+        "Longitude": null
+      },
+      "Phone": null,
+      "FacilityType": "Pickleball",
+      "Latitude": 48.430212,
+      "Longitude": -123.393565,
+      "UpUpFacilityLatitude": 48.430176,
+      "UpUpFacilityLongitude": -123.393478,
+      "ShowTo": "Public",
+      "CalendarDisplayDaysBtnLabel": "Book",
+      "DurationAll": 30,
+      "OnlineMinimumBookingSlots": 2,
+      "ParkId": "barnard_park",
+      "ParkName": "Barnard Park",
+      "FacilityTypeId": "pickleball",
+      "FacilityNumber": "2",
+      "Notice": null,
+      "ButtonLabel": "Book Court",
+      "Hours": {
+        "Wed": {
+          "Day": "Wed",
+          "StartTime": "0700",
+          "EndTime": "2200"
+        },
+        "Thu": {
+          "Day": "Thu",
+          "StartTime": "0700",
+          "EndTime": "2200"
+        },
+        "Fri": {
+          "Day": "Fri",
+          "StartTime": "0700",
+          "EndTime": "2200"
+        },
+        "Sat": {
+          "Day": "Sat",
+          "StartTime": "0700",
+          "EndTime": "2200"
+        },
+        "Sun": {
+          "Day": "Sun",
+          "StartTime": "0700",
+          "EndTime": "2200"
+        },
+        "Mon": {
+          "Day": "Mon",
+          "StartTime": "0700",
+          "EndTime": "2200"
+        },
+        "Tue": {
+          "Day": "Tue",
+          "StartTime": "0700",
+          "EndTime": "2200"
+        }
+      },
+      "Dates": {
+        "2026-08-16": {
+          "Day": "Sun",
+          "Date": "2026-08-16",
+          "StartTime": "0700",
+          "EndTime": "2200",
+          "Events": [
+            {
+              "ID": "808653f9-ca0e-4e8f-ae5b-cb838b93aa5b",
+              "Subject": "Harris Family",
+              "StartTime": "1600",
+              "EndTime": "1700"
+            }
+          ],
+          "Availabilities": [
+            {
+              "Schedule": "Sunday, August 16, 2026 5:00pm - 10:00pm",
+              "StartTime": "1700",
+              "EndTime": "2200"
+            }
+          ]
+        },
+        "2026-08-17": {
+          "Day": "Mon",
+          "Date": "2026-08-17",
+          "StartTime": "0700",
+          "EndTime": "2200",
+          "Events": [
+            {
+              "ID": "cafe265b-6dc9-4840-bd57-5ac952761d24",
+              "Subject": "Hurren, Wanda",
+              "StartTime": "1400",
+              "EndTime": "1530"
+            }
+          ],
+          "Availabilities": [
+            {
+              "Schedule": "Monday, August 17, 2026 7:00am - 2:00pm",
+              "StartTime": "0700",
+              "EndTime": "1400"
+            },
+            {
+              "Schedule": "Monday, August 17, 2026 3:30pm - 10:00pm",
+              "StartTime": "1530",
+              "EndTime": "2200"
+            }
+          ]
+        },
+        "2026-08-18": {
+          "Day": "Tue",
+          "Date": "2026-08-18",
+          "StartTime": "0700",
+          "EndTime": "2200",
+          "Events": [
+            {
+              "ID": "dd5d5966-a256-43d6-8291-2b3b3aa0c6f0",
+              "Subject": "Fox Family",
+              "StartTime": "1000",
+              "EndTime": "1100"
+            }
+          ],
+          "Availabilities": [
+            {
+              "Schedule": "Tuesday, August 18, 2026 7:00am - 10:00am",
+              "StartTime": "0700",
+              "EndTime": "1000"
+            },
+            {
+              "Schedule": "Tuesday, August 18, 2026 11:00am - 10:00pm",
+              "StartTime": "1100",
+              "EndTime": "2200"
+            }
+          ]
+        },
+        "2026-08-19": {
+          "Day": "Wed",
+          "Date": "2026-08-19",
+          "StartTime": "0700",
+          "EndTime": "2200",
+          "Events": [
+            {
+              "ID": "44949248-8fd4-499d-8e15-59d84f9b7229",
+              "Subject": "myers, paula",
+              "StartTime": "0930",
+              "EndTime": "1100"
+            }
+          ],
+          "Availabilities": [
+            {
+              "Schedule": "Wednesday, August 19, 2026 7:00am - 9:30am",
+              "StartTime": "0700",
+              "EndTime": "0930"
+            },
+            {
+              "Schedule": "Wednesday, August 19, 2026 11:00am - 10:00pm",
+              "StartTime": "1100",
+              "EndTime": "2200"
+            }
+          ]
+        },
+        "2026-08-20": {
+          "Day": "Thu",
+          "Date": "2026-08-20",
+          "StartTime": "0700",
+          "EndTime": "2200",
+          "Events": [
+            {
+              "ID": "cf5a198d-d3ef-4ebc-8417-3082e60b1f49",
+              "Subject": "Da Silva, Bazilia",
+              "StartTime": "0800",
+              "EndTime": "0930"
+            },
+            {
+              "ID": "60cb4bf2-bab6-4570-a666-2106f5207e48",
+              "Subject": "Fox Family",
+              "StartTime": "1030",
+              "EndTime": "1130"
+            }
+          ],
+          "Availabilities": [
+            {
+              "Schedule": "Thursday, August 20, 2026 7:00am - 8:00am",
+              "StartTime": "0700",
+              "EndTime": "0800"
+            },
+            {
+              "Schedule": "Thursday, August 20, 2026 9:30am - 10:30am",
+              "StartTime": "0930",
+              "EndTime": "1030"
+            },
+            {
+              "Schedule": "Thursday, August 20, 2026 11:30am - 10:00pm",
+              "StartTime": "1130",
+              "EndTime": "2200"
+            }
+          ]
+        },
+        "2026-08-21": {
+          "Day": "Fri",
+          "Date": "2026-08-21",
+          "StartTime": "0700",
+          "EndTime": "2200",
+          "Events": [
+            {
+              "ID": "9fe0c671-b020-4c0d-b9ea-e01050e8569c",
+              "Subject": "Sloan, Maryann",
+              "StartTime": "1700",
+              "EndTime": "1900"
+            }
+          ],
+          "Availabilities": [
+            {
+              "Schedule": "Friday, August 21, 2026 7:00am - 5:00pm",
+              "StartTime": "0700",
+              "EndTime": "1700"
+            },
+            {
+              "Schedule": "Friday, August 21, 2026 7:00pm - 10:00pm",
+              "StartTime": "1900",
+              "EndTime": "2200"
+            }
+          ]
+        },
+        "2026-08-22": {
+          "Day": "Sat",
+          "Date": "2026-08-22",
+          "StartTime": "0700",
+          "EndTime": "2200",
+          "Availabilities": [
+            {
+              "Schedule": "Saturday, August 22, 2026 7:00am - 10:00pm",
+              "StartTime": "0700",
+              "EndTime": "2200"
+            }
+          ]
+        },
+        "2026-08-23": {
+          "Day": "Sun",
+          "Date": "2026-08-23",
+          "StartTime": "0700",
+          "EndTime": "2200",
+          "Availabilities": [
+            {
+              "Schedule": "Sunday, August 23, 2026 7:00am - 10:00pm",
+              "StartTime": "0700",
+              "EndTime": "2200"
+            }
+          ]
+        },
+        "2026-08-24": {
+          "Day": "Mon",
+          "Date": "2026-08-24",
+          "StartTime": "0700",
+          "EndTime": "2200",
+          "Availabilities": [
+            {
+              "Schedule": "Monday, August 24, 2026 7:00am - 10:00pm",
+              "StartTime": "0700",
+              "EndTime": "2200"
+            }
+          ]
+        },
+        "2026-08-25": {
+          "Day": "Tue",
+          "Date": "2026-08-25",
+          "StartTime": "0700",
+          "EndTime": "2200",
+          "Availabilities": [
+            {
+              "Schedule": "Tuesday, August 25, 2026 7:00am - 10:00pm",
+              "StartTime": "0700",
+              "EndTime": "2200"
+            }
+          ]
+        },
+        "2026-08-26": {
+          "Day": "Wed",
+          "Date": "2026-08-26",
+          "StartTime": "0700",
+          "EndTime": "2200",
+          "Availabilities": [
+            {
+              "Schedule": "Wednesday, August 26, 2026 7:00am - 10:00pm",
+              "StartTime": "0700",
+              "EndTime": "2200"
+            }
+          ]
+        },
+        "2026-08-27": {
+          "Day": "Thu",
+          "Date": "2026-08-27",
+          "StartTime": "0700",
+          "EndTime": "2200",
+          "Availabilities": [
+            {
+              "Schedule": "Thursday, August 27, 2026 7:00am - 10:00pm",
+              "StartTime": "0700",
+              "EndTime": "2200"
+            }
+          ]
+        },
+        "2026-08-28": {
+          "Day": "Fri",
+          "Date": "2026-08-28",
+          "StartTime": "0700",
+          "EndTime": "2200",
+          "Events": [
+            {
+              "ID": "493b4d18-67fc-404b-b856-1d8abd7cb3ce",
+              "Subject": "Da Silva, Bazilia",
+              "StartTime": "0830",
+              "EndTime": "1000"
+            }
+          ],
+          "Availabilities": [
+            {
+              "Schedule": "Friday, August 28, 2026 7:00am - 8:30am",
+              "StartTime": "0700",
+              "EndTime": "0830"
+            },
+            {
+              "Schedule": "Friday, August 28, 2026 10:00am - 10:00pm",
+              "StartTime": "1000",
+              "EndTime": "2200"
+            }
+          ]
+        },
+        "2026-08-29": {
+          "Day": "Sat",
+          "Date": "2026-08-29",
+          "StartTime": "0700",
+          "EndTime": "2200",
+          "Availabilities": [
+            {
+              "Schedule": "Saturday, August 29, 2026 7:00am - 10:00pm",
+              "StartTime": "0700",
+              "EndTime": "2200"
+            }
+          ]
+        },
+        "2026-08-30": {
+          "Day": "Sun",
+          "Date": "2026-08-30",
+          "StartTime": "0700",
+          "EndTime": "2200",
+          "Availabilities": [
+            {
+              "Schedule": "Sunday, August 30, 2026 7:00am - 10:00pm",
+              "StartTime": "0700",
+              "EndTime": "2200"
+            }
+          ]
+        },
+        "2026-08-31": {
+          "Day": "Mon",
+          "Date": "2026-08-31",
+          "StartTime": "0700",
+          "EndTime": "2200",
+          "Availabilities": [
+            {
+              "Schedule": "Monday, August 31, 2026 7:00am - 10:00pm",
+              "StartTime": "0700",
+              "EndTime": "2200"
+            }
+          ]
+        },
+        "2026-09-01": {
+          "Day": "Tue",
+          "Date": "2026-09-01",
+          "StartTime": "0700",
+          "EndTime": "2200",
+          "Availabilities": [
+            {
+              "Schedule": "Tuesday, September 1, 2026 7:00am - 10:00pm",
+              "StartTime": "0700",
+              "EndTime": "2200"
+            }
+          ]
+        },
+        "2026-09-02": {
+          "Day": "Wed",
+          "Date": "2026-09-02",
+          "StartTime": "0700",
+          "EndTime": "2200",
+          "Availabilities": [
+            {
+              "Schedule": "Wednesday, September 2, 2026 7:00am - 10:00pm",
+              "StartTime": "0700",
+              "EndTime": "2200"
+            }
+          ]
+        },
+        "2026-09-03": {
+          "Day": "Thu",
+          "Date": "2026-09-03",
+          "StartTime": "0700",
+          "EndTime": "2200",
+          "Availabilities": [
+            {
+              "Schedule": "Thursday, September 3, 2026 7:00am - 10:00pm",
+              "StartTime": "0700",
+              "EndTime": "2200"
+            }
+          ]
+        },
+        "2026-09-04": {
+          "Day": "Fri",
+          "Date": "2026-09-04",
+          "StartTime": "0700",
+          "EndTime": "2200",
+          "Availabilities": [
+            {
+              "Schedule": "Friday, September 4, 2026 7:00am - 10:00pm",
+              "StartTime": "0700",
+              "EndTime": "2200"
+            }
+          ]
+        },
+        "2026-09-05": {
+          "Day": "Sat",
+          "Date": "2026-09-05",
+          "StartTime": "0700",
+          "EndTime": "2200",
+          "Availabilities": [
+            {
+              "Schedule": "Saturday, September 5, 2026 7:00am - 10:00pm",
+              "StartTime": "0700",
+              "EndTime": "2200"
+            }
+          ]
+        },
+        "2026-09-06": {
+          "Day": "Sun",
+          "Date": "2026-09-06",
+          "StartTime": "0700",
+          "EndTime": "2200",
+          "Availabilities": [
+            {
+              "Schedule": "Sunday, September 6, 2026 7:00am - 10:00pm",
+              "StartTime": "0700",
+              "EndTime": "2200"
+            }
+          ]
+        }
+      }
+    },
+    "8ef190fc-b005-4186-b542-20e370cdf0f0": {
+      "ID": "8ef190fc-b005-4186-b542-20e370cdf0f0",
+      "RecordName": "Barnard Park - Tennis - Court #1",
+      "LocationId": "d24b7485-7ee0-444f-a054-c51476b1f9a9",
+      "Description": "For more information or maintenance please call 250.361.0361",
+      "Email": "parkspermits@victoria.ca",
+      "Address": {
+        "ID": "850736f2-42c9-43b2-a052-9e8ed4dd2ec9",
+        "Street": "Tennis Courts, 300 Barnard Ave, Victoria, BC V9A 5B9",
+        "City": "",
+        "StateProvID": 515,
+        "CountryID": 38,
+        "PostalCode": "",
+        "Latitude": null,
+        "Longitude": null
+      },
+      "Phone": "(250) 361-0361",
+      "FacilityType": "Tennis",
+      "Latitude": 48.430212,
+      "Longitude": -123.393565,
+      "UpUpFacilityLatitude": 48.430238,
+      "UpUpFacilityLongitude": -123.393643,
+      "ShowTo": "Public",
+      "CalendarDisplayDaysBtnLabel": "Book",
+      "DurationAll": 30,
+      "OnlineMinimumBookingSlots": 2,
+      "ParkId": "barnard_park",
+      "ParkName": "Barnard Park",
+      "FacilityTypeId": "tennis",
+      "FacilityNumber": "1",
+      "Notice": null,
+      "ButtonLabel": "Book Court",
+      "Hours": {
+        "Wed": {
+          "Day": "Wed",
+          "StartTime": "0700",
+          "EndTime": "2200"
+        },
+        "Thu": {
+          "Day": "Thu",
+          "StartTime": "0700",
+          "EndTime": "2200"
+        },
+        "Fri": {
+          "Day": "Fri",
+          "StartTime": "0700",
+          "EndTime": "2200"
+        },
+        "Sat": {
+          "Day": "Sat",
+          "StartTime": "0700",
+          "EndTime": "2200"
+        },
+        "Sun": {
+          "Day": "Sun",
+          "StartTime": "0700",
+          "EndTime": "2200"
+        },
+        "Mon": {
+          "Day": "Mon",
+          "StartTime": "0700",
+          "EndTime": "2200"
+        },
+        "Tue": {
+          "Day": "Tue",
+          "StartTime": "0700",
+          "EndTime": "2200"
+        }
+      },
+      "Dates": {
+        "2026-08-16": {
+          "Day": "Sun",
+          "Date": "2026-08-16",
+          "StartTime": "0700",
+          "EndTime": "2200",
+          "Availabilities": [
+            {
+              "Schedule": "Sunday, August 16, 2026 3:30pm - 10:00pm",
+              "StartTime": "1530",
+              "EndTime": "2200"
+            }
+          ]
+        },
+        "2026-08-17": {
+          "Day": "Mon",
+          "Date": "2026-08-17",
+          "StartTime": "0700",
+          "EndTime": "2200",
+          "Availabilities": [
+            {
+              "Schedule": "Monday, August 17, 2026 7:00am - 10:00pm",
+              "StartTime": "0700",
+              "EndTime": "2200"
+            }
+          ]
+        },
+        "2026-08-18": {
+          "Day": "Tue",
+          "Date": "2026-08-18",
+          "StartTime": "0700",
+          "EndTime": "2200",
+          "Availabilities": [
+            {
+              "Schedule": "Tuesday, August 18, 2026 7:00am - 10:00pm",
+              "StartTime": "0700",
+              "EndTime": "2200"
+            }
+          ]
+        },
+        "2026-08-19": {
+          "Day": "Wed",
+          "Date": "2026-08-19",
+          "StartTime": "0700",
+          "EndTime": "2200",
+          "Availabilities": [
+            {
+              "Schedule": "Wednesday, August 19, 2026 7:00am - 10:00pm",
+              "StartTime": "0700",
+              "EndTime": "2200"
+            }
+          ]
+        },
+        "2026-08-20": {
+          "Day": "Thu",
+          "Date": "2026-08-20",
+          "StartTime": "0700",
+          "EndTime": "2200",
+          "Availabilities": [
+            {
+              "Schedule": "Thursday, August 20, 2026 7:00am - 10:00pm",
+              "StartTime": "0700",
+              "EndTime": "2200"
+            }
+          ]
+        },
+        "2026-08-21": {
+          "Day": "Fri",
+          "Date": "2026-08-21",
+          "StartTime": "0700",
+          "EndTime": "2200",
+          "Availabilities": [
+            {
+              "Schedule": "Friday, August 21, 2026 7:00am - 10:00pm",
+              "StartTime": "0700",
+              "EndTime": "2200"
+            }
+          ]
+        },
+        "2026-08-22": {
+          "Day": "Sat",
+          "Date": "2026-08-22",
+          "StartTime": "0700",
+          "EndTime": "2200",
+          "Availabilities": [
+            {
+              "Schedule": "Saturday, August 22, 2026 7:00am - 10:00pm",
+              "StartTime": "0700",
+              "EndTime": "2200"
+            }
+          ]
+        },
+        "2026-08-23": {
+          "Day": "Sun",
+          "Date": "2026-08-23",
+          "StartTime": "0700",
+          "EndTime": "2200",
+          "Availabilities": [
+            {
+              "Schedule": "Sunday, August 23, 2026 7:00am - 10:00pm",
+              "StartTime": "0700",
+              "EndTime": "2200"
+            }
+          ]
+        },
+        "2026-08-24": {
+          "Day": "Mon",
+          "Date": "2026-08-24",
+          "StartTime": "0700",
+          "EndTime": "2200",
+          "Availabilities": [
+            {
+              "Schedule": "Monday, August 24, 2026 7:00am - 10:00pm",
+              "StartTime": "0700",
+              "EndTime": "2200"
+            }
+          ]
+        },
+        "2026-08-25": {
+          "Day": "Tue",
+          "Date": "2026-08-25",
+          "StartTime": "0700",
+          "EndTime": "2200",
+          "Availabilities": [
+            {
+              "Schedule": "Tuesday, August 25, 2026 7:00am - 10:00pm",
+              "StartTime": "0700",
+              "EndTime": "2200"
+            }
+          ]
+        },
+        "2026-08-26": {
+          "Day": "Wed",
+          "Date": "2026-08-26",
+          "StartTime": "0700",
+          "EndTime": "2200",
+          "Availabilities": [
+            {
+              "Schedule": "Wednesday, August 26, 2026 7:00am - 10:00pm",
+              "StartTime": "0700",
+              "EndTime": "2200"
+            }
+          ]
+        },
+        "2026-08-27": {
+          "Day": "Thu",
+          "Date": "2026-08-27",
+          "StartTime": "0700",
+          "EndTime": "2200",
+          "Availabilities": [
+            {
+              "Schedule": "Thursday, August 27, 2026 7:00am - 10:00pm",
+              "StartTime": "0700",
+              "EndTime": "2200"
+            }
+          ]
+        },
+        "2026-08-28": {
+          "Day": "Fri",
+          "Date": "2026-08-28",
+          "StartTime": "0700",
+          "EndTime": "2200",
+          "Availabilities": [
+            {
+              "Schedule": "Friday, August 28, 2026 7:00am - 10:00pm",
+              "StartTime": "0700",
+              "EndTime": "2200"
+            }
+          ]
+        },
+        "2026-08-29": {
+          "Day": "Sat",
+          "Date": "2026-08-29",
+          "StartTime": "0700",
+          "EndTime": "2200",
+          "Availabilities": [
+            {
+              "Schedule": "Saturday, August 29, 2026 7:00am - 10:00pm",
+              "StartTime": "0700",
+              "EndTime": "2200"
+            }
+          ]
+        },
+        "2026-08-30": {
+          "Day": "Sun",
+          "Date": "2026-08-30",
+          "StartTime": "0700",
+          "EndTime": "2200",
+          "Availabilities": [
+            {
+              "Schedule": "Sunday, August 30, 2026 7:00am - 10:00pm",
+              "StartTime": "0700",
+              "EndTime": "2200"
+            }
+          ]
+        },
+        "2026-08-31": {
+          "Day": "Mon",
+          "Date": "2026-08-31",
+          "StartTime": "0700",
+          "EndTime": "2200",
+          "Availabilities": [
+            {
+              "Schedule": "Monday, August 31, 2026 7:00am - 10:00pm",
+              "StartTime": "0700",
+              "EndTime": "2200"
+            }
+          ]
+        },
+        "2026-09-01": {
+          "Day": "Tue",
+          "Date": "2026-09-01",
+          "StartTime": "0700",
+          "EndTime": "2200",
+          "Availabilities": [
+            {
+              "Schedule": "Tuesday, September 1, 2026 7:00am - 10:00pm",
+              "StartTime": "0700",
+              "EndTime": "2200"
+            }
+          ]
+        },
+        "2026-09-02": {
+          "Day": "Wed",
+          "Date": "2026-09-02",
+          "StartTime": "0700",
+          "EndTime": "2200",
+          "Availabilities": [
+            {
+              "Schedule": "Wednesday, September 2, 2026 7:00am - 10:00pm",
+              "StartTime": "0700",
+              "EndTime": "2200"
+            }
+          ]
+        },
+        "2026-09-03": {
+          "Day": "Thu",
+          "Date": "2026-09-03",
+          "StartTime": "0700",
+          "EndTime": "2200",
+          "Availabilities": [
+            {
+              "Schedule": "Thursday, September 3, 2026 7:00am - 10:00pm",
+              "StartTime": "0700",
+              "EndTime": "2200"
+            }
+          ]
+        },
+        "2026-09-04": {
+          "Day": "Fri",
+          "Date": "2026-09-04",
+          "StartTime": "0700",
+          "EndTime": "2200",
+          "Availabilities": [
+            {
+              "Schedule": "Friday, September 4, 2026 7:00am - 10:00pm",
+              "StartTime": "0700",
+              "EndTime": "2200"
+            }
+          ]
+        },
+        "2026-09-05": {
+          "Day": "Sat",
+          "Date": "2026-09-05",
+          "StartTime": "0700",
+          "EndTime": "2200",
+          "Availabilities": [
+            {
+              "Schedule": "Saturday, September 5, 2026 7:00am - 10:00pm",
+              "StartTime": "0700",
+              "EndTime": "2200"
+            }
+          ]
+        },
+        "2026-09-06": {
+          "Day": "Sun",
+          "Date": "2026-09-06",
+          "StartTime": "0700",
+          "EndTime": "2200",
+          "Availabilities": [
+            {
+              "Schedule": "Sunday, September 6, 2026 7:00am - 10:00pm",
+              "StartTime": "0700",
+              "EndTime": "2200"
+            }
+          ]
+        }
+      }
+    },
+    "9c923cfd-0cc3-4708-89e4-a094923b38fa": {
+      "ID": "9c923cfd-0cc3-4708-89e4-a094923b38fa",
+      "RecordName": "Barnard Park - Tennis - Court #2",
+      "LocationId": "d24b7485-7ee0-444f-a054-c51476b1f9a9",
+      "Description": "For more information or maintenance please call 250.361.0361\r\n",
+      "Email": null,
+      "Address": {
+        "ID": "3d3287ae-39f1-4b93-aec8-5ae0bc14e778",
+        "Street": "Tennis Courts, 300 Barnard Ave, Victoria, BC V9A 5B9",
+        "City": "",
+        "StateProvID": 515,
+        "CountryID": 38,
+        "PostalCode": "",
+        "Latitude": null,
+        "Longitude": null
+      },
+      "Phone": null,
+      "FacilityType": "Tennis",
+      "Latitude": 48.430212,
+      "Longitude": -123.393565,
+      "UpUpFacilityLatitude": 48.430176,
+      "UpUpFacilityLongitude": -123.393478,
+      "ShowTo": "Public",
+      "CalendarDisplayDaysBtnLabel": "Book",
+      "DurationAll": 30,
+      "OnlineMinimumBookingSlots": 2,
+      "ParkId": "barnard_park",
+      "ParkName": "Barnard Park",
+      "FacilityTypeId": "tennis",
+      "FacilityNumber": "2",
+      "Notice": null,
+      "ButtonLabel": "Book Court",
+      "Hours": {
+        "Wed": {
+          "Day": "Wed",
+          "StartTime": "0700",
+          "EndTime": "2200"
+        },
+        "Thu": {
+          "Day": "Thu",
+          "StartTime": "0700",
+          "EndTime": "2200"
+        },
+        "Fri": {
+          "Day": "Fri",
+          "StartTime": "0700",
+          "EndTime": "2200"
+        },
+        "Sat": {
+          "Day": "Sat",
+          "StartTime": "0700",
+          "EndTime": "2200"
+        },
+        "Sun": {
+          "Day": "Sun",
+          "StartTime": "0700",
+          "EndTime": "2200"
+        },
+        "Mon": {
+          "Day": "Mon",
+          "StartTime": "0700",
+          "EndTime": "2200"
+        },
+        "Tue": {
+          "Day": "Tue",
+          "StartTime": "0700",
+          "EndTime": "2200"
+        }
+      },
+      "Dates": {
+        "2026-08-16": {
+          "Day": "Sun",
+          "Date": "2026-08-16",
+          "StartTime": "0700",
+          "EndTime": "2200",
+          "Availabilities": [
+            {
+              "Schedule": "Sunday, August 16, 2026 3:30pm - 10:00pm",
+              "StartTime": "1530",
+              "EndTime": "2200"
+            }
+          ]
+        },
+        "2026-08-17": {
+          "Day": "Mon",
+          "Date": "2026-08-17",
+          "StartTime": "0700",
+          "EndTime": "2200",
+          "Availabilities": [
+            {
+              "Schedule": "Monday, August 17, 2026 7:00am - 10:00pm",
+              "StartTime": "0700",
+              "EndTime": "2200"
+            }
+          ]
+        },
+        "2026-08-18": {
+          "Day": "Tue",
+          "Date": "2026-08-18",
+          "StartTime": "0700",
+          "EndTime": "2200",
+          "Availabilities": [
+            {
+              "Schedule": "Tuesday, August 18, 2026 7:00am - 10:00pm",
+              "StartTime": "0700",
+              "EndTime": "2200"
+            }
+          ]
+        },
+        "2026-08-19": {
+          "Day": "Wed",
+          "Date": "2026-08-19",
+          "StartTime": "0700",
+          "EndTime": "2200",
+          "Availabilities": [
+            {
+              "Schedule": "Wednesday, August 19, 2026 7:00am - 10:00pm",
+              "StartTime": "0700",
+              "EndTime": "2200"
+            }
+          ]
+        },
+        "2026-08-20": {
+          "Day": "Thu",
+          "Date": "2026-08-20",
+          "StartTime": "0700",
+          "EndTime": "2200",
+          "Availabilities": [
+            {
+              "Schedule": "Thursday, August 20, 2026 7:00am - 10:00pm",
+              "StartTime": "0700",
+              "EndTime": "2200"
+            }
+          ]
+        },
+        "2026-08-21": {
+          "Day": "Fri",
+          "Date": "2026-08-21",
+          "StartTime": "0700",
+          "EndTime": "2200",
+          "Availabilities": [
+            {
+              "Schedule": "Friday, August 21, 2026 7:00am - 10:00pm",
+              "StartTime": "0700",
+              "EndTime": "2200"
+            }
+          ]
+        },
+        "2026-08-22": {
+          "Day": "Sat",
+          "Date": "2026-08-22",
+          "StartTime": "0700",
+          "EndTime": "2200",
+          "Availabilities": [
+            {
+              "Schedule": "Saturday, August 22, 2026 7:00am - 10:00pm",
+              "StartTime": "0700",
+              "EndTime": "2200"
+            }
+          ]
+        },
+        "2026-08-23": {
+          "Day": "Sun",
+          "Date": "2026-08-23",
+          "StartTime": "0700",
+          "EndTime": "2200",
+          "Availabilities": [
+            {
+              "Schedule": "Sunday, August 23, 2026 7:00am - 10:00pm",
+              "StartTime": "0700",
+              "EndTime": "2200"
+            }
+          ]
+        },
+        "2026-08-24": {
+          "Day": "Mon",
+          "Date": "2026-08-24",
+          "StartTime": "0700",
+          "EndTime": "2200",
+          "Availabilities": [
+            {
+              "Schedule": "Monday, August 24, 2026 7:00am - 10:00pm",
+              "StartTime": "0700",
+              "EndTime": "2200"
+            }
+          ]
+        },
+        "2026-08-25": {
+          "Day": "Tue",
+          "Date": "2026-08-25",
+          "StartTime": "0700",
+          "EndTime": "2200",
+          "Availabilities": [
+            {
+              "Schedule": "Tuesday, August 25, 2026 7:00am - 10:00pm",
+              "StartTime": "0700",
+              "EndTime": "2200"
+            }
+          ]
+        },
+        "2026-08-26": {
+          "Day": "Wed",
+          "Date": "2026-08-26",
+          "StartTime": "0700",
+          "EndTime": "2200",
+          "Availabilities": [
+            {
+              "Schedule": "Wednesday, August 26, 2026 7:00am - 10:00pm",
+              "StartTime": "0700",
+              "EndTime": "2200"
+            }
+          ]
+        },
+        "2026-08-27": {
+          "Day": "Thu",
+          "Date": "2026-08-27",
+          "StartTime": "0700",
+          "EndTime": "2200",
+          "Availabilities": [
+            {
+              "Schedule": "Thursday, August 27, 2026 7:00am - 10:00pm",
+              "StartTime": "0700",
+              "EndTime": "2200"
+            }
+          ]
+        },
+        "2026-08-28": {
+          "Day": "Fri",
+          "Date": "2026-08-28",
+          "StartTime": "0700",
+          "EndTime": "2200",
+          "Availabilities": [
+            {
+              "Schedule": "Friday, August 28, 2026 7:00am - 10:00pm",
+              "StartTime": "0700",
+              "EndTime": "2200"
+            }
+          ]
+        },
+        "2026-08-29": {
+          "Day": "Sat",
+          "Date": "2026-08-29",
+          "StartTime": "0700",
+          "EndTime": "2200",
+          "Availabilities": [
+            {
+              "Schedule": "Saturday, August 29, 2026 7:00am - 10:00pm",
+              "StartTime": "0700",
+              "EndTime": "2200"
+            }
+          ]
+        },
+        "2026-08-30": {
+          "Day": "Sun",
+          "Date": "2026-08-30",
+          "StartTime": "0700",
+          "EndTime": "2200",
+          "Availabilities": [
+            {
+              "Schedule": "Sunday, August 30, 2026 7:00am - 10:00pm",
+              "StartTime": "0700",
+              "EndTime": "2200"
+            }
+          ]
+        },
+        "2026-08-31": {
+          "Day": "Mon",
+          "Date": "2026-08-31",
+          "StartTime": "0700",
+          "EndTime": "2200",
+          "Availabilities": [
+            {
+              "Schedule": "Monday, August 31, 2026 7:00am - 10:00pm",
+              "StartTime": "0700",
+              "EndTime": "2200"
+            }
+          ]
+        },
+        "2026-09-01": {
+          "Day": "Tue",
+          "Date": "2026-09-01",
+          "StartTime": "0700",
+          "EndTime": "2200",
+          "Availabilities": [
+            {
+              "Schedule": "Tuesday, September 1, 2026 7:00am - 10:00pm",
+              "StartTime": "0700",
+              "EndTime": "2200"
+            }
+          ]
+        },
+        "2026-09-02": {
+          "Day": "Wed",
+          "Date": "2026-09-02",
+          "StartTime": "0700",
+          "EndTime": "2200",
+          "Availabilities": [
+            {
+              "Schedule": "Wednesday, September 2, 2026 7:00am - 10:00pm",
+              "StartTime": "0700",
+              "EndTime": "2200"
+            }
+          ]
+        },
+        "2026-09-03": {
+          "Day": "Thu",
+          "Date": "2026-09-03",
+          "StartTime": "0700",
+          "EndTime": "2200",
+          "Availabilities": [
+            {
+              "Schedule": "Thursday, September 3, 2026 7:00am - 10:00pm",
+              "StartTime": "0700",
+              "EndTime": "2200"
+            }
+          ]
+        },
+        "2026-09-04": {
+          "Day": "Fri",
+          "Date": "2026-09-04",
+          "StartTime": "0700",
+          "EndTime": "2200",
+          "Availabilities": [
+            {
+              "Schedule": "Friday, September 4, 2026 7:00am - 10:00pm",
+              "StartTime": "0700",
+              "EndTime": "2200"
+            }
+          ]
+        },
+        "2026-09-05": {
+          "Day": "Sat",
+          "Date": "2026-09-05",
+          "StartTime": "0700",
+          "EndTime": "2200",
+          "Availabilities": [
+            {
+              "Schedule": "Saturday, September 5, 2026 7:00am - 10:00pm",
+              "StartTime": "0700",
+              "EndTime": "2200"
+            }
+          ]
+        },
+        "2026-09-06": {
+          "Day": "Sun",
+          "Date": "2026-09-06",
+          "StartTime": "0700",
+          "EndTime": "2200",
+          "Availabilities": [
+            {
+              "Schedule": "Sunday, September 6, 2026 7:00am - 10:00pm",
+              "StartTime": "0700",
+              "EndTime": "2200"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

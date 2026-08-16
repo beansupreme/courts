@@ -3,7 +3,10 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
-    "dev": "netlify dev"
+    "dev": "netlify dev",
+    "test": "node --test test/*.test.js",
+    "capture-fixtures": "node scripts/capture-fixtures.js",
+    "prepare": "git config core.hooksPath .githooks"
   },
   "devDependencies": {
     "netlify-cli": "^27.0.0"

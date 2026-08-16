@@ -1,0 +1,6 @@
+#!/bin/sh
+# Runs the test suite before allowing a push. Installed automatically via
+# `npm install` (see the "prepare" script in package.json), or manually with:
+#   git config core.hooksPath .githooks
+
+npm test
