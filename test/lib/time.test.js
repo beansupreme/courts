@@ -6,6 +6,8 @@ const {
   minToHHMM,
   colonHHMMToMin,
   minToLabel,
+  timeOptionsList,
+  availabilitiesOverlapRange,
   slotsToAvailabilities,
   gapsAsBooked,
 } = require('../../public/lib/time.js');
@@ -40,6 +42,62 @@ test('minToLabel formats on-the-hour times without minutes', () => {
 test('minToLabel formats off-the-hour times with zero-padded minutes', () => {
   assert.equal(minToLabel(930), '3:30PM');
   assert.equal(minToLabel(425), '7:05AM');
+});
+
+// --- timeOptionsList -----------------------------------------------------
+
+test('timeOptionsList lists every step from min to max inclusive', () => {
+  assert.deepEqual(timeOptionsList(hhmmToMin('0700'), hhmmToMin('0900'), 30), [
+    '0700', '0730', '0800', '0830', '0900',
+  ]);
+});
+
+test('timeOptionsList excludes a final partial step past max', () => {
+  // 0700 to 0910 in 30-min steps never lands exactly on 0910, so the last
+  // option should be the last one at or before it, not one that overshoots.
+  assert.deepEqual(timeOptionsList(hhmmToMin('0700'), hhmmToMin('0910'), 30), [
+    '0700', '0730', '0800', '0830', '0900',
+  ]);
+});
+
+test('timeOptionsList returns a single option when min equals max', () => {
+  assert.deepEqual(timeOptionsList(hhmmToMin('0700'), hhmmToMin('0700'), 30), ['0700']);
+});
+
+test('timeOptionsList returns an empty array when min is past max', () => {
+  assert.deepEqual(timeOptionsList(hhmmToMin('0900'), hhmmToMin('0700'), 30), []);
+});
+
+// --- availabilitiesOverlapRange -------------------------------------------
+
+test('availabilitiesOverlapRange is true when a range fully contains the filter window', () => {
+  const availabilities = [{ StartTime: '0900', EndTime: '1700' }];
+  assert.equal(availabilitiesOverlapRange(availabilities, '1000', '1100'), true);
+});
+
+test('availabilitiesOverlapRange is true for a partial overlap at either edge', () => {
+  const availabilities = [{ StartTime: '0900', EndTime: '1000' }];
+  assert.equal(availabilitiesOverlapRange(availabilities, '0930', '1030'), true); // overlaps the end
+  assert.equal(availabilitiesOverlapRange(availabilities, '0830', '0930'), true); // overlaps the start
+});
+
+test('availabilitiesOverlapRange is false for a range that only touches at the boundary', () => {
+  // Adjacent, non-overlapping: one ends exactly where the other starts.
+  const availabilities = [{ StartTime: '0900', EndTime: '1000' }];
+  assert.equal(availabilitiesOverlapRange(availabilities, '1000', '1100'), false);
+});
+
+test('availabilitiesOverlapRange is false when nothing overlaps', () => {
+  const availabilities = [
+    { StartTime: '0700', EndTime: '0900' },
+    { StartTime: '1700', EndTime: '2200' },
+  ];
+  assert.equal(availabilitiesOverlapRange(availabilities, '1200', '1300'), false);
+});
+
+test('availabilitiesOverlapRange is false for an empty or missing availabilities list', () => {
+  assert.equal(availabilitiesOverlapRange([], '0900', '1000'), false);
+  assert.equal(availabilitiesOverlapRange(undefined, '0900', '1000'), false);
 });
 
 // --- slotsToAvailabilities --------------------------------------------------

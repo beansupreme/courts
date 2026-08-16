@@ -1,7 +1,7 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 
-const { isDropIn, groupHasBookingConflict, mergeSharedCourtAvailability } = require('../../public/lib/court.js');
+const { isDropIn, parksWithSport, groupHasBookingConflict, mergeSharedCourtAvailability } = require('../../public/lib/court.js');
 const REAL_MERGE_CASES = require('../fixtures/courts-merge-cases.json');
 
 // mergeSharedCourtAvailability mutates its input in place, so every test
@@ -31,6 +31,34 @@ test('isDropIn detects real drop-in court names', () => {
 
 test('isDropIn is false for real reservation-only court names', () => {
   assert.equal(isDropIn({ RecordName: 'Barnard Park - Pickleball - Court #1' }), false);
+});
+
+// --- parksWithSport, against real captured data -------------------------
+// Real fixture shape: Barnard and Beacon Hill each have both sports; Topaz
+// Park (per test/fixtures/courts-merge-cases.json) has pickleball courts
+// only — a real stand-in for the "sport-exclusive park" case the main app's
+// own comments describe for Stadacona Park.
+
+const PARK_ORDER = ['Barnard Park', 'Beacon Hill Park', 'Topaz Park'];
+
+test('parksWithSport returns every park, in order, for "All"', () => {
+  const courts = realCourts();
+  assert.deepEqual(parksWithSport(courts, PARK_ORDER, 'All'), PARK_ORDER);
+});
+
+test('parksWithSport drops a park with no courts of the given sport', () => {
+  const courts = realCourts();
+  assert.deepEqual(parksWithSport(courts, PARK_ORDER, 'Tennis'), ['Barnard Park', 'Beacon Hill Park']);
+});
+
+test('parksWithSport keeps parkOrder\'s ordering, not courts array order', () => {
+  const courts = realCourts().reverse();
+  assert.deepEqual(parksWithSport(courts, PARK_ORDER, 'Pickleball'), PARK_ORDER);
+});
+
+test('parksWithSport returns an empty array when no park has the given sport', () => {
+  const courts = realCourts().filter((c) => c.ParkName === 'Topaz Park'); // pickleball only
+  assert.deepEqual(parksWithSport(courts, PARK_ORDER, 'Tennis'), []);
 });
 
 // --- mergeSharedCourtAvailability, against real captured data ---------------

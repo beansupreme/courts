@@ -18,6 +18,15 @@ function isDropIn(court) {
   return /drop-in/i.test(court.RecordName);
 }
 
+// Parks (in parkOrder's order) that have at least one court matching sport
+// — e.g. Stadacona (tennis-only) drops out once "Pickleball" is chosen.
+// sport === 'All' matches every court, same as the main app's toggle.
+function parksWithSport(courts, parkOrder, sport) {
+  return parkOrder.filter((p) =>
+    courts.some((c) => c.ParkName === p && (sport === 'All' || c.FacilityType === sport))
+  );
+}
+
 // Returns true if any two different courts in the group have a booking that
 // overlaps in time on the same date — proof they're independently bookable
 // (the reservation system would never allow double-booking one physical
@@ -132,5 +141,5 @@ function mergeSharedCourtAvailability(courts) {
 }
 
 if (typeof module !== 'undefined' && module.exports) {
-  module.exports = { isDropIn, groupHasBookingConflict, mergeSharedCourtAvailability };
+  module.exports = { isDropIn, parksWithSport, groupHasBookingConflict, mergeSharedCourtAvailability };
 }

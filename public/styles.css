@@ -105,6 +105,9 @@ body {
   justify-content: center;
   margin-bottom: 16px;
 }
+.time-filter[hidden] {
+  display: none;
+}
 .time-range {
   display: flex;
   align-items: center;
@@ -309,6 +312,7 @@ body {
 }
 .court-row:last-child { border-bottom: none; }
 .axis-row { border-bottom: none; padding-bottom: 0; }
+.axis-row[hidden] { display: none; }
 
 .sticky-axis {
   position: sticky;

@@ -45,6 +45,23 @@ function nowMinutes() {
   return d.getHours() * 60 + d.getMinutes();
 }
 
+// Every "HHMM" time from minMin to maxMin (inclusive) spaced stepMinutes
+// apart — the option list for the time-filter start/end dropdowns.
+function timeOptionsList(minMin, maxMin, stepMinutes) {
+  const opts = [];
+  for (let m = minMin; m <= maxMin; m += stepMinutes) opts.push(minToHHMM(m));
+  return opts;
+}
+
+// True if any range in `availabilities` (each {StartTime, EndTime} in
+// "HHMM") overlaps the [filterStart, filterEnd) window — the shared rule
+// behind both pages' time-filter chips/selects.
+function availabilitiesOverlapRange(availabilities, filterStart, filterEnd) {
+  const fs = hhmmToMin(filterStart);
+  const fe = hhmmToMin(filterEnd);
+  return (availabilities || []).some((a) => hhmmToMin(a.StartTime) < fe && hhmmToMin(a.EndTime) > fs);
+}
+
 // Bookings confirmed live are always 1-hour slots (see PLAN_verify_live_availability.md).
 // Union overlapping/adjacent 60-minute windows from confirmed start times into
 // real available ranges — a plain interval merge, not the range-inference math
@@ -96,6 +113,8 @@ if (typeof module !== 'undefined' && module.exports) {
     minToLabel,
     todayStr,
     nowMinutes,
+    timeOptionsList,
+    availabilitiesOverlapRange,
     slotsToAvailabilities,
     gapsAsBooked,
   };

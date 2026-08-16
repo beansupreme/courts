@@ -16,9 +16,22 @@
   <div id="page-status" class="status">Loading…</div>
 
   <main id="app" class="app" hidden>
+    <div class="controls">
+      <div class="control-group" id="sport-toggle" role="tablist" aria-label="Sport filter"></div>
+    </div>
+
     <div class="control-group park-select" id="park-select" aria-label="Choose a park"></div>
 
     <div class="day-tabs" id="day-tabs" hidden></div>
+
+    <div class="time-filter" id="time-filter" hidden>
+      <div class="control-group" id="time-presets" aria-label="Time filter presets"></div>
+      <div class="time-range">
+        <select id="time-start" aria-label="Start time"></select>
+        <span class="time-sep">–</span>
+        <select id="time-end" aria-label="End time"></select>
+      </div>
+    </div>
 
     <div id="progress" class="status" hidden></div>
 
@@ -41,6 +54,7 @@
   <script src="/lib/time.js"></script>
   <script src="/lib/pool.js"></script>
   <script src="/lib/court.js"></script>
+  <script src="/lib/filters.js"></script>
   <script src="/location.js"></script>
 </body>
 </html>

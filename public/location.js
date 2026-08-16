@@ -30,21 +30,51 @@ function bookingUrl(courtId) {
 const POOL_SIZE = 3;
 
 // hhmmToMin, colonHHMMToMin, minToHHMM, minToLabel, todayStr, nowMinutes,
-// slotsToAvailabilities, and gapsAsBooked live in lib/time.js; runPool lives
-// in lib/pool.js; isDropIn lives in lib/court.js. All loaded before this
+// timeOptionsList, availabilitiesOverlapRange, slotsToAvailabilities, and
+// gapsAsBooked live in lib/time.js; runPool lives in lib/pool.js; isDropIn
+// and parksWithSport live in lib/court.js; sportAndTimeQueryParams and
+// parseSportAndTimeParams live in lib/filters.js. All loaded before this
 // script — see location.html.
+
+// Bookings only happen in 30-minute increments, so the time-filter dropdowns
+// snap to that grid — same as the main app's filter (see app.js).
+const SLOT_MINUTES = 30;
+
+const TIME_PRESETS = [
+  { label: 'Any time', start: null, end: null },
+  { label: 'Morning', start: '0700', end: '1200' },
+  { label: 'Afternoon', start: '1200', end: '1700' },
+  { label: 'Happy Hour', start: '1400', end: '1800' },
+  { label: 'Evening', start: '1700', end: '2200' },
+];
 
 const state = {
   courts: [],
   dates: [],
   selectedDate: null,
   selectedPark: null,
+  sport: 'All',
+  timeStart: null,
+  timeEnd: null,
+  timeRange: [420, 1320],
   results: new Map(), // facilityId -> { loading, error, days: {'YYYY-MM-DD': ['HH:MM', ...]} } — days covers the whole ~22-day window, fetched once
   requestGen: 0,
 };
 
+function computeGlobalTimeRange() {
+  let min = Infinity;
+  let max = -Infinity;
+  state.courts.forEach((c) => {
+    Object.values(c.Hours || {}).forEach((h) => {
+      min = Math.min(min, hhmmToMin(h.StartTime));
+      max = Math.max(max, hhmmToMin(h.EndTime));
+    });
+  });
+  return isFinite(min) ? [min, max] : [420, 1320];
+}
+
 function syncURL() {
-  const params = new URLSearchParams();
+  const params = new URLSearchParams(sportAndTimeQueryParams(state.sport, state.timeStart, state.timeEnd));
   if (state.selectedPark) params.set('park', parkIdForName(state.selectedPark));
   if (state.selectedDate) params.set('date', state.selectedDate);
   const qs = params.toString();
@@ -60,19 +90,51 @@ function parkNameForId(id) {
   return court ? court.ParkName : null;
 }
 
+// Courts at the selected park matching the selected sport — the full scope
+// for that park/sport (unaffected by the time filter, which only affects
+// what's displayed once results are in; see visibleCourtsForRender).
 function courtsForSelectedPark() {
   return state.courts
-    .filter((c) => c.ParkName === state.selectedPark)
+    .filter((c) => c.ParkName === state.selectedPark && (state.sport === 'All' || c.FacilityType === state.sport))
     .sort((a, b) => {
       if (a.FacilityType !== b.FacilityType) return a.FacilityType.localeCompare(b.FacilityType);
       return a.RecordName.localeCompare(b.RecordName, undefined, { numeric: true });
     });
 }
 
+function renderSportToggle() {
+  const el = document.getElementById('sport-toggle');
+  el.innerHTML = '';
+  ['All', 'Pickleball', 'Tennis'].forEach((s) => {
+    const chip = document.createElement('button');
+    chip.className = 'chip' + (state.sport === s ? ' active' : '');
+    chip.textContent = s;
+    chip.addEventListener('click', () => {
+      if (state.sport === s) return;
+      state.sport = s;
+      // A park whose courts don't include the new sport can't stay selected
+      // — its chip is about to disappear from the (sport-filtered) list
+      // below, so keeping it "selected" would leave stale content on screen
+      // with nothing indicating it's still chosen.
+      if (
+        state.selectedPark &&
+        !state.courts.some((c) => c.ParkName === state.selectedPark && (s === 'All' || c.FacilityType === s))
+      ) {
+        state.selectedPark = null;
+      }
+      renderSportToggle();
+      renderParkSelect();
+      syncURL();
+      runVerification();
+    });
+    el.appendChild(chip);
+  });
+}
+
 function renderParkSelect() {
   const el = document.getElementById('park-select');
   el.innerHTML = '';
-  const parkNames = PARK_ORDER.filter((p) => state.courts.some((c) => c.ParkName === p));
+  const parkNames = parksWithSport(state.courts, PARK_ORDER, state.sport);
   parkNames.forEach((p) => {
     const chip = document.createElement('button');
     chip.className = 'chip' + (state.selectedPark === p ? ' active' : '');
@@ -110,6 +172,96 @@ function renderDayTabs() {
   });
 }
 
+function renderTimeFilter() {
+  const wrap = document.getElementById('time-filter');
+  wrap.hidden = !state.selectedPark;
+  if (!state.selectedPark) return;
+
+  const presetsEl = document.getElementById('time-presets');
+  presetsEl.innerHTML = '';
+  TIME_PRESETS.forEach((p) => {
+    const chip = document.createElement('button');
+    const active = state.timeStart === p.start && state.timeEnd === p.end;
+    chip.className = 'chip' + (active ? ' active' : '');
+    chip.textContent = p.label;
+    chip.addEventListener('click', () => {
+      state.timeStart = p.start;
+      state.timeEnd = p.end;
+      renderTimeFilter();
+      syncURL();
+      renderGroups(); // already-fetched data — just re-render, no new fetch
+    });
+    presetsEl.appendChild(chip);
+  });
+
+  const [globalMin, globalMax] = state.timeRange;
+  const startSelect = document.getElementById('time-start');
+  const endSelect = document.getElementById('time-end');
+
+  const startVal = state.timeStart || minToHHMM(globalMin);
+  const startOptions = timeOptionsList(globalMin, globalMax - SLOT_MINUTES, SLOT_MINUTES);
+  startSelect.innerHTML = startOptions
+    .map((t) => `<option value="${t}"${t === startVal ? ' selected' : ''}>${minToLabel(hhmmToMin(t))}</option>`)
+    .join('');
+
+  const endOptions = timeOptionsList(hhmmToMin(startVal) + SLOT_MINUTES, globalMax, SLOT_MINUTES);
+  const desiredEndVal = state.timeEnd || minToHHMM(globalMax);
+  const endVal = endOptions.includes(desiredEndVal) ? desiredEndVal : endOptions[0];
+  endSelect.innerHTML = endOptions
+    .map((t) => `<option value="${t}"${t === endVal ? ' selected' : ''}>${minToLabel(hhmmToMin(t))}</option>`)
+    .join('');
+
+  // Keep state in sync if the end value had to be clamped to stay after the start.
+  if (state.timeStart && state.timeEnd && endVal !== state.timeEnd) state.timeEnd = endVal;
+}
+
+function initTimeFilterInputs() {
+  const startSelect = document.getElementById('time-start');
+  const endSelect = document.getElementById('time-end');
+
+  function apply() {
+    state.timeStart = startSelect.value;
+    state.timeEnd = endSelect.value;
+    renderTimeFilter();
+    syncURL();
+    renderGroups();
+  }
+
+  startSelect.addEventListener('change', apply);
+  endSelect.addEventListener('change', apply);
+}
+
+// Computes a court's confirmed-live availabilities for the selected date
+// from its already-fetched result (or null if that's not known yet).
+function courtAvailabilitiesForSelectedDate(court) {
+  const result = state.results.get(court.ID);
+  if (!result || result.loading || result.error) return null;
+  const day = court.Dates[state.selectedDate];
+  const dayStartMin = day ? hhmmToMin(day.StartTime) : 420;
+  const dayEndMin = day ? hhmmToMin(day.EndTime) : 1320;
+  const slots = (result.days && result.days[state.selectedDate]) || [];
+  return slotsToAvailabilities(slots, dayStartMin, dayEndMin);
+}
+
+// Whether a court should still be shown under the current time filter. A
+// court whose result hasn't loaded yet (or failed) stays visible — there's
+// nothing to judge it against, and hiding a still-loading row would look
+// like it silently vanished once its result came in and failed the filter.
+function courtMatchesTimeFilter(court) {
+  if (!state.timeStart || !state.timeEnd) return true;
+  const availabilities = courtAvailabilitiesForSelectedDate(court);
+  if (availabilities === null) return true;
+  return availabilitiesOverlapRange(availabilities, state.timeStart, state.timeEnd);
+}
+
+// courtsForSelectedPark() filtered by the time filter — the actual set of
+// rows to render. Distinct from courtsForSelectedPark() itself, which stays
+// the fetch scope and the "N courts" header count regardless of the time
+// filter.
+function visibleCourtsForRender() {
+  return courtsForSelectedPark().filter(courtMatchesTimeFilter);
+}
+
 function axisRangeForSelectedDate(courts) {
   let min = Infinity;
   let max = -Infinity;
@@ -122,6 +274,11 @@ function axisRangeForSelectedDate(courts) {
   if (!isFinite(min)) return [420, 1320];
   if (state.selectedDate === todayStr()) {
     min = Math.max(min, Math.min(nowMinutes(), max));
+  }
+  if (state.timeStart && state.timeEnd) {
+    min = Math.max(min, hhmmToMin(state.timeStart));
+    max = Math.min(max, hhmmToMin(state.timeEnd));
+    if (min >= max) return [hhmmToMin(state.timeStart), hhmmToMin(state.timeEnd)];
   }
   return [min, max];
 }
@@ -187,8 +344,7 @@ function renderCourtTimeline(court, axisMin, axisMax) {
   const day = court.Dates[state.selectedDate];
   const dayStartMin = day ? hhmmToMin(day.StartTime) : 420;
   const dayEndMin = day ? hhmmToMin(day.EndTime) : 1320;
-  const slots = (result.days && result.days[state.selectedDate]) || [];
-  const availabilities = slotsToAvailabilities(slots, dayStartMin, dayEndMin);
+  const availabilities = courtAvailabilitiesForSelectedDate(court) || [];
   const events = gapsAsBooked(availabilities, dayStartMin, dayEndMin);
 
   availabilities.forEach((a) => {
@@ -269,8 +425,28 @@ function renderGroups() {
   document.getElementById('page-disclaimer').hidden = false;
 
   const courts = courtsForSelectedPark();
+  if (courts.length === 0) {
+    document.getElementById('timeline-axis').hidden = true;
+    const empty = document.createElement('div');
+    empty.className = 'empty-state';
+    empty.textContent = `${state.selectedPark} has no ${state.sport} courts.`;
+    groupsEl.appendChild(empty);
+    return;
+  }
+
+  const visible = visibleCourtsForRender();
   const [axisMin, axisMax] = axisRangeForSelectedDate(courts);
   state.currentAxis = [axisMin, axisMax];
+
+  if (visible.length === 0) {
+    document.getElementById('timeline-axis').hidden = true;
+    const empty = document.createElement('div');
+    empty.className = 'empty-state';
+    empty.textContent = 'No courts match the current filters.';
+    groupsEl.appendChild(empty);
+    return;
+  }
+
   renderTimelineAxis(axisMin, axisMax);
 
   const group = document.createElement('section');
@@ -285,7 +461,7 @@ function renderGroups() {
   header.innerHTML = `<h3>${state.selectedPark}</h3><span class="count">${courts.length} court${courts.length === 1 ? '' : 's'}</span>${mapLink}`;
   group.appendChild(header);
 
-  courts.forEach((court) => {
+  visible.forEach((court) => {
     const row = document.createElement('div');
     row.className = 'court-row';
     row.id = `row-${court.ID}`;
@@ -297,12 +473,38 @@ function renderGroups() {
   groupsEl.appendChild(group);
 }
 
+// If removing a filtered-out row (see updateCourtRow) leaves zero rows
+// behind, the group would otherwise sit there as a header with nothing
+// under it — swap in the same "no matches" message renderGroups() shows
+// when the time filter already excludes everything at render time.
+function reconcileEmptyGroup() {
+  const groupsEl = document.getElementById('groups');
+  if (groupsEl.querySelector('.court-row')) return;
+  if (!groupsEl.querySelector('.group')) return; // nothing to reconcile
+  groupsEl.innerHTML = '';
+  document.getElementById('timeline-axis').hidden = true;
+  const empty = document.createElement('div');
+  empty.className = 'empty-state';
+  empty.textContent = 'No courts match the current filters.';
+  groupsEl.appendChild(empty);
+}
+
 // Incremental update for one court once its own result lands — replaces
 // only that row's contents in place, leaving every other row (and its
-// already-settled animations) untouched.
+// already-settled animations) untouched. If a time filter is active and
+// this court's now-known result doesn't match it, the row is removed
+// instead — it was shown while loading (nothing to judge it against yet),
+// but now there's an answer.
 function updateCourtRow(court) {
   const row = document.getElementById(`row-${court.ID}`);
   if (!row || !state.currentAxis) return;
+
+  if (!courtMatchesTimeFilter(court)) {
+    row.remove();
+    reconcileEmptyGroup();
+    return;
+  }
+
   const [axisMin, axisMax] = state.currentAxis;
   row.innerHTML = '';
   row.appendChild(buildCourtLabel(court));
@@ -314,6 +516,7 @@ function updateCourtRow(court) {
 // renderGroups() re-derives that date's view from the already-fetched data).
 async function runVerification() {
   renderDayTabs();
+  renderTimeFilter();
 
   if (!state.selectedPark) {
     renderGroups();
@@ -382,8 +585,11 @@ async function init() {
 
   state.dates = Object.keys(state.courts[0].Dates).sort();
   state.selectedDate = state.dates.includes(todayStr()) ? todayStr() : state.dates[0];
+  state.timeRange = computeGlobalTimeRange();
 
   const params = new URLSearchParams(location.search);
+  Object.assign(state, parseSportAndTimeParams(params));
+
   const parkParam = params.get('park');
   const dateParam = params.get('date');
   if (parkParam) {
@@ -397,8 +603,11 @@ async function init() {
   appEl.hidden = false;
   appEl.classList.add('fade-in');
 
+  renderSportToggle();
   renderParkSelect();
   renderDayTabs();
+  renderTimeFilter();
+  initTimeFilterInputs();
   syncURL();
 
   if (state.selectedPark) {

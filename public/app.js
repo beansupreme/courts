@@ -58,14 +58,10 @@ function computeGlobalTimeRange() {
   return isFinite(min) ? [min, max] : [420, 1320];
 }
 
-function timeOptionsList(minMin, maxMin) {
-  const opts = [];
-  for (let m = minMin; m <= maxMin; m += SLOT_MINUTES) opts.push(minToHHMM(m));
-  return opts;
-}
-
-// groupHasBookingConflict and mergeSharedCourtAvailability live in
-// lib/court.js (loaded before this script — see index.html).
+// timeOptionsList lives in lib/time.js; groupHasBookingConflict,
+// mergeSharedCourtAvailability, and parksWithSport live in lib/court.js;
+// sportAndTimeQueryParams/parseSportAndTimeParams live in lib/filters.js.
+// All loaded before this script — see index.html.
 
 function parkIdForName(name) {
   const court = state.courts.find((c) => c.ParkName === name);
@@ -84,17 +80,13 @@ function defaultDate() {
 // Parks that have at least one court of the currently selected sport —
 // e.g. Stadacona (tennis-only) is excluded once "Pickleball" is chosen.
 function parksForCurrentSport() {
-  return PARK_ORDER.filter((p) =>
-    state.courts.some((c) => c.ParkName === p && (state.sport === 'All' || c.FacilityType === state.sport))
-  );
+  return parksWithSport(state.courts, PARK_ORDER, state.sport);
 }
 
 function applyURLParams() {
   const params = new URLSearchParams(location.search);
 
-  const sportParam = params.get('sport');
-  if (sportParam === 'pickleball') state.sport = 'Pickleball';
-  else if (sportParam === 'tennis') state.sport = 'Tennis';
+  Object.assign(state, parseSportAndTimeParams(params));
 
   const parksParam = params.get('parks');
   if (parksParam !== null) {
@@ -104,22 +96,10 @@ function applyURLParams() {
 
   const dateParam = params.get('date');
   if (dateParam && state.dates.includes(dateParam)) state.selectedDate = dateParam;
-
-  const startParam = params.get('start');
-  const endParam = params.get('end');
-  if (
-    startParam && endParam &&
-    /^\d{4}$/.test(startParam) && /^\d{4}$/.test(endParam) &&
-    hhmmToMin(startParam) < hhmmToMin(endParam)
-  ) {
-    state.timeStart = startParam;
-    state.timeEnd = endParam;
-  }
 }
 
 function syncURL() {
-  const params = new URLSearchParams();
-  if (state.sport !== 'All') params.set('sport', state.sport.toLowerCase());
+  const params = new URLSearchParams(sportAndTimeQueryParams(state.sport, state.timeStart, state.timeEnd));
 
   const relevantParks = parksForCurrentSport();
   const selectedRelevant = relevantParks.filter((p) => state.parks.has(p));
@@ -129,11 +109,6 @@ function syncURL() {
   }
 
   if (state.selectedDate !== defaultDate()) params.set('date', state.selectedDate);
-
-  if (state.timeStart && state.timeEnd) {
-    params.set('start', state.timeStart);
-    params.set('end', state.timeEnd);
-  }
 
   const qs = params.toString();
   history.replaceState(null, '', location.pathname + (qs ? `?${qs}` : ''));
@@ -244,12 +219,12 @@ function renderTimeFilter() {
   const endSelect = document.getElementById('time-end');
 
   const startVal = state.timeStart || minToHHMM(globalMin);
-  const startOptions = timeOptionsList(globalMin, globalMax - SLOT_MINUTES);
+  const startOptions = timeOptionsList(globalMin, globalMax - SLOT_MINUTES, SLOT_MINUTES);
   startSelect.innerHTML = startOptions
     .map((t) => `<option value="${t}"${t === startVal ? ' selected' : ''}>${minToLabel(hhmmToMin(t))}</option>`)
     .join('');
 
-  const endOptions = timeOptionsList(hhmmToMin(startVal) + SLOT_MINUTES, globalMax);
+  const endOptions = timeOptionsList(hhmmToMin(startVal) + SLOT_MINUTES, globalMax, SLOT_MINUTES);
   const desiredEndVal = state.timeEnd || minToHHMM(globalMax);
   const endVal = endOptions.includes(desiredEndVal) ? desiredEndVal : endOptions[0];
   endSelect.innerHTML = endOptions
@@ -405,10 +380,7 @@ function filteredCourts() {
     if (state.timeStart && state.timeEnd) {
       const day = c.Dates[state.selectedDate];
       if (!day || !day.Availabilities) return false;
-      const fs = hhmmToMin(state.timeStart);
-      const fe = hhmmToMin(state.timeEnd);
-      const overlaps = day.Availabilities.some((a) => hhmmToMin(a.StartTime) < fe && hhmmToMin(a.EndTime) > fs);
-      if (!overlaps) return false;
+      if (!availabilitiesOverlapRange(day.Availabilities, state.timeStart, state.timeEnd)) return false;
     }
     return true;
   });
