@@ -363,6 +363,14 @@ body {
 }
 .book-link:hover { text-decoration: underline; }
 
+.verify-link {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.verify-link:hover { text-decoration: underline; color: var(--accent); }
+
 .shared-note {
   font-size: 0.68rem;
   color: var(--text-muted);
@@ -429,6 +437,63 @@ body {
   text-align: center;
   color: var(--text-muted);
   padding: 40px;
+}
+
+/* ============================================================
+   🔎 Verify live availability page
+   ============================================================ */
+
+.back-link {
+  margin: 4px 0 0;
+  font-size: 0.85rem;
+}
+.back-link a { color: var(--accent); text-decoration: none; }
+.back-link a:hover { text-decoration: underline; }
+
+.verify-app {
+  max-width: 640px;
+}
+
+.court-info {
+  text-align: center;
+  margin-bottom: 16px;
+}
+.court-info h2 {
+  margin: 6px 0 0;
+  font-size: 1.2rem;
+}
+
+.slots-wrap { margin-bottom: 18px; }
+.slots-label {
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  margin-bottom: 10px;
+}
+.slot-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+}
+.slot-chip {
+  cursor: default;
+  background: var(--accent-soft);
+  border-color: var(--available-border);
+  color: var(--text);
+  font-weight: 600;
+}
+
+.error-detail {
+  margin-top: 8px;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+@media (max-width: 600px) {
+  .verify-app { padding: 8px 12px 40px; }
+  .court-info h2 { font-size: 1.05rem; }
 }
 
 /* ============================================================

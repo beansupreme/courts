@@ -9,3 +9,8 @@
   from = "/api/courts"
   to = "/.netlify/functions/courts"
   status = 200
+
+[[redirects]]
+  from = "/api/verify"
+  to = "/.netlify/functions/verify"
+  status = 200

@@ -778,10 +778,11 @@ function renderAll() {
       const bookLink = dropIn
         ? ''
         : ` <a class="book-link" href="${bookingUrl(court.ID)}" target="_blank" rel="noopener">${bookLabel}</a>`;
+      const verifyLink = ` <a class="verify-link" href="verify.html?facilityId=${encodeURIComponent(court.ID)}&date=${encodeURIComponent(state.selectedDate)}" target="_blank" rel="noopener" title="Check real-time availability directly on the official booking system for just this court">🔎 Verify</a>`;
       const sharedNote = court.sharedWith && court.sharedWith.length
         ? `<br><span class="shared-note" title="This is the same physical court as ${court.sharedWith.join(' / ')} — a booking on either blocks both.">⇄ same court as ${court.sharedWith.join(', ')}</span>`
         : '';
-      label.innerHTML = `<span class="type-pill ${pillClass}">${court.FacilityType}</span>${dropInBadge}<br>${shortName}${bookLink}${sharedNote}`;
+      label.innerHTML = `<span class="type-pill ${pillClass}">${court.FacilityType}</span>${dropInBadge}<br>${shortName}${bookLink}${verifyLink}${sharedNote}`;
       row.appendChild(label);
 
       row.appendChild(renderTimeline(court, state.selectedDate, axisMin, axisMax));

@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Verify live availability — pickleballz</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="app-header">
+    <h1>🔎 Verify live availability</h1>
+    <p class="subtitle">Checks the City of Victoria's live booking system directly, for one court and date at a time.</p>
+    <p class="back-link"><a href="/">← Back to all courts</a></p>
+  </header>
+
+  <div id="page-status" class="status">Loading…</div>
+
+  <main id="verify-app" class="app verify-app" hidden>
+    <div id="court-info" class="court-info"></div>
+
+    <div class="day-tabs" id="day-tabs"></div>
+
+    <div id="verify-status" class="status" hidden></div>
+    <div id="slots-wrap" class="slots-wrap" hidden></div>
+
+    <div class="disclaimer">
+      This looks up real-time availability directly from the City of Victoria's booking system for this one court and date — it can be slower than the main grid and only reflects the moment you loaded it.
+      <a id="official-book-link" href="#" target="_blank" rel="noopener">Open the official booking page</a> to actually reserve a court.
+    </div>
+  </main>
+
+  <script src="/verify.js"></script>
+</body>
+</html>
