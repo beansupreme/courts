@@ -3,9 +3,12 @@
 // /api/verify -> netlify/functions/verify.js), triggered only by loading
 // this page directly or by clicking a day-tab on it.
 //
-// This intentionally never loops or batches across courts — see
-// PLAN_verify_live_availability.md's hard constraint. Do not add a
-// "verify all" affordance here.
+// This page itself never loops or batches across courts. The one
+// deliberate, bounded exception to the original "never batch" plan is
+// location.html/location.js, which sequentially (not in parallel) checks
+// every court at a single user-selected park, paced with a delay between
+// calls. Don't extend that further (e.g. to "check all parks") and don't
+// add batching here without the same care.
 
 const BOOKING_WIDGET_ID = '2d849259-dcf3-41d0-a5d4-fea2489cc704';
 function bookingUrl(courtId) {
@@ -29,7 +32,7 @@ const state = {
   court: null,
   dates: [],
   selectedDate: null,
-  slots: null,
+  days: null, // { 'YYYY-MM-DD': ['HH:MM', ...] } for the whole ~22-day window, fetched once
   loading: false,
   error: null,
 };
@@ -51,14 +54,16 @@ async function loadCourt(facilityId) {
   return court;
 }
 
-async function loadSlots(facilityId, date, facilityType) {
-  const url = `/api/verify?facilityId=${encodeURIComponent(facilityId)}&date=${encodeURIComponent(date)}&facilityType=${encodeURIComponent(facilityType)}`;
+// Fetches the whole ~22-day window in one call — `date` is the start of the
+// range (the earliest date in state.dates), not a single day to check.
+async function loadDays(facilityId, rangeStartDate, facilityType) {
+  const url = `/api/verify?facilityId=${encodeURIComponent(facilityId)}&date=${encodeURIComponent(rangeStartDate)}&facilityType=${encodeURIComponent(facilityType)}`;
   const res = await fetch(url);
   const json = await res.json().catch(() => null);
   if (!res.ok || !json || json.error) {
     throw new Error((json && json.error) || `Server responded ${res.status}`);
   }
-  return json.slots || [];
+  return json.days || {};
 }
 
 function renderCourtInfo() {
@@ -84,7 +89,7 @@ function renderDayTabs() {
       state.selectedDate = dateStr;
       renderDayTabs();
       syncURL();
-      fetchAndRenderSlots();
+      renderSlots(); // already fetched for the whole range — just re-render
     });
     el.appendChild(tab);
   });
@@ -97,7 +102,7 @@ function renderSlots() {
   if (state.loading) {
     statusEl.hidden = false;
     statusEl.className = 'status';
-    statusEl.textContent = 'Checking live availability…';
+    statusEl.textContent = 'Checking live availability for the next few weeks…';
     wrap.hidden = true;
     return;
   }
@@ -117,7 +122,8 @@ function renderSlots() {
   wrap.hidden = false;
   wrap.innerHTML = '';
 
-  if (!state.slots || state.slots.length === 0) {
+  const slots = (state.days && state.days[state.selectedDate]) || [];
+  if (slots.length === 0) {
     const empty = document.createElement('div');
     empty.className = 'empty-state';
     empty.textContent = 'No bookable start times found for this date.';
@@ -127,12 +133,12 @@ function renderSlots() {
 
   const label = document.createElement('div');
   label.className = 'slots-label';
-  label.textContent = `${state.slots.length} bookable start time${state.slots.length === 1 ? '' : 's'} confirmed live:`;
+  label.textContent = `${slots.length} bookable start time${slots.length === 1 ? '' : 's'} confirmed live:`;
   wrap.appendChild(label);
 
   const grid = document.createElement('div');
   grid.className = 'slot-grid';
-  state.slots.forEach((hhmm) => {
+  slots.forEach((hhmm) => {
     const chip = document.createElement('span');
     chip.className = 'chip slot-chip';
     chip.textContent = hhmmToLabel(hhmm);
@@ -141,15 +147,17 @@ function renderSlots() {
   wrap.appendChild(grid);
 }
 
-async function fetchAndRenderSlots() {
+// Fetches the whole ~22-day window once. Date-tab clicks after this just
+// re-render from state.days (see renderDayTabs) — no new network call.
+async function fetchAndRenderDays() {
   state.loading = true;
   state.error = null;
   renderSlots();
   try {
-    state.slots = await loadSlots(state.court.ID, state.selectedDate, state.court.FacilityType);
+    state.days = await loadDays(state.court.ID, state.dates[0], state.court.FacilityType);
   } catch (err) {
     state.error = err.message;
-    state.slots = null;
+    state.days = null;
   } finally {
     state.loading = false;
     renderSlots();
@@ -194,7 +202,7 @@ async function init() {
 
   document.getElementById('official-book-link').href = bookingUrl(state.court.ID);
 
-  await fetchAndRenderSlots();
+  await fetchAndRenderDays();
 }
 
 init();

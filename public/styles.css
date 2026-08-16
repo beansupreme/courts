@@ -497,6 +497,20 @@ body {
 }
 
 /* ============================================================
+   📍 Live availability by location page
+   ============================================================ */
+
+.park-select {
+  justify-content: center;
+  margin-bottom: 12px;
+}
+
+.block.error-block {
+  background: repeating-linear-gradient(45deg, var(--track-bg), var(--track-bg) 6px, var(--text-muted) 6px, var(--text-muted) 7px);
+  border: 1px dashed var(--text-muted);
+}
+
+/* ============================================================
    🥒 PICKLE MODE 🥒
    ============================================================ */
 

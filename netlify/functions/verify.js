@@ -1,14 +1,19 @@
-// On-demand, single-court "verify live availability" lookup.
+// On-demand "verify live availability" lookup for one court, covering its
+// full ~22-day booking window in a single call (confirmed by spiking: the
+// live endpoint honours daysCount up to the platform's own cap of 22 days —
+// the same window our public summary feed already covers — so there's no
+// reason to re-fetch per date-tab click).
 //
 // The public summary feed (`courts.js`) is a snapshot that sometimes omits
 // real bookings entirely. This function hits the live booking widget's own
 // `FacilityAvailability` endpoint instead, which returns accurate per-slot
 // availability for exactly one facility (court) at a time.
 //
-// IMPORTANT: this must stay a one-court, user-initiated lookup. Do not add
-// batching/looping over multiple facilityIds here or in the frontend that
-// calls this — that's what makes hitting an undocumented third-party
-// endpoint acceptable in the first place. See PLAN_verify_live_availability.md.
+// This stays a one-court lookup per call. The deliberate, bounded exception
+// to calling it many times per page load is public/location.js, which pools
+// a handful of concurrent calls (see its own comments) for one user-selected
+// park — never extend that to "all parks" or an automatic/background
+// refresh. See PLAN_verify_live_availability.md.
 
 const WIDGET_ID = '2d849259-dcf3-41d0-a5d4-fea2489cc704';
 const BASE_URL = 'https://cityofvictoria.perfectmind.com/23404/Clients/BookMe4LandingPages';
@@ -30,8 +35,16 @@ const SPORT_IDS = {
   },
 };
 
+// The platform's own booking window cap, confirmed by spiking (requesting
+// more than this still only returns 22 days back).
+const DAYS_COUNT = 22;
+
 const JSON_HEADERS = { 'Content-Type': 'application/json; charset=utf-8' };
-const CACHE_TTL_MS = 60 * 1000;
+// Longer than the old per-date cache (60s) since each entry now represents a
+// whole court's ~22-day window rather than one day — refetching that on
+// every date-tab click would defeat the point of fetching it all at once.
+// Still short enough to stay meaningfully "live".
+const CACHE_TTL_MS = 5 * 60 * 1000;
 const cache = new Map(); // `${facilityId}|${date}|${facilityType}` -> { body, expires }
 
 function pruneCache(now) {
@@ -83,7 +96,8 @@ async function bootstrap(facilityId) {
   return { formToken: tokenMatch[1], cookieHeader: cookieHeaderFrom(setCookies) };
 }
 
-// Step 2: query real per-slot availability for one facility+date.
+// Step 2: query real per-slot availability for one facility, starting at
+// isoDate and covering DAYS_COUNT days from there.
 async function queryAvailability({ facilityId, isoDate, facilityType, formToken, cookieHeader }) {
   const sport = SPORT_IDS[facilityType];
   const body = new URLSearchParams();
@@ -93,7 +107,7 @@ async function queryAvailability({ facilityId, isoDate, facilityType, formToken,
   // the YYYY-MM-DD we already have is the correct equivalent, not a real
   // timezone conversion.
   body.append('date', `${isoDate}T00:00:00.000Z`);
-  body.append('daysCount', '1');
+  body.append('daysCount', String(DAYS_COUNT));
   body.append('duration', '60');
   body.append('serviceId', sport.serviceId);
   sport.durationIds.forEach((id) => body.append('durationIds[]', id));
@@ -120,25 +134,44 @@ async function queryAvailability({ facilityId, isoDate, facilityType, formToken,
   return json;
 }
 
+// .NET's `/Date(epochMillis)/` wrapper. The wrapped instant is already the
+// plain calendar date at UTC midnight (see the date-format quirk note
+// above), so reading UTC fields back out gives the correct YYYY-MM-DD
+// without any further timezone math.
+function dotNetDateToISO(raw) {
+  const m = /\/Date\((\d+)\)\//.exec(raw || '');
+  if (!m) return null;
+  const d = new Date(Number(m[1]));
+  const yyyy = d.getUTCFullYear();
+  const mm = String(d.getUTCMonth() + 1).padStart(2, '0');
+  const dd = String(d.getUTCDate()).padStart(2, '0');
+  return `${yyyy}-${mm}-${dd}`;
+}
+
 // v1 deliberately renders the flat list of genuinely bookable start times
-// rather than reconstructing open/closed ranges — a slot list can show only
-// one valid start even when the true open window is longer, because the
-// next start would overrun it, and that range math isn't worth the bug risk
-// here. A plain slot list still directly answers "is this bookable now."
-function extractSlots(json) {
-  const availability = json.availabilities[0];
-  if (!availability) return [];
-  const slots = new Set();
-  (availability.BookingGroups || []).forEach((group) => {
-    (group.AvailableSpots || []).forEach((spot) => {
-      if (spot.IsDisabled) return;
-      if (!spot.Time || typeof spot.Time.Hours !== 'number' || typeof spot.Time.Minutes !== 'number') return;
-      const hh = String(spot.Time.Hours).padStart(2, '0');
-      const mm = String(spot.Time.Minutes).padStart(2, '0');
-      slots.add(`${hh}:${mm}`);
+// per day rather than reconstructing open/closed ranges — a slot list can
+// show only one valid start even when the true open window is longer,
+// because the next start would overrun it, and that range math isn't worth
+// the bug risk here. A plain slot list still directly answers "is this
+// bookable now."
+function extractDays(json) {
+  const days = {};
+  json.availabilities.forEach((day) => {
+    const dateStr = dotNetDateToISO(day.Date);
+    if (!dateStr) return;
+    const slots = new Set();
+    (day.BookingGroups || []).forEach((group) => {
+      (group.AvailableSpots || []).forEach((spot) => {
+        if (spot.IsDisabled) return;
+        if (!spot.Time || typeof spot.Time.Hours !== 'number' || typeof spot.Time.Minutes !== 'number') return;
+        const hh = String(spot.Time.Hours).padStart(2, '0');
+        const mm = String(spot.Time.Minutes).padStart(2, '0');
+        slots.add(`${hh}:${mm}`);
+      });
     });
+    days[dateStr] = Array.from(slots).sort();
   });
-  return Array.from(slots).sort();
+  return days;
 }
 
 function errorResponse(statusCode, error, detail) {
@@ -157,7 +190,7 @@ exports.handler = async (event) => {
     return errorResponse(400, 'Missing or invalid facilityId');
   }
   if (!date || !/^\d{4}-\d{2}-\d{2}$/.test(date)) {
-    return errorResponse(400, 'Missing or invalid date (expected YYYY-MM-DD)');
+    return errorResponse(400, 'Missing or invalid date (expected YYYY-MM-DD, the start of the range to fetch)');
   }
   if (!facilityType || !SPORT_IDS[facilityType]) {
     return errorResponse(400, 'Missing or invalid facilityType (expected Pickleball or Tennis)');
@@ -175,8 +208,8 @@ exports.handler = async (event) => {
   try {
     const { formToken, cookieHeader } = await bootstrap(facilityId);
     const json = await queryAvailability({ facilityId, isoDate: date, facilityType, formToken, cookieHeader });
-    const slots = extractSlots(json);
-    const body = JSON.stringify({ slots });
+    const days = extractDays(json);
+    const body = JSON.stringify({ days });
     cache.set(cacheKey, { body, expires: now + CACHE_TTL_MS });
     return { statusCode: 200, headers: JSON_HEADERS, body };
   } catch (err) {

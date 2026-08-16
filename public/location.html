@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Live availability by location — pickleballz</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="app-header">
+    <h1>📍 Live Availability by Location</h1>
+    <p class="subtitle">Checks every court at one park directly against the City of Victoria's live booking system.</p>
+    <p class="back-link"><a href="/">← Back to all courts</a></p>
+  </header>
+
+  <div id="page-status" class="status">Loading…</div>
+
+  <main id="app" class="app" hidden>
+    <div class="control-group park-select" id="park-select" aria-label="Choose a park"></div>
+
+    <div class="day-tabs" id="day-tabs" hidden></div>
+
+    <div id="progress" class="status" hidden></div>
+
+    <div class="legend" id="legend" hidden>
+      <span><i class="swatch available"></i> Confirmed live</span>
+      <span><i class="swatch booked"></i> Not currently bookable</span>
+      <span><i class="swatch now"></i> Current time</span>
+    </div>
+
+    <div id="timeline-axis" class="axis-row sticky-axis" hidden></div>
+    <div id="groups" class="groups"></div>
+
+    <div class="disclaimer" id="page-disclaimer" hidden>
+      Every court below is checked live, a few at a time, directly against the City of Victoria's real booking
+      system, covering the next few weeks in one pass — switching dates afterwards is instant. Picking a
+      different park re-checks everything from scratch.
+    </div>
+  </main>
+
+  <script src="/location.js"></script>
+</body>
+</html>
