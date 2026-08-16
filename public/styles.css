@@ -15,6 +15,9 @@
   --chip-bg: #ffffff;
   --chip-active-bg: #2f7d4f;
   --chip-active-text: #ffffff;
+  --warn-bg: #fdf3d9;
+  --warn-border: #e8c25a;
+  --warn-text: #6b5417;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -35,6 +38,9 @@
     --chip-bg: #1c211d;
     --chip-active-bg: #3d9a68;
     --chip-active-text: #0d120e;
+    --warn-bg: #3a2f10;
+    --warn-border: #8a6c1f;
+    --warn-text: #f0d685;
   }
 }
 
@@ -251,6 +257,20 @@ body {
 }
 .swatch.booked { background: var(--booked); border: 1px solid var(--booked-border); }
 .swatch.now { width: 2px; height: 14px; background: var(--now-line); border-radius: 0; }
+
+.disclaimer {
+  max-width: 640px;
+  margin: 0 auto 18px;
+  padding: 10px 14px;
+  border: 1px solid var(--warn-border);
+  background: var(--warn-bg);
+  color: var(--warn-text);
+  border-radius: 8px;
+  font-size: 0.8rem;
+  line-height: 1.4;
+  text-align: center;
+}
+.disclaimer a { color: inherit; font-weight: 600; }
 
 .group {
   margin-bottom: 22px;
