@@ -427,7 +427,9 @@ async function load() {
     applyURLParams();
 
     statusEl.hidden = true;
-    document.getElementById('app').hidden = false;
+    const appEl = document.getElementById('app');
+    appEl.hidden = false;
+    appEl.classList.add('fade-in');
     renderControls();
     renderDayTabs();
     renderTimeFilter();

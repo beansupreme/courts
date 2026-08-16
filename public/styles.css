@@ -73,6 +73,15 @@ body {
   padding: 12px 16px 60px;
 }
 
+.fade-in { animation: fade-in 0.3s ease-out; }
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fade-in { animation: none; }
+}
+
 .toolbar {
   display: flex;
   justify-content: flex-end;
@@ -404,11 +413,31 @@ body {
     45deg, var(--track-bg), var(--track-bg) 6px, var(--border) 6px, var(--border) 7px
   );
 }
+.timeline.loading {
+  background: linear-gradient(90deg, var(--track-bg) 25%, var(--border) 50%, var(--track-bg) 75%);
+  background-size: 200% 100%;
+  animation: shimmer-sweep 1.4s ease-in-out infinite;
+}
+@keyframes shimmer-sweep {
+  0% { background-position: 150% 0; }
+  100% { background-position: -50% 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .timeline.loading { animation: none; background: var(--track-bg); }
+}
 .block {
   position: absolute;
   top: 2px;
   bottom: 2px;
   border-radius: 4px;
+  animation: block-fade-in 0.25s ease-out;
+}
+@keyframes block-fade-in {
+  from { opacity: 0; transform: scaleY(0.6); }
+  to { opacity: 1; transform: scaleY(1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .block { animation: none; }
 }
 .block.available {
   background: var(--available);

@@ -194,7 +194,9 @@ async function init() {
         : state.dates[0];
 
   pageStatus.hidden = true;
-  document.getElementById('verify-app').hidden = false;
+  const verifyApp = document.getElementById('verify-app');
+  verifyApp.hidden = false;
+  verifyApp.classList.add('fade-in');
 
   renderCourtInfo();
   renderDayTabs();

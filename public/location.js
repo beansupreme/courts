@@ -247,16 +247,18 @@ function renderCourtTimeline(court, axisMin, axisMax) {
   const wrap = document.createElement('div');
   wrap.className = 'timeline-wrap';
   const track = document.createElement('div');
-  track.className = 'timeline closed';
   const span = axisMax - axisMin || 1;
 
   const result = state.results.get(court.ID);
   const dropIn = isDropIn(court);
 
   if (!result || result.loading) {
+    track.className = 'timeline loading';
     wrap.appendChild(track);
     return wrap;
   }
+
+  track.className = 'timeline closed';
 
   if (result.error) {
     track.title = result.error;
@@ -313,6 +315,28 @@ function renderCourtTimeline(court, axisMin, axisMax) {
   return wrap;
 }
 
+function buildCourtLabel(court) {
+  const label = document.createElement('div');
+  label.className = 'court-label';
+  const pillClass = court.FacilityType.toLowerCase();
+  const shortName = court.RecordName.replace(court.ParkName + ' - ' + court.FacilityType + ' - ', '');
+  const dropInBadge = isDropIn(court)
+    ? `<span class="dropin-pill" title="Drop-in court — no reservation needed, first come first served">Drop-in</span>`
+    : '';
+  const result = state.results.get(court.ID);
+  let statusNote = '';
+  if (result && result.loading) statusNote = `<br><span class="shared-note">⏳ checking live…</span>`;
+  else if (result && result.error) statusNote = `<br><span class="shared-note" title="${result.error}">⚠️ couldn't verify this court</span>`;
+
+  label.innerHTML = `<span class="type-pill ${pillClass}">${court.FacilityType}</span>${dropInBadge}<br>${shortName} <a class="book-link" href="${bookingUrl(court.ID)}" target="_blank" rel="noopener">Book →</a>${statusNote}`;
+  return label;
+}
+
+// Structural render: park header + one row per court, each reflecting
+// whatever's currently in state.results (loading/error/data). Called once
+// per park/date selection — NOT on every court's async result, so
+// already-finished rows don't get torn down and re-animated every time a
+// different court finishes (see updateCourtRow for that).
 function renderGroups() {
   const groupsEl = document.getElementById('groups');
   const legendEl = document.getElementById('legend');
@@ -334,10 +358,11 @@ function renderGroups() {
 
   const courts = courtsForSelectedPark();
   const [axisMin, axisMax] = axisRangeForSelectedDate(courts);
+  state.currentAxis = [axisMin, axisMax];
   renderTimelineAxis(axisMin, axisMax);
 
   const group = document.createElement('section');
-  group.className = 'group';
+  group.className = 'group fade-in';
 
   const parkCourt = courts[0];
   const mapLink = (parkCourt && parkCourt.Latitude != null && parkCourt.Longitude != null)
@@ -352,26 +377,24 @@ function renderGroups() {
     const row = document.createElement('div');
     row.className = 'court-row';
     row.id = `row-${court.ID}`;
-
-    const label = document.createElement('div');
-    label.className = 'court-label';
-    const pillClass = court.FacilityType.toLowerCase();
-    const shortName = court.RecordName.replace(court.ParkName + ' - ' + court.FacilityType + ' - ', '');
-    const dropInBadge = isDropIn(court)
-      ? `<span class="dropin-pill" title="Drop-in court — no reservation needed, first come first served">Drop-in</span>`
-      : '';
-    const result = state.results.get(court.ID);
-    let statusNote = '';
-    if (result && result.loading) statusNote = `<br><span class="shared-note">⏳ checking live…</span>`;
-    else if (result && result.error) statusNote = `<br><span class="shared-note" title="${result.error}">⚠️ couldn't verify this court</span>`;
-
-    label.innerHTML = `<span class="type-pill ${pillClass}">${court.FacilityType}</span>${dropInBadge}<br>${shortName} <a class="book-link" href="${bookingUrl(court.ID)}" target="_blank" rel="noopener">Book →</a>${statusNote}`;
-    row.appendChild(label);
+    row.appendChild(buildCourtLabel(court));
     row.appendChild(renderCourtTimeline(court, axisMin, axisMax));
     group.appendChild(row);
   });
 
   groupsEl.appendChild(group);
+}
+
+// Incremental update for one court once its own result lands — replaces
+// only that row's contents in place, leaving every other row (and its
+// already-settled animations) untouched.
+function updateCourtRow(court) {
+  const row = document.getElementById(`row-${court.ID}`);
+  if (!row || !state.currentAxis) return;
+  const [axisMin, axisMax] = state.currentAxis;
+  row.innerHTML = '';
+  row.appendChild(buildCourtLabel(court));
+  row.appendChild(renderCourtTimeline(court, axisMin, axisMax));
 }
 
 // Fetches each court's whole ~22-day window once, POOL_SIZE at a time.
@@ -417,7 +440,7 @@ async function runVerification() {
       }
 
       if (state.requestGen !== gen) return;
-      renderGroups();
+      updateCourtRow(court);
     },
     (completed, total) => {
       if (state.requestGen !== gen) return;
@@ -458,7 +481,9 @@ async function init() {
   if (dateParam && state.dates.includes(dateParam)) state.selectedDate = dateParam;
 
   pageStatus.hidden = true;
-  document.getElementById('app').hidden = false;
+  const appEl = document.getElementById('app');
+  appEl.hidden = false;
+  appEl.classList.add('fade-in');
 
   renderParkSelect();
   renderDayTabs();
