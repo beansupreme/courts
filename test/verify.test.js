@@ -9,6 +9,40 @@ const FUNCTION_PATH = path.join(__dirname, '..', 'netlify', 'functions', 'verify
 const REAL_BOOTSTRAP_HTML = fs.readFileSync(path.join(__dirname, 'fixtures', 'verify-bootstrap.html'), 'utf8');
 const REAL_AVAILABILITY_JSON = require('./fixtures/verify-availability-response.json');
 
+// The fixtures above are live-data snapshots re-captured by
+// scripts/capture-fixtures.js, so their exact token/slot values change every
+// time they're refreshed. Rather than hardcode today's snapshot values (which
+// would just go stale on the next capture), derive expectations straight
+// from the fixture files using a small independent reference implementation
+// — still a real check against real data, just not brittle to re-capturing.
+const EXPECTED_TOKEN = REAL_BOOTSTRAP_HTML.match(
+  /__RequestVerificationToken"\s+type="hidden"\s+value="([^"]+)"/
+)[1];
+
+function referenceDotNetDateToISO(raw) {
+  const m = /\/Date\((\d+)\)\//.exec(raw || '');
+  const d = new Date(Number(m[1]));
+  return `${d.getUTCFullYear()}-${String(d.getUTCMonth() + 1).padStart(2, '0')}-${String(d.getUTCDate()).padStart(2, '0')}`;
+}
+
+function expectedDaysFromFixture() {
+  const days = {};
+  REAL_AVAILABILITY_JSON.availabilities.forEach((day) => {
+    const dateStr = referenceDotNetDateToISO(day.Date);
+    const slots = new Set();
+    (day.BookingGroups || []).forEach((group) => {
+      (group.AvailableSpots || []).forEach((spot) => {
+        if (spot.IsDisabled) return;
+        const hh = String(spot.Time.Hours).padStart(2, '0');
+        const mm = String(spot.Time.Minutes).padStart(2, '0');
+        slots.add(`${hh}:${mm}`);
+      });
+    });
+    days[dateStr] = Array.from(slots).sort();
+  });
+  return days;
+}
+
 // Same facility the fixtures were captured for (Barnard Park - Pickleball -
 // Court #1). The facilityId format only needs to satisfy verify.js's own
 // regex; it doesn't need to match the fixture data for the validation tests.
@@ -103,17 +137,7 @@ test('verify.js returns real bookable start times per date on success', async ()
     assert.equal(result.statusCode, 200);
     const { days } = JSON.parse(result.body);
 
-    // Expected values below were independently computed from the real
-    // fixture (test/fixtures/verify-availability-response.json) by applying
-    // the same IsDisabled-filtering/dedupe/sort rules verify.js documents.
-    assert.deepEqual(days['2026-08-16'], [
-      '15:30', '16:00', '16:30', '17:00', '17:30', '18:00',
-      '18:30', '19:00', '19:30', '20:00', '20:30', '21:00',
-    ]);
-    assert.equal(days['2026-08-17'].length, 24);
-    assert.equal(days['2026-08-17'][0], '07:00');
-    assert.equal(days['2026-08-18'].length, 29);
-    assert.deepEqual(Object.keys(days).sort(), ['2026-08-16', '2026-08-17', '2026-08-18']);
+    assert.deepEqual(days, expectedDaysFromFixture());
   });
 });
 
@@ -135,11 +159,7 @@ test('verify.js bootstraps then queries availability with the parsed real token 
     );
 
     const body = new URLSearchParams(availabilityCall.init.body);
-    // Real token extracted from the trimmed real bootstrap HTML fixture.
-    assert.equal(
-      body.get('__RequestVerificationToken'),
-      'YVeuH0G7JPRFu2FqdrWgl3gRtlbpwFVayx5Kn2W5SWOsS-rgOu-Wq-sNGcfS6tAlmYcY3qkxqyy2N9jd43EyBhgVR9-dTJcpdSKJquUp6hl8acup0'
-    );
+    assert.equal(body.get('__RequestVerificationToken'), EXPECTED_TOKEN);
     assert.equal(body.get('facilityId'), FACILITY_ID);
     assert.equal(body.get('date'), `${RANGE_START_DATE}T00:00:00.000Z`);
     assert.equal(body.get('daysCount'), '22');

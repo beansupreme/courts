@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "netlify dev",
-    "test": "node --test test/*.test.js",
+    "test": "node --test test/*.test.js test/lib/*.test.js",
     "capture-fixtures": "node scripts/capture-fixtures.js",
     "prepare": "git config core.hooksPath .githooks"
   },

@@ -29,98 +29,10 @@ function bookingUrl(courtId) {
 
 const POOL_SIZE = 3;
 
-function hhmmToMin(hhmm) {
-  return parseInt(hhmm.slice(0, 2), 10) * 60 + parseInt(hhmm.slice(2), 10);
-}
-function colonHHMMToMin(hhmm) {
-  const [h, m] = hhmm.split(':').map(Number);
-  return h * 60 + m;
-}
-function minToHHMM(min) {
-  const h = Math.floor(min / 60);
-  const m = min % 60;
-  return `${String(h).padStart(2, '0')}${String(m).padStart(2, '0')}`;
-}
-function minToLabel(min) {
-  let h = Math.floor(min / 60);
-  const m = min % 60;
-  const ampm = h >= 12 ? 'PM' : 'AM';
-  h = h % 12;
-  if (h === 0) h = 12;
-  return m === 0 ? `${h}${ampm}` : `${h}:${String(m).padStart(2, '0')}${ampm}`;
-}
-function todayStr() {
-  const d = new Date();
-  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-}
-function nowMinutes() {
-  const d = new Date();
-  return d.getHours() * 60 + d.getMinutes();
-}
-function isDropIn(court) {
-  return /drop-in/i.test(court.RecordName);
-}
-
-// Runs `worker` over `items` with at most `concurrency` in flight at once —
-// a small fixed-size pool, not a full Promise.all burst. `worker` receives
-// (item, index) and its return value is ignored; use onDone for progress.
-async function runPool(items, concurrency, worker, onDone) {
-  let nextIndex = 0;
-  let completed = 0;
-  const size = Math.min(concurrency, items.length);
-  const runners = new Array(size).fill(0).map(async () => {
-    while (nextIndex < items.length) {
-      const i = nextIndex++;
-      await worker(items[i], i);
-      completed++;
-      if (onDone) onDone(completed, items.length);
-    }
-  });
-  await Promise.all(runners);
-}
-
-// Bookings confirmed live are always 1-hour slots (see PLAN_verify_live_availability.md).
-// Union overlapping/adjacent 60-minute windows from confirmed start times into
-// real available ranges — a plain interval merge, not the range-inference math
-// the plan explicitly avoided, since every input interval here is already a
-// confirmed-bookable fact, not an inference.
-function slotsToAvailabilities(slots, dayStartMin, dayEndMin) {
-  const intervals = slots
-    .map((hhmm) => {
-      const s = colonHHMMToMin(hhmm);
-      return [s, s + 60];
-    })
-    .sort((a, b) => a[0] - b[0]);
-
-  const merged = [];
-  intervals.forEach(([s, e]) => {
-    const last = merged[merged.length - 1];
-    if (last && s <= last[1]) last[1] = Math.max(last[1], e);
-    else merged.push([s, e]);
-  });
-
-  return merged
-    .map(([s, e]) => [Math.max(s, dayStartMin), Math.min(e, dayEndMin)])
-    .filter(([s, e]) => s < e)
-    .map(([s, e]) => ({ StartTime: minToHHMM(s), EndTime: minToHHMM(e) }));
-}
-
-// Complement of the confirmed-available ranges within the day's open hours —
-// rendered the same way the main app renders "Booked", since from a "can I
-// book this" standpoint an unconfirmed slot isn't usable either way.
-function gapsAsBooked(availRanges, dayStartMin, dayEndMin) {
-  const sorted = availRanges
-    .map((a) => [hhmmToMin(a.StartTime), hhmmToMin(a.EndTime)])
-    .sort((a, b) => a[0] - b[0]);
-  const gaps = [];
-  let cursor = dayStartMin;
-  sorted.forEach(([s, e]) => {
-    if (s > cursor) gaps.push({ StartTime: minToHHMM(cursor), EndTime: minToHHMM(s) });
-    cursor = Math.max(cursor, e);
-  });
-  if (cursor < dayEndMin) gaps.push({ StartTime: minToHHMM(cursor), EndTime: minToHHMM(dayEndMin) });
-  return gaps;
-}
+// hhmmToMin, colonHHMMToMin, minToHHMM, minToLabel, todayStr, nowMinutes,
+// slotsToAvailabilities, and gapsAsBooked live in lib/time.js; runPool lives
+// in lib/pool.js; isDropIn lives in lib/court.js. All loaded before this
+// script — see location.html.
 
 const state = {
   courts: [],

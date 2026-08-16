@@ -8,38 +8,6 @@
           "Order": 1,
           "AvailableSpots": [
             {
-              "Ticks": 639224910000000000,
-              "Time": {
-                "Hours": 15,
-                "Minutes": 30,
-                "Seconds": 0,
-                "Milliseconds": 0,
-                "Ticks": 558000000000,
-                "Days": 0,
-                "TotalDays": 0.6458333333333333,
-                "TotalHours": 15.5,
-                "TotalMilliseconds": 55800000,
-                "TotalMinutes": 930,
-                "TotalSeconds": 55800
-              },
-              "Duration": {
-                "Hours": 1,
-                "Minutes": 0,
-                "Seconds": 0,
-                "Milliseconds": 0,
-                "Ticks": 36000000000,
-                "Days": 0,
-                "TotalDays": 0.041666666666666664,
-                "TotalHours": 1,
-                "TotalMilliseconds": 3600000,
-                "TotalMinutes": 60,
-                "TotalSeconds": 3600
-              },
-              "ResourceIds": null,
-              "IsDisabled": false,
-              "Title": "Book"
-            },
-            {
               "Ticks": 639224928000000000,
               "Time": {
                 "Hours": 16,

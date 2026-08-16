@@ -132,10 +132,33 @@ async function captureVerify(facilityId) {
   );
 }
 
+// public/lib/court.js's shared-court merge logic has comments citing real,
+// specific edge cases it was built to handle correctly — a genuine dual-line
+// shared court at Barnard Park, a coordinate collision at Topaz Park, and a
+// FacilityNumber collision at Beacon Hill Park. Capture real data for those
+// three parks (untrimmed, since the interesting part IS the full real
+// dataset) so the merge-logic tests exercise real scenarios, not stand-ins.
+const MERGE_CASE_PARKS = ['barnard_park', 'beacon_hill_park', 'topaz_park'];
+
+async function captureMergeCaseCourts() {
+  console.log('Fetching real courts feed for merge-logic edge cases (Barnard/Beacon Hill/Topaz)...');
+  const url =
+    'https://www.victoria.ca/perfectmind/api/courts?' +
+    MERGE_CASE_PARKS.map((p) => `locations%5B%5D=${p}`).join('&') +
+    '&' +
+    TYPES.map((t) => `types%5B%5D=${t}`).join('&');
+  const res = await fetch(url, { headers: { Accept: 'application/json', 'User-Agent': 'pickleballz-app' } });
+  if (!res.ok) throw new Error(`courts feed returned ${res.status}`);
+  const json = await res.json();
+  fs.writeFileSync(path.join(FIXTURES_DIR, 'courts-merge-cases.json'), JSON.stringify(json, null, 2) + '\n');
+  console.log(`  wrote courts-merge-cases.json (${Object.keys(json.data).length} real courts, untrimmed)`);
+}
+
 async function main() {
   fs.mkdirSync(FIXTURES_DIR, { recursive: true });
   const sampleCourt = await captureCourts();
   await captureVerify(sampleCourt.ID);
+  await captureMergeCaseCourts();
   console.log('Done.');
 }
 

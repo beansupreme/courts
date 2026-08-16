@@ -39,34 +39,8 @@ const state = {
 const RIGHT_NOW_LIMIT = 6;
 const PICKLE_MODE_KEY = 'pickleballz.pickleMode';
 
-function hhmmToMin(hhmm) {
-  return parseInt(hhmm.slice(0, 2), 10) * 60 + parseInt(hhmm.slice(2), 10);
-}
-
-function minToLabel(min) {
-  let h = Math.floor(min / 60);
-  const m = min % 60;
-  const ampm = h >= 12 ? 'PM' : 'AM';
-  h = h % 12;
-  if (h === 0) h = 12;
-  return m === 0 ? `${h}${ampm}` : `${h}:${String(m).padStart(2, '0')}${ampm}`;
-}
-
-function todayStr() {
-  const d = new Date();
-  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-}
-
-function nowMinutes() {
-  const d = new Date();
-  return d.getHours() * 60 + d.getMinutes();
-}
-
-function minToHHMM(min) {
-  const h = Math.floor(min / 60);
-  const m = min % 60;
-  return `${String(h).padStart(2, '0')}${String(m).padStart(2, '0')}`;
-}
+// hhmmToMin, minToLabel, todayStr, nowMinutes, and minToHHMM live in
+// lib/time.js (loaded before this script — see index.html).
 
 // Bookings only happen in 30-minute increments, so the time-filter dropdowns
 // and the timeline axis both snap to that grid.
@@ -90,118 +64,8 @@ function timeOptionsList(minMin, maxMin) {
   return opts;
 }
 
-// Returns true if any two different courts in the group have a booking that
-// overlaps in time on the same date — proof they're independently bookable
-// (the reservation system would never allow double-booking one physical
-// court), so they must NOT be merged even if their coordinates match.
-function groupHasBookingConflict(group) {
-  const allDates = new Set();
-  group.forEach((c) => Object.keys(c.Dates).forEach((d) => allDates.add(d)));
-
-  for (const dateStr of allDates) {
-    const intervals = [];
-    group.forEach((c) => {
-      const day = c.Dates[dateStr];
-      if (day && day.Events) {
-        day.Events.forEach((ev) => intervals.push([hhmmToMin(ev.StartTime), hhmmToMin(ev.EndTime), c]));
-      }
-    });
-    for (let i = 0; i < intervals.length; i++) {
-      for (let j = i + 1; j < intervals.length; j++) {
-        const [s1, e1, c1] = intervals[i];
-        const [s2, e2, c2] = intervals[j];
-        if (c1 !== c2 && s1 < e2 && s2 < e1) return true;
-      }
-    }
-  }
-  return false;
-}
-
-// Some courts are the same physical asphalt double-listed once per sport
-// (a common dual-line tennis/pickleball court) — the API gives each listing
-// its own Events/Availabilities with no cross-reference, so a booking on one
-// doesn't show as busy on the other. Neither signal available is reliable
-// alone:
-//  - Exact UpUpFacilityLatitude/Longitude match (a per-court coordinate,
-//    unlike Latitude/Longitude which is constant for the whole park) has a
-//    false positive at Topaz Park, where three same-sport pickleball
-//    listings coincidentally share coordinates yet two of them have real
-//    overlapping bookings by different people — proof they're separate
-//    courts.
-//  - Matching (ParkId, FacilityNumber) has a false positive at Beacon Hill
-//    Park, where the pickleball and tennis courts reuse the same 1/2/3
-//    numbering scheme but sit ~300m apart in different parts of the park.
-// Requiring BOTH to agree resolves both cases, and a historical
-// double-booking check is kept as a last-resort safety net.
-function mergeSharedCourtAvailability(courts) {
-  const groups = new Map();
-  courts.forEach((c) => {
-    const lat = c.UpUpFacilityLatitude;
-    const lon = c.UpUpFacilityLongitude;
-    if (lat == null || lon == null) return;
-    const key = `${c.ParkId}|${c.FacilityNumber}|${lat.toFixed(6)}|${lon.toFixed(6)}`;
-    if (!groups.has(key)) groups.set(key, []);
-    groups.get(key).push(c);
-  });
-
-  groups.forEach((group) => {
-    if (group.length < 2) return;
-    const sportsInGroup = new Set(group.map((c) => c.FacilityType));
-    if (sportsInGroup.size < 2) return;
-    if (groupHasBookingConflict(group)) return;
-
-    group.forEach((c) => {
-      c.sharedWith = group
-        .filter((o) => o !== c)
-        .map((o) => o.RecordName.replace(o.ParkName + ' - ', ''));
-    });
-
-    const allDates = new Set();
-    group.forEach((c) => Object.keys(c.Dates).forEach((d) => allDates.add(d)));
-
-    allDates.forEach((dateStr) => {
-      const combined = [];
-      group.forEach((c) => {
-        const day = c.Dates[dateStr];
-        if (day && day.Events) combined.push(...day.Events);
-      });
-      if (combined.length === 0) return;
-
-      combined.sort((a, b) => hhmmToMin(a.StartTime) - hhmmToMin(b.StartTime));
-      const merged = [];
-      combined.forEach((ev) => {
-        const s = hhmmToMin(ev.StartTime);
-        const e = hhmmToMin(ev.EndTime);
-        const last = merged[merged.length - 1];
-        if (last && s <= last.end) last.end = Math.max(last.end, e);
-        else merged.push({ start: s, end: e });
-      });
-
-      group.forEach((c) => {
-        const day = c.Dates[dateStr];
-        if (!day) return;
-        const dayStart = hhmmToMin(day.StartTime);
-        const dayEnd = hhmmToMin(day.EndTime);
-
-        day.Events = merged.map((m) => ({
-          StartTime: minToHHMM(m.start),
-          EndTime: minToHHMM(m.end),
-        }));
-
-        const avail = [];
-        let cursor = dayStart;
-        merged.forEach((m) => {
-          const s = Math.max(m.start, dayStart);
-          const e = Math.min(m.end, dayEnd);
-          if (s > cursor) avail.push({ StartTime: minToHHMM(cursor), EndTime: minToHHMM(s) });
-          cursor = Math.max(cursor, e);
-        });
-        if (cursor < dayEnd) avail.push({ StartTime: minToHHMM(cursor), EndTime: minToHHMM(dayEnd) });
-        day.Availabilities = avail;
-      });
-    });
-  });
-}
+// groupHasBookingConflict and mergeSharedCourtAvailability live in
+// lib/court.js (loaded before this script — see index.html).
 
 function parkIdForName(name) {
   const court = state.courts.find((c) => c.ParkName === name);
@@ -629,9 +493,7 @@ function initRightNowToggle() {
   });
 }
 
-function isDropIn(court) {
-  return /drop-in/i.test(court.RecordName);
-}
+// isDropIn lives in lib/court.js (loaded before this script — see index.html).
 
 function renderTimeline(court, dateStr, axisMin, axisMax) {
   const wrap = document.createElement('div');

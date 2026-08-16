@@ -15,17 +15,10 @@ function bookingUrl(courtId) {
   return `https://cityofvictoria.perfectmind.com/23404/Clients/BookMe4LandingPages/Facility?facilityId=${courtId}&widgetId=${BOOKING_WIDGET_ID}`;
 }
 
-function todayStr() {
-  const d = new Date();
-  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-}
-
+// todayStr, colonHHMMToMin, and minToLabel live in lib/time.js (loaded
+// before this script — see verify.html).
 function hhmmToLabel(hhmm) {
-  const [h, m] = hhmm.split(':').map(Number);
-  const ampm = h >= 12 ? 'PM' : 'AM';
-  let hh = h % 12;
-  if (hh === 0) hh = 12;
-  return m === 0 ? `${hh}${ampm}` : `${hh}:${String(m).padStart(2, '0')}${ampm}`;
+  return minToLabel(colonHHMMToMin(hhmm));
 }
 
 const state = {
