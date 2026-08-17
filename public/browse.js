@@ -74,7 +74,7 @@ function parkNameForId(id) {
 }
 
 function defaultDate() {
-  return state.dates.includes(todayStr()) ? todayStr() : state.dates[0];
+  return resolveSelectedDate(null, state.dates, todayStr());
 }
 
 // Parks that have at least one court of the currently selected sport —
@@ -95,7 +95,7 @@ function applyURLParams() {
   }
 
   const dateParam = params.get('date');
-  if (dateParam && state.dates.includes(dateParam)) state.selectedDate = dateParam;
+  state.selectedDate = resolveSelectedDate(dateParam, state.dates, todayStr());
 }
 
 function syncURL() {
@@ -262,8 +262,7 @@ async function load() {
     mergeSharedCourtAvailability(state.courts);
     state.timeRange = computeGlobalTimeRange();
     state.dates = Object.keys(state.courts[0].Dates).sort();
-    state.selectedDate = defaultDate();
-    applyURLParams();
+    applyURLParams(); // also resolves state.selectedDate (URL date param, or the default)
 
     statusEl.hidden = true;
     const appEl = document.getElementById('app');

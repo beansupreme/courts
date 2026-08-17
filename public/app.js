@@ -652,7 +652,6 @@ async function init() {
   }
 
   state.dates = Object.keys(state.courts[0].Dates).sort();
-  state.selectedDate = state.dates.includes(todayStr()) ? todayStr() : state.dates[0];
   state.timeRange = computeGlobalTimeRange();
 
   const params = new URLSearchParams(location.search);
@@ -664,7 +663,7 @@ async function init() {
     const name = parkNameForId(parkParam);
     if (name) state.selectedPark = name;
   }
-  if (dateParam && state.dates.includes(dateParam)) state.selectedDate = dateParam;
+  state.selectedDate = resolveSelectedDate(dateParam, state.dates, todayStr());
 
   pageStatus.hidden = true;
   const appEl = document.getElementById('app');

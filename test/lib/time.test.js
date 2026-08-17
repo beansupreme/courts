@@ -6,6 +6,7 @@ const {
   minToHHMM,
   colonHHMMToMin,
   minToLabel,
+  resolveSelectedDate,
   timeOptionsList,
   availabilitiesOverlapRange,
   slotsToAvailabilities,
@@ -42,6 +43,47 @@ test('minToLabel formats on-the-hour times without minutes', () => {
 test('minToLabel formats off-the-hour times with zero-padded minutes', () => {
   assert.equal(minToLabel(930), '3:30PM');
   assert.equal(minToLabel(425), '7:05AM');
+});
+
+// --- resolveSelectedDate ---------------------------------------------------
+// This is the guard against a stale/expired link like `?date=2026-08-14`
+// being opened after that date has already passed — see the three pages'
+// own `init()`/`applyURLParams()`, which all resolve their selected date
+// through this one function.
+
+const VALID_DATES = ['2026-08-16', '2026-08-17', '2026-08-18', '2026-08-19'];
+const TODAY = '2026-08-16';
+
+test('resolveSelectedDate uses a future dateParam that is in validDates', () => {
+  assert.equal(resolveSelectedDate('2026-08-18', VALID_DATES, TODAY), '2026-08-18');
+});
+
+test('resolveSelectedDate uses dateParam when it equals today', () => {
+  assert.equal(resolveSelectedDate('2026-08-16', VALID_DATES, TODAY), '2026-08-16');
+});
+
+test('resolveSelectedDate falls back to today when dateParam is in the past', () => {
+  assert.equal(resolveSelectedDate('2026-08-14', VALID_DATES, TODAY), TODAY);
+  // Even one day in the past should fall back, not just far-past dates.
+  assert.equal(resolveSelectedDate('2026-08-15', VALID_DATES, TODAY), TODAY);
+});
+
+test('resolveSelectedDate falls back to today when dateParam is not a real fetchable date', () => {
+  assert.equal(resolveSelectedDate('2026-08-25', VALID_DATES, TODAY), TODAY); // valid-looking but outside the fetched window
+  assert.equal(resolveSelectedDate('not-a-date', VALID_DATES, TODAY), TODAY);
+});
+
+test('resolveSelectedDate falls back to today when dateParam is missing', () => {
+  assert.equal(resolveSelectedDate(null, VALID_DATES, TODAY), TODAY);
+  assert.equal(resolveSelectedDate('', VALID_DATES, TODAY), TODAY);
+  assert.equal(resolveSelectedDate(undefined, VALID_DATES, TODAY), TODAY);
+});
+
+test('resolveSelectedDate falls back to the earliest valid date when today is not fetchable', () => {
+  // e.g. a facility with no data at all for today, only upcoming days.
+  const futureOnly = ['2026-08-17', '2026-08-18'];
+  assert.equal(resolveSelectedDate(null, futureOnly, TODAY), '2026-08-17');
+  assert.equal(resolveSelectedDate('2026-08-10', futureOnly, TODAY), '2026-08-17'); // past dateParam, same fallback
 });
 
 // --- timeOptionsList -----------------------------------------------------

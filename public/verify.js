@@ -179,12 +179,7 @@ async function init() {
   }
 
   state.dates = Object.keys(state.court.Dates).sort();
-  state.selectedDate =
-    dateParam && state.dates.includes(dateParam)
-      ? dateParam
-      : state.dates.includes(todayStr())
-        ? todayStr()
-        : state.dates[0];
+  state.selectedDate = resolveSelectedDate(dateParam, state.dates, todayStr());
 
   pageStatus.hidden = true;
   const verifyApp = document.getElementById('verify-app');

@@ -45,6 +45,24 @@ function nowMinutes() {
   return d.getHours() * 60 + d.getMinutes();
 }
 
+// Resolves which date a page should show on load: `dateParam` (from the URL)
+// if it's both a real, fetchable date and not in the past; otherwise today,
+// if today is fetchable; otherwise the earliest fetchable date. `validDates`
+// is each page's own list of "YYYY-MM-DD" strings the upstream feed actually
+// has data for (already sorted ascending), and `today` is todayStr()'s
+// output — both passed in rather than read here so this stays a pure,
+// deterministic function to test.
+//
+// A stale/expired link (e.g. `?date=2026-08-14` opened after that date has
+// passed) must not pin the page to a day that's already gone — YYYY-MM-DD
+// strings compare correctly with plain `<`/`>=` since that format sorts
+// lexicographically the same as chronologically, so no Date parsing (and
+// its timezone footguns) is needed here.
+function resolveSelectedDate(dateParam, validDates, today) {
+  if (dateParam && dateParam >= today && validDates.includes(dateParam)) return dateParam;
+  return validDates.includes(today) ? today : validDates[0];
+}
+
 // Every "HHMM" time from minMin to maxMin (inclusive) spaced stepMinutes
 // apart — the option list for the time-filter start/end dropdowns.
 function timeOptionsList(minMin, maxMin, stepMinutes) {
@@ -113,6 +131,7 @@ if (typeof module !== 'undefined' && module.exports) {
     minToLabel,
     todayStr,
     nowMinutes,
+    resolveSelectedDate,
     timeOptionsList,
     availabilitiesOverlapRange,
     slotsToAvailabilities,
