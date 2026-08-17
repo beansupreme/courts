@@ -1,10 +1,11 @@
-// Shared by app.js (and isDropIn by location.js too). See public/lib/time.js
-// for the browser/Node dual loading pattern used across public/lib/.
+// Shared by browse.js (and isDropIn by app.js, the landing page, too). See
+// public/lib/time.js for the browser/Node dual loading pattern used across
+// public/lib/.
 //
 // In the browser, time.js is loaded first as a plain <script>, so its
 // functions already exist as globals by the time this file runs — same as
-// when this logic lived inline in app.js. In Node, each required file gets
-// its own module scope, so they're pulled in explicitly here instead.
+// when this logic lived inline in browse.js. In Node, each required file
+// gets its own module scope, so they're pulled in explicitly here instead.
 //
 // Deliberately kept behind one `timeLib.` indirection rather than
 // destructured into local `hhmmToMin`/`minToHHMM` consts: a top-level

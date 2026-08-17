@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Browse all courts — Victoria Court Rentals</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div id="pickle-marquee" class="pickle-marquee" aria-hidden="true">
+    <div class="pickle-marquee-track">🥒 IN A PICKLE ABOUT COURT TIME? &nbsp; 🥒 &nbsp; WE RELISH GOOD AVAILABILITY &nbsp; 🥒 &nbsp; DILL WITH IT &nbsp; 🥒 &nbsp; GHERKIN OUT THE COMPETITION &nbsp; 🥒 &nbsp; THIS APP IS KIND OF A BIG DILL &nbsp; 🥒 &nbsp; SWEET OR SOUR, WE'VE GOT YOUR COURT &nbsp; 🥒 &nbsp; IN A PICKLE ABOUT COURT TIME? &nbsp; 🥒 &nbsp; WE RELISH GOOD AVAILABILITY &nbsp; 🥒 &nbsp; DILL WITH IT &nbsp; 🥒 &nbsp; GHERKIN OUT THE COMPETITION &nbsp; 🥒 &nbsp; THIS APP IS KIND OF A BIG DILL &nbsp; 🥒 &nbsp; SWEET OR SOUR, WE'VE GOT YOUR COURT &nbsp; 🥒</div>
+  </div>
+  <div id="pickle-rain" class="pickle-rain" aria-hidden="true"></div>
+
+  <header class="app-header">
+    <h1 id="app-title">🥒🎾 Victoria Courts</h1>
+    <p class="subtitle">Live court availability — City of Victoria parks</p>
+    <p class="back-link"><a href="/">← Back to home</a></p>
+  </header>
+
+  <div id="status" class="status">Loading court data…</div>
+
+  <main id="app" class="app" hidden>
+    <div class="toolbar">
+      <button id="pickle-toggle" class="chip pickle-toggle-btn" type="button">🥒 Pickle Mode</button>
+      <button id="copy-link" class="chip" type="button">🔗 Copy link to this view</button>
+    </div>
+
+    <div class="controls">
+      <div class="control-group" id="sport-toggle" role="tablist" aria-label="Sport filter"></div>
+      <div class="control-group" id="park-filter" aria-label="Park filter"></div>
+    </div>
+
+    <div class="day-tabs" id="day-tabs"></div>
+
+    <div class="time-filter">
+      <div class="control-group" id="time-presets" aria-label="Time filter presets"></div>
+      <div class="time-range">
+        <select id="time-start" aria-label="Start time"></select>
+        <span class="time-sep">–</span>
+        <select id="time-end" aria-label="End time"></select>
+      </div>
+    </div>
+
+    <section id="right-now" class="right-now" hidden>
+      <h2>Available right now</h2>
+      <div id="right-now-list" class="chip-row"></div>
+      <button id="right-now-toggle" class="right-now-toggle" type="button" hidden></button>
+    </section>
+
+    <div class="legend">
+      <span><i class="swatch available"></i> Available</span>
+      <span><i class="swatch available drop-in"></i> Available (drop-in)</span>
+      <span><i class="swatch booked"></i> Booked</span>
+      <span><i class="swatch now"></i> Current time</span>
+    </div>
+
+    <div class="disclaimer">
+      ⚠️ This data comes from the City of Victoria's public availability feed, which can occasionally miss real bookings — a court shown as available isn't guaranteed to be free. Please confirm on the
+      <a href="https://www.victoria.ca/parks-recreation/recreation/tennis-pickleball-court-reservations" target="_blank" rel="noopener">official booking page</a>
+      before heading out, or check <a href="/">live availability for one park at a time</a>.
+    </div>
+
+    <div id="timeline-axis" class="axis-row sticky-axis" hidden></div>
+    <div id="groups" class="groups"></div>
+  </main>
+
+  <script src="/lib/time.js"></script>
+  <script src="/lib/court.js"></script>
+  <script src="/lib/filters.js"></script>
+  <script src="/browse.js"></script>
+</body>
+</html>

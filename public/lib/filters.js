@@ -1,5 +1,5 @@
-// Shared sport/time-filter <-> URL query param logic, used by both app.js
-// and location.js so their URLs stay in the same shape. See
+// Shared sport/time-filter <-> URL query param logic, used by both browse.js
+// and app.js so their URLs stay in the same shape. See
 // public/lib/time.js for the browser/Node dual loading pattern used across
 // public/lib/.
 //

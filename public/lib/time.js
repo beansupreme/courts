@@ -1,4 +1,4 @@
-// Shared time/interval helpers used by app.js, location.js, and verify.js.
+// Shared time/interval helpers used by app.js, browse.js, and verify.js.
 //
 // Loaded as a plain <script> in the browser (no bundler on this static
 // site), where these function declarations become globals exactly as they

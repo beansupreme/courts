@@ -1,4 +1,4 @@
-// Shared by location.js. See public/lib/time.js for the browser/Node dual
+// Shared by app.js (the landing page). See public/lib/time.js for the browser/Node dual
 // loading pattern used across public/lib/.
 
 // Runs `worker` over `items` with at most `concurrency` in flight at once —

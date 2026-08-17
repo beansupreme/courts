@@ -14,3 +14,11 @@
   from = "/api/verify"
   to = "/.netlify/functions/verify"
   status = 200
+
+# location.html was the per-park live-verify page before it became the
+# landing page (now at "/", public/index.html). Anyone with the old URL
+# bookmarked should land on the new one rather than 404.
+[[redirects]]
+  from = "/location.html"
+  to = "/"
+  status = 301

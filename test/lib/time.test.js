@@ -170,7 +170,7 @@ test('gapsAsBooked returns nothing when the whole day is available', () => {
 });
 
 test('slotsToAvailabilities then gapsAsBooked round-trips real-shaped data consistently', () => {
-  // Regression guard for the pairing location.js relies on: whatever
+  // Regression guard for the pairing app.js (the landing page) relies on: whatever
   // slotsToAvailabilities confirms as available, gapsAsBooked must treat as
   // the exact complement, with no gaps or overlaps at the boundaries.
   const dayStart = hhmmToMin('0700');

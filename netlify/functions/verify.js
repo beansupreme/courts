@@ -10,10 +10,10 @@
 // availability for exactly one facility (court) at a time.
 //
 // This stays a one-court lookup per call. The deliberate, bounded exception
-// to calling it many times per page load is public/location.js, which pools
-// a handful of concurrent calls (see its own comments) for one user-selected
-// park — never extend that to "all parks" or an automatic/background
-// refresh. See PLAN_verify_live_availability.md.
+// to calling it many times per page load is public/app.js (the landing
+// page), which pools a handful of concurrent calls (see its own comments)
+// for one user-selected park — never extend that to "all parks" or an
+// automatic/background refresh. See PLAN_verify_live_availability.md.
 
 const WIDGET_ID = '2d849259-dcf3-41d0-a5d4-fea2489cc704';
 const BASE_URL = 'https://cityofvictoria.perfectmind.com/23404/Clients/BookMe4LandingPages';

@@ -5,10 +5,10 @@
 //
 // This page itself never loops or batches across courts. The one
 // deliberate, bounded exception to the original "never batch" plan is
-// location.html/location.js, which sequentially (not in parallel) checks
-// every court at a single user-selected park, paced with a delay between
-// calls. Don't extend that further (e.g. to "check all parks") and don't
-// add batching here without the same care.
+// index.html/app.js (the landing page), which checks every court at a
+// single user-selected park through a small concurrent pool (see
+// app.js's own comments). Don't extend that further (e.g. to "check all
+// parks") and don't add batching here without the same care.
 
 const BOOKING_WIDGET_ID = '2d849259-dcf3-41d0-a5d4-fea2489cc704';
 function bookingUrl(courtId) {
