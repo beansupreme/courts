@@ -38,7 +38,7 @@ function syncURL() {
 }
 
 async function loadCourt(facilityId) {
-  const res = await fetch('/api/courts');
+  const res = await apiFetch('/api/courts');
   if (!res.ok) throw new Error(`Server responded ${res.status}`);
   const json = await res.json();
   if (json.status !== 200) throw new Error('Upstream API error');
@@ -51,7 +51,7 @@ async function loadCourt(facilityId) {
 // range (the earliest date in state.dates), not a single day to check.
 async function loadDays(facilityId, rangeStartDate, facilityType) {
   const url = `/api/verify?facilityId=${encodeURIComponent(facilityId)}&date=${encodeURIComponent(rangeStartDate)}&facilityType=${encodeURIComponent(facilityType)}`;
-  const res = await fetch(url);
+  const res = await apiFetch(url);
   const json = await res.json().catch(() => null);
   if (!res.ok || !json || json.error) {
     throw new Error((json && json.error) || `Server responded ${res.status}`);
@@ -151,6 +151,7 @@ async function fetchAndRenderDays() {
   } catch (err) {
     state.error = err.message;
     state.days = null;
+    retryAfterCooldown(err, fetchAndRenderDays);
   } finally {
     state.loading = false;
     renderSlots();
@@ -175,6 +176,7 @@ async function init() {
   } catch (err) {
     pageStatus.textContent = `Couldn't load court info: ${err.message}`;
     pageStatus.classList.add('error');
+    retryAfterCooldown(err, init); // recovers on its own once the pause ends, if this page is left open
     return;
   }
 

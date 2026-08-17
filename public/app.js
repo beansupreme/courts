@@ -528,12 +528,14 @@ async function runVerification() {
   const gen = ++state.requestGen;
   const courts = courtsForSelectedPark();
   const progressEl = document.getElementById('progress');
+  let cooldownError = null; // set once apiFetch trips the circuit breaker — see lib/rateLimit.js
 
   state.results = new Map();
   courts.forEach((c) => state.results.set(c.ID, { loading: true }));
   renderGroups();
 
   progressEl.hidden = false;
+  progressEl.className = 'status';
   progressEl.textContent = `Checking ${courts.length} court${courts.length === 1 ? '' : 's'} live — 0 of ${courts.length} done…`;
 
   await runPool(
@@ -546,7 +548,7 @@ async function runVerification() {
       // the response covers the court's whole ~22-day window.
       const url = `/api/verify?facilityId=${encodeURIComponent(court.ID)}&date=${encodeURIComponent(state.dates[0])}&facilityType=${encodeURIComponent(court.FacilityType)}`;
       try {
-        const res = await fetch(url);
+        const res = await apiFetch(url);
         const json = await res.json().catch(() => null);
         if (!res.ok || !json || json.error) {
           throw new Error((json && json.error) || `Server responded ${res.status}`);
@@ -554,6 +556,7 @@ async function runVerification() {
         state.results.set(court.ID, { loading: false, days: json.days || {} });
       } catch (err) {
         state.results.set(court.ID, { loading: false, error: err.message });
+        if (err instanceof CooldownError) cooldownError = err;
       }
 
       if (state.requestGen !== gen) return;
@@ -566,7 +569,18 @@ async function runVerification() {
   );
 
   if (state.requestGen === gen) {
-    progressEl.hidden = true;
+    if (cooldownError) {
+      // Later queued courts already stopped themselves — apiFetch refuses
+      // to make a request at all once the cooldown it just started is
+      // active (see lib/rateLimit.js) — this just makes that visible as one
+      // clear banner instead of a wall of identical per-row errors.
+      progressEl.hidden = false;
+      progressEl.className = 'status error';
+      progressEl.textContent = cooldownError.message;
+      retryAfterCooldown(cooldownError, runVerification);
+    } else {
+      progressEl.hidden = true;
+    }
   }
 }
 
@@ -639,7 +653,7 @@ function initPickleMode() {
 async function init() {
   const pageStatus = document.getElementById('page-status');
   try {
-    const res = await fetch('/api/courts');
+    const res = await apiFetch('/api/courts');
     if (!res.ok) throw new Error(`Server responded ${res.status}`);
     const json = await res.json();
     if (json.status !== 200) throw new Error('Upstream API error');
@@ -648,6 +662,7 @@ async function init() {
   } catch (err) {
     pageStatus.textContent = `Couldn't load court data: ${err.message}`;
     pageStatus.classList.add('error');
+    retryAfterCooldown(err, init); // recovers on its own once the pause ends, if this page is left open
     return;
   }
 

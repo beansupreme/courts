@@ -253,7 +253,7 @@ function initTimeFilterInputs() {
 async function load() {
   const statusEl = document.getElementById('status');
   try {
-    const res = await fetch('/api/courts');
+    const res = await apiFetch('/api/courts');
     if (!res.ok) throw new Error(`Server responded ${res.status}`);
     const json = await res.json();
     if (json.status !== 200) throw new Error('Upstream API error');
@@ -278,6 +278,7 @@ async function load() {
   } catch (err) {
     statusEl.textContent = `Couldn't load court data: ${err.message}`;
     statusEl.classList.add('error');
+    retryAfterCooldown(err, load); // recovers on its own once the pause ends, if this page is left open
   }
 }
 
