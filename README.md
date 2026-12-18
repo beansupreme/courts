@@ -29,6 +29,10 @@ the City's own APIs:
   directly from the City's live booking widget (`/api/verify`). See
   [`PLAN_verify_live_availability.md`](PLAN_verify_live_availability.md) for
   how this endpoint was reverse-engineered.
+- `netlify/functions/vcc.js` — live session availability for the Victoria
+  Conference Centre's indoor courts (`/api/vcc`). It's a PerfectMind
+  "classes" calendar rather than a facility, so it isn't in the City feed;
+  the landing page adds its four courts itself (see `public/lib/vcc.js`).
 
 Logic shared across pages (time/date math, the shared-court merge logic,
 sport/time URL params, a small concurrency pool) lives in `public/lib/` as

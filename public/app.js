@@ -19,11 +19,13 @@
 const PARK_ORDER = [
   'Banfield Park', 'Barnard Park', 'Beacon Hill Park', 'Central Park',
   'Franklin Green', 'Hollywood Park', 'Oaklands Park', 'Stadacona Park',
-  'Todd Park', 'Topaz Park',
+  'Todd Park', 'Topaz Park', VCC_PARK_NAME,
 ];
 
 const BOOKING_WIDGET_ID = '2d849259-dcf3-41d0-a5d4-fea2489cc704';
-function bookingUrl(courtId) {
+function bookingUrl(court) {
+  if (court.BookingUrl) return court.BookingUrl; // Conference Centre — see lib/vcc.js
+  const courtId = court.ID;
   return `https://cityofvictoria.perfectmind.com/23404/Clients/BookMe4LandingPages/Facility?facilityId=${courtId}&widgetId=${BOOKING_WIDGET_ID}`;
 }
 
@@ -33,8 +35,10 @@ const POOL_SIZE = 3;
 // timeOptionsList, availabilitiesOverlapRange, slotsToAvailabilities, and
 // gapsAsBooked live in lib/time.js; runPool lives in lib/pool.js; isDropIn
 // and parksWithSport live in lib/court.js; sportAndTimeQueryParams and
-// parseSportAndTimeParams live in lib/filters.js. All loaded before this
-// script — see index.html.
+// parseSportAndTimeParams live in lib/filters.js; the Victoria Conference
+// Centre helpers (VCC_*, vccCourts, applyVccResponse, vccAvailabilities,
+// vccSessionRange, vccDayNotice, isVccCourt) live in lib/vcc.js. All loaded
+// before this script — see index.html.
 
 // Bookings only happen in 30-minute increments, so the time-filter dropdowns
 // snap to that grid — same as the browse page's filter (see browse.js).
@@ -60,6 +64,9 @@ const state = {
   results: new Map(), // facilityId -> { loading, error, days: {'YYYY-MM-DD': ['HH:MM', ...]} } — days covers the whole ~22-day window, fetched once
   requestGen: 0,
   pickleMode: false,
+  // Conference Centre only: the dates the City has released sessions for
+  // (lib/vcc.js vccSessionRange), or null if none. undefined until loaded.
+  vccRange: undefined,
 };
 
 const PICKLE_MODE_KEY = 'pickleballz.pickleMode';
@@ -239,6 +246,7 @@ function initTimeFilterInputs() {
 function courtAvailabilitiesForSelectedDate(court) {
   const result = state.results.get(court.ID);
   if (!result || result.loading || result.error) return null;
+  if (isVccCourt(court)) return vccAvailabilities(result.sessions && result.sessions[state.selectedDate]);
   const day = court.Dates[state.selectedDate];
   const dayStartMin = day ? hhmmToMin(day.StartTime) : 420;
   const dayEndMin = day ? hhmmToMin(day.EndTime) : 1320;
@@ -357,7 +365,9 @@ function renderCourtTimeline(court, axisMin, axisMax) {
     block.className = 'block available' + (dropIn ? ' drop-in' : '');
     block.style.left = `${((s - axisMin) / span) * 100}%`;
     block.style.width = `${((e - s) / span) * 100}%`;
-    block.title = `Confirmed live ${minToLabel(s)}–${minToLabel(e)}`;
+    block.title = isVccCourt(court)
+      ? `Bookable session ${minToLabel(s)}–${minToLabel(e)} ($30 per 90 min)`
+      : `Confirmed live ${minToLabel(s)}–${minToLabel(e)}`;
     track.appendChild(block);
   });
 
@@ -394,14 +404,28 @@ function buildCourtLabel(court) {
   const dropInBadge = isDropIn(court)
     ? `<span class="dropin-pill" title="Drop-in court — no reservation needed, first come first served">Drop-in</span>`
     : '';
+  const indoorBadge = isVccCourt(court)
+    ? `<span class="dropin-pill" title="Indoor court, booked in fixed 90-minute sessions ($30)">Indoor · 90 min</span>`
+    : '';
   const result = state.results.get(court.ID);
   let statusNote = '';
   if (result && result.loading) statusNote = `<br><span class="shared-note">⏳ checking live…</span>`;
   else if (result && result.error) statusNote = `<br><span class="shared-note" title="${result.error}">⚠️ couldn't verify this court</span>`;
 
   const bookLabel = state.pickleMode ? 'Dill with it 🥒' : 'Book →';
-  label.innerHTML = `<span class="type-pill ${pillClass}">${court.FacilityType}</span>${dropInBadge}<br>${shortName} <a class="book-link" href="${bookingUrl(court.ID)}" target="_blank" rel="noopener">${bookLabel}</a>${statusNote}`;
+  label.innerHTML = `<span class="type-pill ${pillClass}">${court.FacilityType}</span>${dropInBadge}${indoorBadge}<br>${shortName} <a class="book-link" href="${bookingUrl(court)}" target="_blank" rel="noopener">${bookLabel}</a>${statusNote}`;
   return label;
+}
+
+function buildGroupHeader(courts) {
+  const parkCourt = courts[0];
+  const mapLink = (parkCourt && parkCourt.Latitude != null && parkCourt.Longitude != null)
+    ? `<a class="map-link" href="https://www.google.com/maps/search/?api=1&query=${parkCourt.Latitude},${parkCourt.Longitude}" target="_blank" rel="noopener">📍 Map</a>`
+    : '';
+  const header = document.createElement('div');
+  header.className = 'group-header';
+  header.innerHTML = `<h3>${state.selectedPark}</h3><span class="count">${courts.length} court${courts.length === 1 ? '' : 's'}</span>${mapLink}`;
+  return header;
 }
 
 // Structural render: park header + one row per court, each reflecting
@@ -436,6 +460,28 @@ function renderGroups() {
     return;
   }
 
+  // Conference Centre days with no sessions at all (before the City's
+  // released range, after it, or a closed day inside it) get one
+  // explanatory message instead of four all-red rows.
+  const vccNotice =
+    state.selectedPark === VCC_PARK_NAME && state.vccRange !== undefined
+      ? vccDayNotice(state.vccRange, state.selectedDate)
+      : null;
+  if (vccNotice) {
+    document.getElementById('timeline-axis').hidden = true;
+    legendEl.hidden = true;
+    state.currentAxis = null;
+    const group = document.createElement('section');
+    group.className = 'group fade-in';
+    group.appendChild(buildGroupHeader(courts));
+    const notice = document.createElement('div');
+    notice.className = 'empty-state vcc-notice';
+    notice.textContent = vccNotice;
+    group.appendChild(notice);
+    groupsEl.appendChild(group);
+    return;
+  }
+
   const visible = visibleCourtsForRender();
   const [axisMin, axisMax] = axisRangeForSelectedDate(courts);
   state.currentAxis = [axisMin, axisMax];
@@ -454,14 +500,7 @@ function renderGroups() {
   const group = document.createElement('section');
   group.className = 'group fade-in';
 
-  const parkCourt = courts[0];
-  const mapLink = (parkCourt && parkCourt.Latitude != null && parkCourt.Longitude != null)
-    ? `<a class="map-link" href="https://www.google.com/maps/search/?api=1&query=${parkCourt.Latitude},${parkCourt.Longitude}" target="_blank" rel="noopener">📍 Map</a>`
-    : '';
-  const header = document.createElement('div');
-  header.className = 'group-header';
-  header.innerHTML = `<h3>${state.selectedPark}</h3><span class="count">${courts.length} court${courts.length === 1 ? '' : 's'}</span>${mapLink}`;
-  group.appendChild(header);
+  group.appendChild(buildGroupHeader(courts));
 
   visible.forEach((court) => {
     const row = document.createElement('div');
@@ -534,6 +573,11 @@ async function runVerification() {
   courts.forEach((c) => state.results.set(c.ID, { loading: true }));
   renderGroups();
 
+  if (state.selectedPark === VCC_PARK_NAME) {
+    await runVccVerification(gen, courts, progressEl);
+    return;
+  }
+
   progressEl.hidden = false;
   progressEl.className = 'status';
   progressEl.textContent = `Checking ${courts.length} court${courts.length === 1 ? '' : 's'} live — 0 of ${courts.length} done…`;
@@ -582,6 +626,40 @@ async function runVerification() {
       progressEl.hidden = true;
     }
   }
+}
+
+// The Conference Centre's courts all come from one calendar, so one
+// /api/vcc call (not one per court) covers all of them for the whole window.
+async function runVccVerification(gen, courts, progressEl) {
+  progressEl.hidden = false;
+  progressEl.className = 'status';
+  progressEl.textContent = `Checking ${courts.length} court${courts.length === 1 ? '' : 's'} live…`;
+
+  const vcc = state.courts.filter(isVccCourt);
+  state.vccRange = undefined;
+  try {
+    const res = await apiFetch(`/api/vcc?date=${encodeURIComponent(state.dates[0])}`);
+    const json = await res.json().catch(() => null);
+    if (!res.ok || !json || json.error) throw new Error((json && json.error) || `Server responded ${res.status}`);
+    if (state.requestGen !== gen) return;
+    applyVccResponse(vcc, json).forEach((result, id) => state.results.set(id, result));
+    state.vccRange = vccSessionRange(json);
+  } catch (err) {
+    if (state.requestGen !== gen) return;
+    vcc.forEach((c) => state.results.set(c.ID, { loading: false, error: err.message }));
+    if (err instanceof CooldownError) {
+      progressEl.className = 'status error';
+      progressEl.textContent = err.message;
+      retryAfterCooldown(err, runVerification);
+      renderGroups();
+      return;
+    }
+  }
+
+  progressEl.hidden = true;
+  // Day bounds may have changed (see applyVccResponse), so redraw the whole
+  // group, axis included — not just each row.
+  renderGroups();
 }
 
 const PICKLE_RAIN_EMOJI = ['🥒', '🥒', '🥒', '✨', '🎾'];
@@ -667,6 +745,7 @@ async function init() {
   }
 
   state.dates = Object.keys(state.courts[0].Dates).sort();
+  state.courts.push(...vccCourts(state.dates));
   state.timeRange = computeGlobalTimeRange();
 
   const params = new URLSearchParams(location.search);

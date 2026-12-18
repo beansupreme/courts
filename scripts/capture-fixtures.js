@@ -154,11 +154,78 @@ async function captureMergeCaseCourts() {
   console.log(`  wrote courts-merge-cases.json (${Object.keys(json.data).length} real courts, untrimmed)`);
 }
 
+// Victoria Conference Centre (netlify/functions/vcc.js): a PerfectMind
+// "classes" calendar rather than a facility, so it has its own bootstrap
+// page and its own paged ClassesV2 endpoint. Captures the first page, plus
+// the next one (requested with the first's nextKey as `after`), trimmed to a
+// few sessions each, so the tests exercise real pagination cursors.
+const VCC_CALENDAR_ID = '85321433-e782-4d0b-9d77-aaf30a7de786';
+const VCC_WIDGET_ID = 'a56067f9-d33e-4322-9467-8ea3d094c403';
+const VCC_CALENDAR_URL =
+  `https://cityofvictoria.perfectmind.com/23404/Clients/BookMe4BookingPages/Classes?calendarId=${VCC_CALENDAR_ID}` +
+  `&widgetId=${VCC_WIDGET_ID}&embed=False&singleCalendarWidget=true`;
+const VCC_CLASSES_URL = 'https://cityofvictoria.perfectmind.com/23404/Clients/BookMe4BookingPagesV2/ClassesV2';
+const VCC_CLASSES_KEEP = 8;
+
+async function captureVcc() {
+  console.log('Bootstrapping Victoria Conference Centre calendar session...');
+  const bootstrapRes = await fetch(VCC_CALENDAR_URL, { headers: { 'User-Agent': UA, Accept: 'text/html' } });
+  if (!bootstrapRes.ok) throw new Error(`VCC bootstrap GET returned ${bootstrapRes.status}`);
+  const html = await bootstrapRes.text();
+  const tokenMatch = html.match(/__RequestVerificationToken"\s+type="hidden"\s+value="([^"]+)"/);
+  if (!tokenMatch) throw new Error('Anti-forgery token not found in VCC bootstrap response');
+  const cookieHeader = cookieHeaderFrom(bootstrapRes.headers.getSetCookie());
+
+  const formMatch = html.match(/<form[^>]*AjaxAntiForgeryForm[^>]*>.*?<\/form>/s);
+  fs.writeFileSync(
+    path.join(FIXTURES_DIR, 'vcc-bootstrap.html'),
+    '<!doctype html>\n<html><head></head><body>\n' +
+      '<!-- Trimmed from a real bootstrap response by scripts/capture-fixtures.js -->\n' +
+      (formMatch ? formMatch[0] : tokenMatch[0]) +
+      '\n</body></html>\n'
+  );
+  console.log('  wrote vcc-bootstrap.html (real token, trimmed page)');
+
+  async function page(n, dateString, after) {
+    const body = new URLSearchParams({ calendarId: VCC_CALENDAR_ID, widgetId: VCC_WIDGET_ID, page: String(n), dateString });
+    if (after) body.append('after', after);
+    body.append('__RequestVerificationToken', tokenMatch[1]);
+    const res = await fetch(VCC_CLASSES_URL, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8',
+        'X-Requested-With': 'XMLHttpRequest',
+        'User-Agent': UA,
+        Accept: 'application/json',
+        Cookie: cookieHeader,
+      },
+      body: body.toString(),
+    });
+    if (!res.ok) throw new Error(`ClassesV2 POST returned ${res.status}`);
+    return res.json();
+  }
+
+  const today = new Date().toISOString().slice(0, 10);
+  const first = await page(0, today, null);
+  const next = new Date(`${first.nextKey}T00:00:00Z`);
+  next.setUTCDate(next.getUTCDate() + 1);
+  // `page` stays 0 and `after` is the cursor — see fetchWindow in
+  // netlify/functions/vcc.js for how the booking page really pages.
+  const second = await page(0, next.toISOString().slice(0, 10), first.nextKey);
+
+  [['vcc-classes-page1.json', first], ['vcc-classes-page2.json', second]].forEach(([file, json]) => {
+    const trimmed = { ...json, classes: json.classes.slice(0, VCC_CLASSES_KEEP) };
+    fs.writeFileSync(path.join(FIXTURES_DIR, file), JSON.stringify(trimmed, null, 2) + '\n');
+    console.log(`  wrote ${file} (${trimmed.classes.length} of ${json.classes.length} real sessions kept)`);
+  });
+}
+
 async function main() {
   fs.mkdirSync(FIXTURES_DIR, { recursive: true });
   const sampleCourt = await captureCourts();
   await captureVerify(sampleCourt.ID);
   await captureMergeCaseCourts();
+  await captureVcc();
   console.log('Done.');
 }
 

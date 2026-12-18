@@ -253,6 +253,8 @@ body {
   color: var(--text-muted);
   margin-bottom: 18px;
 }
+/* .legend's display: flex would otherwise override the hidden attribute. */
+.legend[hidden] { display: none; }
 .legend span { display: flex; align-items: center; gap: 6px; }
 .swatch {
   display: inline-block;
